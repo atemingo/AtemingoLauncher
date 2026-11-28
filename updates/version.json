@@ -1,8 +1,8 @@
 {
   "version": "2.2.8",
   "url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.8-windows/AtemingoLauncher-setup.exe",
-  "sha256": "3a2b8d1cf611ab72ab01f5545fe7580da03b5d2c37aad4fb83686cf5b17e07c4",
-  "sha1": "725a84c475a71b6079230fd8fc01887cc0ce422d",
+  "sha256": "e49aa99803a27a269a08e5847e23144334a985fad40b3fcb43d3962f366dcc09",
+  "sha1": "4ba6584c92383e0a9f7fb6018c27635c2ef61dc5",
   "notes": "FPS+ is offered only for Minecraft versions with a compatible, built ATEMINGO mod. The home character now uses the same saved skin as the Cosmetics page. Automatic update checks run every 2 minutes.",
   "linux_version": "2.2.5",
   "linux_notes": "Linux için mevcut son sürüm 2.2.5'tir. 2.2.7 Linux paketi henüz yayımlanmadı.",
