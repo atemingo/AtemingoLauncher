@@ -1,744 +1,2990 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#d6d1df" />
-    <meta id="page-description" name="description" content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir." />
+    <meta name="theme-color" content="#0d0b18" id="meta-theme-color" />
+    <meta
+      name="description"
+      id="meta-desc"
+      content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir."
+    />
     <title>Atemingo Launcher — Oyununa göre yaşa</title>
     <style>
-      :root {
+      /* ================= TEMA DEĞİŞKENLERİ ================= */
+      :root,
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0b0914;
+        --bg-elevated: rgba(22, 19, 38, 0.72);
+        --bg-modal: rgba(18, 15, 32, 0.92);
+        --bg-card: rgba(26, 22, 45, 0.68);
+        --bg-card-2: rgba(31, 25, 54, 0.72);
+        --bg-card-3: rgba(20, 35, 43, 0.72);
+        --ink: #f5f3ff;
+        --muted: #a69ec0;
+        --line: rgba(165, 148, 249, 0.16);
+        --line-strong: rgba(196, 181, 253, 0.32);
+        --violet: #8b6dff;
+        --violet-bright: #a78bfa;
+        --violet-dark: #694ce2;
+        --discord: #5865f2;
+        --discord-soft: rgba(88, 101, 242, 0.16);
+        --cyan-ice: #38bdf8;
+        --emerald-mc: #34d399;
+        --festive-red: #ff5d6c;
+        --festive-gold: #fbbf24;
+        --pill-bg: rgba(30, 25, 52, 0.82);
+        --nav-bg: rgba(11, 9, 20, 0.72);
+        --strip-bg: rgba(20, 16, 36, 0.78);
+        --download-bg: linear-gradient(180deg, #130f26 0%, #090712 100%);
+        --shadow-main: 0 40px 110px rgba(0, 0, 0, 0.65), 0 0 60px rgba(124, 92, 255, 0.18);
+        --aurora-1: rgba(124, 92, 255, 0.28);
+        --aurora-2: rgba(56, 189, 248, 0.2);
+        --aurora-3: rgba(52, 211, 153, 0.14);
+        --code-bg: rgba(139, 109, 255, 0.16);
+      }
+
+      [data-theme="light"] {
         color-scheme: light;
+        --bg: #dbd6e6;
+        --bg-elevated: rgba(238, 234, 246, 0.82);
+        --bg-modal: rgba(242, 239, 249, 0.95);
+        --bg-card: rgba(240, 236, 247, 0.86);
+        --bg-card-2: rgba(226, 219, 242, 0.88);
+        --bg-card-3: rgba(220, 235, 226, 0.88);
+        --ink: #171421;
+        --muted: #4e4759;
+        --line: rgba(74, 58, 122, 0.14);
+        --line-strong: rgba(105, 76, 226, 0.34);
+        --violet: #694ce2;
+        --violet-bright: #5839d6;
+        --violet-dark: #4b34b0;
+        --discord: #4f5bd5;
+        --discord-soft: rgba(88, 101, 242, 0.12);
+        --cyan-ice: #0284c7;
+        --emerald-mc: #059669;
+        --festive-red: #e11d48;
+        --festive-gold: #d97706;
+        --pill-bg: rgba(236, 232, 244, 0.9);
+        --nav-bg: rgba(219, 214, 230, 0.78);
+        --strip-bg: rgba(203, 196, 218, 0.65);
+        --download-bg: linear-gradient(180deg, #271e42 0%, #1b1430 100%);
+        --shadow-main: 0 38px 100px rgba(62, 49, 117, 0.24), 0 8px 24px rgba(62, 49, 117, 0.1);
+        --aurora-1: rgba(139, 109, 255, 0.32);
+        --aurora-2: rgba(56, 189, 248, 0.24);
+        --aurora-3: rgba(52, 211, 153, 0.16);
+        --code-bg: rgba(105, 76, 226, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 94px;
         font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-        color: #171421;
-        background: #d6d1df;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
-        --ink: #171421;
-        --muted: #514b59;
-        --paper: #d6d1df;
-        --white: #e7e2ec;
-        --line: #c6bfce;
-        --violet: #694ce2;
-        --violet-dark: #4f38b7;
-        --lilac: #ded8ef;
-        --lime: #d7f477;
-        --coral: #ff9a79;
       }
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-      body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); }
-      body::before {
-        position: absolute;
+      body {
+        min-width: 320px;
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        transition: background-color 0.4s ease, color 0.4s ease;
+      }
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* Kuzey Işıkları (Aurora) ve Voksel Izgara Arka Planı */
+      .ambient-bg {
+        position: fixed;
+        inset: 0;
         z-index: 0;
-        inset: 0 0 auto;
-        height: 980px;
-        content: "";
         pointer-events: none;
-        background:
-          radial-gradient(ellipse at 82% 28%, rgba(163, 143, 215, .38), transparent 36%),
-          radial-gradient(ellipse at 18% 8%, rgba(207, 165, 133, .25), transparent 34%),
-          linear-gradient(180deg, #ddd8e6, var(--paper));
+        overflow: hidden;
       }
-      a { color: inherit; text-decoration: none; }
-      .shell { position: relative; z-index: 1; width: min(1160px, calc(100% - 56px)); margin: 0 auto; }
-      .topbar { position: relative; z-index: 4; }
-      .nav { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(58, 53, 43, .09); }
-      .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: .12em; }
-      .brand img { width: 38px; height: 38px; border-radius: 12px; box-shadow: 0 5px 16px rgba(44, 35, 91, .16); }
-      .brand-word span { color: var(--violet); }
-      .nav-links { display: flex; align-items: center; gap: 30px; color: #383341; font-size: 12px; font-weight: 700; }
-      .nav-links a { transition: color .2s ease; }
-      .nav-links a:hover { color: var(--violet); }
-      .nav-download { padding: 11px 16px; border: 1px solid #bdb4d4; border-radius: 10px; color: var(--violet-dark); background: rgba(231,226,236,.82); }
-      .nav-download:hover { background: #e7e2ec; }
-      .nav-tools { display: flex; align-items: center; gap: 8px; margin-left: 22px; }
-      .language-toggle, .theme-toggle { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #bdb4d4; border-radius: 10px; color: #483982; background: rgba(231,226,236,.9); font: inherit; font-size: 10px; font-weight: 850; cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-      .language-toggle { min-width: 42px; letter-spacing: .04em; }
-      .language-toggle:hover, .theme-toggle:hover { transform: translateY(-1px); border-color: #9988d4; background: #e7e2ec; }
-      .language-toggle:focus-visible, .theme-toggle:focus-visible { outline: 3px solid rgba(115,86,242,.38); outline-offset: 3px; }
-      .theme-toggle-icon { color: #6750c7; font-size: 14px; }
-      .hero { padding: 78px 0 40px; text-align: center; }
-      .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #c3b9db; border-radius: 99px; color: #4e3f88; background: rgba(231,226,236,.9); font-size: 10px; font-weight: 800; letter-spacing: .09em; }
-      .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #8e73ff; box-shadow: 0 0 0 4px rgba(142,115,255,.13); }
-      h1 { max-width: 920px; margin: 25px auto 16px; font-size: clamp(48px, 7.6vw, 88px); line-height: .98; letter-spacing: -.075em; font-weight: 820; }
-      .title-accent { color: var(--violet); }
-      .hero-copy { max-width: 600px; margin: 0 auto; color: #403b49; font-size: 15px; line-height: 1.8; }
-      .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 25px; }
-      .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid transparent; border-radius: 11px; font-size: 12px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
-      .button:hover { transform: translateY(-3px); }
-      .button:focus-visible, .nav a:focus-visible { outline: 3px solid rgba(115,86,242,.38); outline-offset: 3px; }
-      .button-primary { color: white; background: linear-gradient(115deg, #8066f7, #6447e5); box-shadow: 0 8px 22px rgba(108,81,226,.23); }
-      .button-primary:hover { box-shadow: 0 12px 28px rgba(108,81,226,.34); }
-      .button-secondary { border-color: #bdb4d4; color: #483982; background: rgba(231,226,236,.9); }
-      .button-secondary:hover { border-color: #9988d4; background: #e7e2ec; }
-      .button[aria-disabled="true"] { cursor: wait; opacity: .65; }
-      .platform-icon-small { display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid currentColor; border-radius: 5px; font-size: 9px; font-weight: 850; }
-      .release-line { min-height: 16px; margin: 12px 0 0; color: #514b59; font-size: 11px; font-weight: 600; }
-      .hero-proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 21px; }
-      .proof-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid rgba(59,49,78,.17); border-radius: 99px; color: #393442; background: rgba(222,217,230,.92); font-size: 10px; font-weight: 700; }
-      .proof-pill b { color: #6a51da; font-size: 12px; }
-
-      .showcase { position: relative; width: min(1040px, calc(100% - 80px)); margin: 36px auto 0; perspective: 1300px; }
-      .showcase-halo { position: absolute; inset: 10% -7% -14%; border-radius: 50%; background: linear-gradient(110deg, rgba(227,163,129,.32), rgba(147,124,224,.35), rgba(151,204,175,.28)); filter: blur(55px); opacity: .75; animation: halo-breathe 8s ease-in-out infinite; }
-      .showcase-spark { position: absolute; z-index: 2; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 14px; color: #684ce3; background: rgba(255,255,255,.86); box-shadow: 0 12px 32px rgba(61,46,137,.13); font-size: 18px; animation: bob 5s ease-in-out infinite; }
-      .spark-one { top: 16%; left: -32px; transform: rotate(-12deg); }
-      .spark-two { right: -25px; bottom: 17%; color: #de7956; animation-delay: -2s; }
-      .preview-frame { position: relative; z-index: 1; padding: 9px; border: 1px solid rgba(238,234,244,.82); border-radius: 22px; background: rgba(226,221,234,.94); box-shadow: 0 38px 100px rgba(62,49,117,.2), 0 8px 24px rgba(62,49,117,.08); transform: rotateX(2deg); animation: preview-enter .8s .12s both, preview-float 8s 1s ease-in-out infinite; }
-      .launcher-screen { overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 15px; background: #171622; }
-      .launcher-preview-image { display: block; width: 100%; height: auto; }
-
-      .strip { padding: 18px 0; border-top: 1px solid rgba(58,53,43,.12); border-bottom: 1px solid rgba(58,53,43,.12); background: rgba(198,192,209,.58); }
-      .strip-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 32px; color: #393442; font-size: 10px; font-weight: 750; }
-      .strip-inner span { display: inline-flex; align-items: center; gap: 8px; }
-      .strip-inner i { color: var(--violet); font-size: 14px; font-style: normal; }
-      .features { padding: 100px 0 105px; }
-      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 30px; }
-      .section-heading h2 { max-width: 540px; margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -.065em; }
-      .section-heading p { max-width: 350px; margin: 0 0 5px; color: #4b4552; font-size: 13px; line-height: 1.8; }
-      .section-kicker { display: block; margin-bottom: 12px; color: var(--violet-dark); font-size: 10px; font-weight: 850; letter-spacing: .1em; }
-      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .feature-card { position: relative; min-height: 205px; overflow: hidden; padding: 23px; border: 1px solid rgba(53,45,30,.1); border-radius: 17px; background: var(--white); box-shadow: 0 7px 22px rgba(61,49,25,.055); transition: transform .25s ease, box-shadow .25s ease; }
-      .feature-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(61,49,25,.09); }
-      .feature-card:nth-child(2) { background: #d9d2e8; }
-      .feature-card:nth-child(3) { background: #d8e2cf; }
-      .feature-symbol { width: 41px; height: 41px; display: grid; place-items: center; margin-bottom: 27px; border-radius: 13px; color: #674bd7; background: #eee9ff; font-size: 17px; }
-      .feature-card:nth-child(2) .feature-symbol { color: #b26043; background: #ffe8de; }
-      .feature-card:nth-child(3) .feature-symbol { color: #4a8458; background: #dff0d3; }
-      .feature-card h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: -.02em; }
-      .feature-card p { max-width: 295px; margin: 0; color: #494450; font-size: 12px; line-height: 1.75; }
-
-      .download-section { overflow: hidden; padding: 84px 0 90px; color: white; background: #292044; }
-      .download-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 55px; }
-      .download-copy .section-kicker { color: #c5b7ff; }
-      .download-copy h2 { max-width: 440px; margin: 0; font-size: clamp(38px, 5.5vw, 60px); line-height: 1.02; letter-spacing: -.07em; }
-      .download-copy p { max-width: 370px; margin: 17px 0 0; color: #c3bdd5; font-size: 13px; line-height: 1.8; }
-      .download-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .download-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 205px; padding: 21px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(255,255,255,.075); transition: transform .22s ease, background .22s ease, border-color .22s ease; }
-      .download-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.11); }
-      .download-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
-      .download-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; color: #e9e1ff; background: rgba(255,255,255,.08); font-size: 17px; }
-      .download-card-top small { color: #beb5d4; font-size: 9px; }
-      .download-card h3 { margin: 20px 0 5px; font-size: 14px; }
-      .download-card p { margin: 0; color: #bbb4ca; font-size: 10px; }
-      .download-card .button { min-height: 39px; margin-top: auto; padding: 0 13px; font-size: 10px; }
-      .button-light { color: #33275c; background: #f4f0ff; }
-      .button-light:hover { background: white; }
-      .release-note { min-height: 16px; margin: 14px 0 0; color: #bdb5ce; font-size: 10px; }
-      footer { padding: 24px 0 30px; color: #494450; font-size: 11px; }
-      .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-      .footer-links { display: flex; gap: 20px; }
-      .footer-links a:hover { color: var(--violet); }
-      .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
-      .reveal.visible { opacity: 1; transform: translateY(0); }
-      .snow-layer { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; display: none; }
-      .snowflake { position: absolute; top: -24px; left: var(--flake-x); color: rgba(120, 151, 196, .62); font-size: var(--flake-size); line-height: 1; text-shadow: 0 0 12px rgba(188, 208, 244, .72); opacity: var(--flake-opacity); animation: snow-fall var(--flake-duration) ease-in-out var(--flake-delay) infinite; will-change: transform; }
-      @keyframes snow-fall {
-        0% { transform: translate3d(0, -8vh, 0) rotate(0); }
-        50% { transform: translate3d(24px, 52vh, 0) rotate(150deg); }
-        100% { transform: translate3d(-8px, 112vh, 0) rotate(300deg); }
+      .aurora-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.85;
+        animation: aurora-drift 16s ease-in-out infinite alternate;
       }
-      html[data-winter-theme="true"] {
-        color-scheme: light;
-        color: #2d3a52;
-        background: #f0f5fd;
-        --ink: #2d3a52;
-        --muted: #65738a;
-        --paper: #f0f5fd;
-        --white: #fbfcff;
-        --line: #d7e1f0;
-        --violet: #7189c6;
-        --violet-dark: #536b9c;
-        --lilac: #e8edfa;
-        --lime: #e2effd;
-        --coral: #d9a1b6;
+      .aurora-1 {
+        top: -14%;
+        left: 12%;
+        width: 560px;
+        height: 420px;
+        background: var(--aurora-1);
       }
-      html[data-winter-theme="true"] body { background: var(--paper); color: var(--ink); }
-      html[data-winter-theme="true"] body::before {
-        height: 1380px;
-        background:
-          radial-gradient(ellipse at 82% 24%, rgba(166, 188, 236, .48), transparent 38%),
-          radial-gradient(ellipse at 17% 12%, rgba(248, 218, 231, .54), transparent 35%),
-          radial-gradient(ellipse at 53% 72%, rgba(199, 229, 244, .5), transparent 42%),
-          linear-gradient(180deg, #fbfcff, var(--paper));
+      .aurora-2 {
+        top: 6%;
+        right: 8%;
+        width: 480px;
+        height: 440px;
+        background: var(--aurora-2);
+        animation-delay: -5s;
+      }
+      .aurora-3 {
+        top: 42%;
+        left: 50%;
+        width: 520px;
+        height: 340px;
+        transform: translateX(-50%);
+        background: var(--aurora-3);
+        animation-delay: -9s;
+      }
+      .voxel-grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--line) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(ellipse 80% 55% at 50% 18%, rgba(0, 0, 0, 0.55), transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 18%, rgba(0, 0, 0, 0.55), transparent 80%);
+        opacity: 0.45;
+      }
+
+      @keyframes aurora-drift {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(35px, -25px, 0) scale(1.08); }
+        100% { transform: translate3d(-25px, 20px, 0) scale(0.95); }
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 2;
+        width: min(1160px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      /* ================= ÜST YILBAŞI IŞIKLARI ================= */
+      #snow-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+
+      .holiday-lights {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 46;
+        display: flex;
+        justify-content: space-around;
+        padding: 0 8px;
+        height: 22px;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+      .holiday-lights::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        height: 11px;
+        border-bottom: 1.5px solid rgba(155, 145, 190, 0.35);
+      }
+      .bulb {
+        position: relative;
+        top: 4px;
+        width: 8px;
+        height: 12px;
+        border-radius: 50% 50% 58% 58%;
         transform-origin: top center;
-        animation: winter-aurora 18s ease-in-out infinite alternate;
+        animation:
+          bulb-glow 2.2s ease-in-out infinite alternate,
+          bulb-sway 4.5s ease-in-out infinite alternate;
       }
-      html[data-winter-theme="true"] .snow-layer { display: block; }
-      html[data-winter-theme="true"] .nav { border-bottom-color: rgba(127, 149, 187, .2); }
-      html[data-winter-theme="true"] .nav-links { color: #48566e; }
-      html[data-winter-theme="true"] .nav-download,
-      html[data-winter-theme="true"] .language-toggle,
-      html[data-winter-theme="true"] .theme-toggle {
-        border-color: rgba(151, 171, 207, .38);
-        color: #435878;
-        background: rgba(255, 255, 255, .68);
-        box-shadow: 0 5px 16px rgba(88, 110, 158, .08), inset 0 1px 0 rgba(255, 255, 255, .92);
+      .bulb::before {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: 2px;
+        width: 4px;
+        height: 3px;
+        border-radius: 1px;
+        background: #473f61;
+      }
+      .bulb:nth-child(4n + 1) {
+        background: #ff5d6c;
+        box-shadow: 0 2px 14px rgba(255, 93, 108, 0.9);
+        animation-delay: 0s, -0.4s;
+      }
+      .bulb:nth-child(4n + 2) {
+        background: #fbbf24;
+        box-shadow: 0 2px 14px rgba(251, 191, 36, 0.9);
+        animation-delay: 0.55s, -1.2s;
+      }
+      .bulb:nth-child(4n + 3) {
+        background: #34d399;
+        box-shadow: 0 2px 14px rgba(52, 211, 153, 0.9);
+        animation-delay: 1.1s, -2.1s;
+      }
+      .bulb:nth-child(4n + 4) {
+        background: #38bdf8;
+        box-shadow: 0 2px 14px rgba(56, 189, 248, 0.9);
+        animation-delay: 1.65s, -3s;
+      }
+
+      @keyframes bulb-glow {
+        0% { opacity: 0.45; filter: brightness(0.85); }
+        100% { opacity: 1; filter: brightness(1.25); }
+      }
+      @keyframes bulb-sway {
+        0% { transform: rotate(-5deg); }
+        100% { transform: rotate(5deg); }
+      }
+
+      /* ================= CANLI DISCORD ORTAK STİLLERİ ================= */
+      .discord-svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        fill: currentColor;
+      }
+      .live-dot {
+        position: relative;
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--emerald-mc);
+        flex-shrink: 0;
+      }
+      .live-dot::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        background: var(--emerald-mc);
+        opacity: 0.45;
+        animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      @keyframes radar-ping {
+        0% { transform: scale(0.8); opacity: 0.65; }
+        100% { transform: scale(2.1); opacity: 0; }
+      }
+
+      /* Üst Menü Discord Kapsülü */
+      .nav-discord-pill {
+        height: 34px;
+        padding: 0 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid rgba(88, 101, 242, 0.36);
+        border-radius: 10px;
+        background: var(--discord-soft);
+        color: var(--ink);
+        font-size: 11.5px;
+        font-weight: 800;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      }
+      .nav-discord-pill .discord-svg {
+        color: #7289da;
+      }
+      [data-theme="light"] .nav-discord-pill .discord-svg {
+        color: var(--discord);
+      }
+      .nav-discord-pill:hover {
+        transform: translateY(-2px);
+        border-color: var(--discord);
+        background: rgba(88, 101, 242, 0.24);
+        box-shadow: 0 6px 18px rgba(88, 101, 242, 0.24);
+      }
+      .nav-discord-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding-left: 7px;
+        border-left: 1px solid var(--line-strong);
+        font-size: 10.5px;
+        font-weight: 850;
+        color: var(--emerald-mc);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Hero Canlı Discord Kartı / Rozeti */
+      .hero-discord-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
+      }
+      .hero-discord-badge {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 15px;
+        border: 1px solid rgba(88, 101, 242, 0.38);
+        border-radius: 99px;
+        background: linear-gradient(120deg, rgba(88, 101, 242, 0.16), var(--pill-bg) 65%);
         backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-size: 11.5px;
+        font-weight: 750;
+        color: var(--ink);
+        box-shadow: 0 10px 28px rgba(88, 101, 242, 0.15);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
       }
-      html[data-winter-theme="true"] .nav-download:hover,
-      html[data-winter-theme="true"] .language-toggle:hover,
-      html[data-winter-theme="true"] .theme-toggle:hover { border-color: rgba(122, 147, 195, .7); background: rgba(255, 255, 255, .9); }
-      html[data-winter-theme="true"] .theme-toggle-icon { color: #778fca; }
-      html[data-winter-theme="true"] .eyebrow { border-color: rgba(157, 175, 211, .48); color: #596e98; background: rgba(255, 255, 255, .62); box-shadow: 0 8px 24px rgba(98, 120, 170, .08); backdrop-filter: blur(12px); }
-      html[data-winter-theme="true"] .eyebrow-dot { background: #91a8dc; box-shadow: 0 0 0 4px rgba(145, 168, 220, .16), 0 0 14px rgba(145, 168, 220, .44); }
-      html[data-winter-theme="true"] h1,
-      html[data-winter-theme="true"] .section-heading h2,
-      html[data-winter-theme="true"] .download-copy h2 { font-family: "Segoe UI Variable Display", "Aptos Display", "Trebuchet MS", system-ui, sans-serif; font-weight: 760; }
-      html[data-winter-theme="true"] .title-accent,
-      html[data-winter-theme="true"] .section-heading h2 span:last-child,
-      html[data-winter-theme="true"] .download-copy h2 span:last-child {
-        font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-        font-style: italic;
-        font-weight: 500;
-        letter-spacing: -.055em;
+      .hero-discord-badge:hover {
+        transform: translateY(-2px);
+        border-color: var(--discord);
+        box-shadow: 0 14px 34px rgba(88, 101, 242, 0.28);
       }
-      html[data-winter-theme="true"] .title-accent,
-      html[data-winter-theme="true"] .brand-word span { color: #a9e5ff; }
-      html[data-winter-theme="true"] .title-accent {
-        color: transparent;
-        background: linear-gradient(105deg, #718ac5 4%, #9a8fc9 48%, #c78da8 96%);
-        background-size: 180% 100%;
-        background-clip: text;
+      .hero-discord-icon-box {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--discord);
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(88, 101, 242, 0.45);
+      }
+      .hero-discord-stats {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .hero-discord-stats strong {
+        color: var(--emerald-mc);
+        font-weight: 850;
+      }
+      .hero-discord-sep {
+        color: var(--muted);
+        opacity: 0.55;
+      }
+      .hero-discord-total {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .hero-discord-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 99px;
+        background: rgba(88, 101, 242, 0.22);
+        color: #c7d2fe;
+        font-size: 10.5px;
+        font-weight: 850;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      [data-theme="light"] .hero-discord-cta {
+        color: var(--discord);
+        background: rgba(88, 101, 242, 0.15);
+      }
+      .hero-discord-badge:hover .hero-discord-cta {
+        background: var(--discord);
+        color: #ffffff;
+      }
+
+      /* ================= NAVBAR ================= */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--line);
+        transition: background-color 0.35s ease, border-color 0.35s ease;
+      }
+      .nav {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+      }
+      .brand-logo-wrap {
+        position: relative;
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        object-fit: cover;
+        box-shadow: 0 6px 18px rgba(105, 76, 226, 0.32);
+      }
+      .logo-fallback {
+        display: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        place-items: center;
+        font-weight: 900;
+        font-size: 16px;
+        color: #fff;
+        background: linear-gradient(135deg, #8b6dff, #38bdf8);
+        box-shadow: 0 6px 18px rgba(105, 76, 226, 0.32);
+      }
+      .brand-word span {
+        color: var(--violet);
+      }
+
+      .santa-hat {
+        position: absolute;
+        top: -14px;
+        left: -10px;
+        width: 29px;
+        height: 29px;
+        transform: rotate(-16deg);
+        pointer-events: none;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      }
+      .brand:hover .santa-hat {
+        transform: rotate(-6deg) translateY(-3px) scale(1.06);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12px;
+        font-weight: 750;
+      }
+      .nav-link-text {
+        border: 0;
+        padding: 0;
+        background: none;
+        font: inherit;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      .nav-link-text:hover {
+        color: var(--ink);
+      }
+
+      .nav-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--pill-bg);
+      }
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.06em;
+        padding: 5px 8px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .lang-btn.active {
+        background: var(--violet-dark);
+        color: #ffffff;
+        box-shadow: 0 2px 10px rgba(105, 76, 226, 0.4);
+      }
+      .lang-btn:hover:not(.active) {
+        color: var(--ink);
+      }
+
+      .icon-btn {
+        height: 34px;
+        min-width: 34px;
+        padding: 0 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--pill-bg);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      }
+      .icon-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--violet);
+      }
+      .icon-btn[aria-pressed="false"] {
+        opacity: 0.52;
+      }
+
+      .nav-download {
+        padding: 9px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        color: #ffffff;
+        background: linear-gradient(120deg, var(--violet), var(--violet-dark));
+        box-shadow: 0 4px 16px rgba(105, 76, 226, 0.32);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .nav-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(105, 76, 226, 0.48);
+      }
+
+      /* ================= HERO ALANI ================= */
+      .hero {
+        padding: 72px 0 44px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        padding: 7px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 99px;
+        background: var(--pill-bg);
+        backdrop-filter: blur(10px);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.09em;
+        box-shadow: 0 8px 26px rgba(105, 76, 226, 0.14);
+      }
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--emerald-mc);
+        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+      @keyframes pulse-dot {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+      }
+      .festive-countdown {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding-left: 9px;
+        border-left: 1px solid var(--line-strong);
+        color: var(--festive-gold);
+        font-weight: 850;
+      }
+      [data-theme="light"] .festive-countdown {
+        color: var(--festive-red);
+      }
+
+      h1 {
+        max-width: 940px;
+        margin: 26px auto 18px;
+        font-size: clamp(46px, 7.6vw, 88px);
+        line-height: 0.97;
+        letter-spacing: -0.07em;
+        font-weight: 850;
+      }
+      .title-accent {
+        background: linear-gradient(110deg, var(--violet-bright) 0%, var(--cyan-ice) 52%, var(--emerald-mc) 100%);
+        background-size: 200% auto;
         -webkit-background-clip: text;
-        animation: winter-title-shimmer 9s ease-in-out infinite;
-        filter: drop-shadow(0 8px 14px rgba(125, 141, 190, .14));
+        background-clip: text;
+        color: transparent;
+        animation: shimmer-text 6s linear infinite;
       }
-      html[data-winter-theme="true"] .brand-word span { color: #718ac5; }
-      html[data-winter-theme="true"] .hero-copy,
-      html[data-winter-theme="true"] .section-heading p,
-      html[data-winter-theme="true"] .feature-card p { color: #5b6a82; }
-      html[data-winter-theme="true"] .button-primary { color: #fff; background: linear-gradient(115deg, #647caf, #8298c6); box-shadow: 0 10px 24px rgba(100, 124, 175, .24); }
-      html[data-winter-theme="true"] .button-primary:hover { box-shadow: 0 13px 30px rgba(100, 124, 175, .34); }
-      html[data-winter-theme="true"] .button-secondary { border-color: rgba(144, 164, 201, .4); color: #435878; background: rgba(255, 255, 255, .62); box-shadow: 0 8px 20px rgba(94, 117, 168, .08); backdrop-filter: blur(12px); }
-      html[data-winter-theme="true"] .button-secondary:hover { border-color: rgba(122, 147, 195, .72); background: rgba(255, 255, 255, .88); }
-      html[data-winter-theme="true"] .release-line,
-      html[data-winter-theme="true"] .proof-pill,
-      html[data-winter-theme="true"] .strip-inner,
-      html[data-winter-theme="true"] footer { color: #596981; }
-      html[data-winter-theme="true"] .proof-pill { border-color: rgba(149, 169, 205, .32); color: #4c5f7c; background: rgba(255, 255, 255, .58); box-shadow: 0 5px 16px rgba(91, 112, 160, .06); backdrop-filter: blur(10px); }
-      html[data-winter-theme="true"] .proof-pill b,
-      html[data-winter-theme="true"] .strip-inner i { color: #758ac0; }
-      html[data-winter-theme="true"] .showcase-halo { background: linear-gradient(110deg, rgba(167, 193, 239, .44), rgba(190, 171, 221, .38), rgba(237, 191, 207, .32)); }
-      html[data-winter-theme="true"] .showcase-spark { border-color: rgba(255, 255, 255, .92); color: #7188c4; background: rgba(255, 255, 255, .82); box-shadow: 0 12px 32px rgba(103, 120, 171, .18); backdrop-filter: blur(10px); }
-      html[data-winter-theme="true"] .spark-two { color: #bf839f; }
-      html[data-winter-theme="true"] .preview-frame { border-color: rgba(255, 255, 255, .86); background: rgba(255, 255, 255, .62); box-shadow: 0 38px 100px rgba(81, 101, 151, .2), 0 0 38px rgba(147, 166, 217, .2), inset 0 1px 0 rgba(255, 255, 255, .96); backdrop-filter: blur(18px); }
-      html[data-winter-theme="true"] .strip { border-color: rgba(151, 171, 207, .2); background: rgba(224, 233, 248, .62); }
-      html[data-winter-theme="true"] .section-kicker { color: #6179aa; }
-      html[data-winter-theme="true"] .feature-card { border-color: rgba(155, 174, 209, .28); background: linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(238, 243, 252, .88)); box-shadow: 0 14px 36px rgba(91, 108, 151, .1), inset 0 1px 0 rgba(255, 255, 255, .96); backdrop-filter: blur(12px); }
-      html[data-winter-theme="true"] .feature-card:nth-child(2) { background: linear-gradient(145deg, rgba(255, 250, 253, .94), rgba(246, 235, 244, .9)); }
-      html[data-winter-theme="true"] .feature-card:nth-child(3) { background: linear-gradient(145deg, rgba(250, 253, 255, .96), rgba(231, 243, 249, .9)); }
-      html[data-winter-theme="true"] .feature-symbol,
-      html[data-winter-theme="true"] .feature-card:nth-child(2) .feature-symbol,
-      html[data-winter-theme="true"] .feature-card:nth-child(3) .feature-symbol { color: #7186bb; background: rgba(177, 194, 232, .24); }
-      html[data-winter-theme="true"] .feature-card:nth-child(2) .feature-symbol { color: #b47d99; background: rgba(235, 193, 211, .28); }
-      html[data-winter-theme="true"] .feature-card:nth-child(3) .feature-symbol { color: #6b9aa8; background: rgba(177, 216, 224, .3); }
-      html[data-winter-theme="true"] .download-section { color: #2d3a52; background: linear-gradient(125deg, #e1ebf8 0%, #ebe8f6 52%, #f5eaf0 100%); }
-      html[data-winter-theme="true"] .download-copy .section-kicker { color: #6179aa; }
-      html[data-winter-theme="true"] .download-copy p { color: #5b6a82; }
-      html[data-winter-theme="true"] .download-card { border-color: rgba(255, 255, 255, .88); color: #2d3a52; background: linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(247, 249, 255, .66)); box-shadow: 0 14px 36px rgba(87, 105, 151, .1), inset 0 1px 0 rgba(255, 255, 255, .96); backdrop-filter: blur(14px); }
-      html[data-winter-theme="true"] .download-card:hover { border-color: rgba(255, 255, 255, .98); background: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(249, 247, 255, .84)); box-shadow: 0 20px 42px rgba(87, 105, 151, .16); }
-      html[data-winter-theme="true"] .download-icon { border-color: rgba(141, 162, 202, .3); color: #6079ad; background: rgba(222, 231, 248, .72); }
-      html[data-winter-theme="true"] .download-card-top small,
-      html[data-winter-theme="true"] .download-card p,
-      html[data-winter-theme="true"] .release-note { color: #63728a; }
-      html[data-winter-theme="true"] .button-light { color: #455b83; background: linear-gradient(110deg, #fff, #e2e9f8); box-shadow: 0 8px 18px rgba(85, 105, 154, .12); }
-      html[data-winter-theme="true"] .button-light:hover { background: #fff; }
-      html[data-winter-theme="true"] .footer-links a:hover { color: #7189c6; }
-      html[data-winter-theme="true"] .snowflake { filter: drop-shadow(0 0 5px rgba(145, 168, 220, .52)); }
-      @media (max-width: 640px) {
-        .nav { gap: 10px; }
-        .nav-tools { gap: 5px; margin-left: 8px; }
-        .nav-links { margin-left: auto; }
-        .nav-links a:not(.nav-download) { display: none; }
-        .nav-download { display: none; }
-        .language-toggle, .theme-toggle { min-height: 34px; padding: 0 9px; font-size: 9px; }
-        .theme-toggle { gap: 5px; }
+      @keyframes shimmer-text {
+        0% { background-position: 0% center; }
+        100% { background-position: 200% center; }
       }
-      @media (max-width: 390px) {
-        .theme-toggle-label { display: none; }
+
+      .hero-copy {
+        max-width: 610px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 15.5px;
+        line-height: 1.78;
       }
-      @media (prefers-reduced-motion: reduce) {
-        .snow-layer { display: none !important; }
-        html[data-winter-theme="true"] body::before,
-        html[data-winter-theme="true"] .title-accent { animation: none; }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
       }
-      @keyframes winter-aurora { from { transform: translateY(-8px); } to { transform: translateY(12px); } }
-      @keyframes winter-title-shimmer { 0%, 100% { background-position: 0 50%; } 50% { background-position: 100% 50%; } }
-      @keyframes halo-breathe { 0%, 100% { transform: scale(.96); opacity: .68; } 50% { transform: scale(1.04); opacity: .95; } }
-      @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-      @keyframes preview-enter { from { opacity: 0; transform: translateY(20px) rotateX(2deg) scale(.99); } to { opacity: 1; transform: translateY(0) rotateX(2deg) scale(1); } }
-      @keyframes preview-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-      @media (max-width: 900px) {
-        .hero { padding-top: 65px; }
-        .showcase { width: calc(100% - 46px); }
-        .app-layout { grid-template-columns: 145px minmax(0, 1fr); }
-        .app-activity { display: none; }
-        .download-layout { grid-template-columns: 1fr; gap: 32px; }
-        .download-copy h2 { max-width: 620px; }
-        .download-copy p { max-width: 560px; }
+      .button {
+        position: relative;
+        overflow: hidden;
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        font-size: 12.5px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
       }
-      @media (max-width: 640px) {
-        .shell { width: calc(100% - 36px); }
-        .nav { height: 70px; }
-        .brand { font-size: 11px; }
-        .brand img { width: 34px; height: 34px; }
-        .nav-links { gap: 13px; font-size: 10px; }
-        .nav-links a:first-child { display: none; }
-        .nav-download { padding: 9px 11px; }
-        .hero { padding: 56px 0 31px; }
-        .eyebrow { font-size: 9px; }
-        h1 { max-width: 520px; margin-top: 21px; font-size: clamp(43px, 12.5vw, 68px); }
-        .hero-copy { max-width: 440px; font-size: 13px; }
-        .hero-actions { gap: 8px; margin-top: 21px; }
-        .button { min-height: 45px; padding: 0 13px; font-size: 10px; }
-        .hero-proof { gap: 6px; margin-top: 17px; }
-        .proof-pill { padding: 6px 8px; font-size: 9px; }
-        .showcase { width: calc(100% - 2px); margin-top: 27px; }
-        .preview-frame { padding: 5px; border-radius: 16px; }
-        .launcher-screen { border-radius: 12px; }
-        .spark-one { top: 12%; left: -6px; width: 32px; height: 32px; }
-        .spark-two { right: -5px; bottom: 13%; width: 32px; height: 32px; }
-        .strip-inner { gap: 9px 16px; font-size: 9px; }
-        .features { padding: 72px 0; }
-        .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 22px; }
-        .section-heading h2 { font-size: 38px; }
-        .section-heading p { font-size: 12px; }
-        .feature-grid { grid-template-columns: 1fr; gap: 9px; }
-        .feature-card { min-height: 0; padding: 17px; }
-        .feature-symbol { width: 36px; height: 36px; margin-bottom: 15px; }
-        .download-section { padding: 65px 0; }
-        .download-layout { gap: 25px; }
-        .download-copy h2 { font-size: 43px; }
-        .download-copy p { font-size: 12px; }
-        .download-grid { gap: 9px; }
-        .download-card { min-height: 185px; padding: 15px; }
-        .download-card h3 { font-size: 12px; }
-        .download-card p { font-size: 9px; }
-        .download-card .button { min-height: 36px; font-size: 9px; }
-        .footer-row { align-items: flex-start; flex-direction: column; }
+      .button:hover {
+        transform: translateY(-3px);
       }
-      @media (max-width: 390px) {
+      .button:focus-visible,
+      .nav a:focus-visible,
+      .nav-link-text:focus-visible,
+      .icon-btn:focus-visible,
+      .lang-btn:focus-visible,
+      .changelog-trigger-pill:focus-visible,
+      .hero-discord-badge:focus-visible,
+      .modal-close-btn:focus-visible,
+      .changelog-tab:focus-visible {
+        outline: 3px solid rgba(139, 109, 255, 0.5);
+        outline-offset: 3px;
+      }
+      .button-primary {
+        color: #ffffff;
+        background: linear-gradient(115deg, #8b6dff, #5b3ce0 60%, #3b82f6);
+        background-size: 160% 160%;
+        box-shadow: 0 12px 30px rgba(105, 76, 226, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+      .button-primary::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 65%;
+        height: 100%;
+        transform: skewX(-22deg);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+        transition: left 0.65s ease;
+      }
+      .button-primary:hover::after {
+        left: 160%;
+      }
+      .button-primary:hover {
+        box-shadow: 0 16px 38px rgba(105, 76, 226, 0.55);
+      }
+
+      .button-secondary {
+        border-color: var(--line-strong);
+        color: var(--ink);
+        background: var(--pill-bg);
+        backdrop-filter: blur(10px);
+      }
+      .button-secondary:hover {
+        border-color: var(--violet);
+        background: var(--bg-elevated);
+      }
+      .button[aria-disabled="true"] {
+        cursor: wait;
+        opacity: 0.68;
+      }
+
+      .platform-icon-small {
+        display: grid;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        border: 1px solid currentColor;
+        border-radius: 5px;
+        font-size: 9.5px;
+        font-weight: 900;
+      }
+
+      /* Sürüm Satırı + Yama Notları Rozeti */
+      .release-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .release-line {
+        min-height: 18px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 650;
+      }
+      .changelog-trigger-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border: 1px solid var(--line-strong);
+        border-radius: 99px;
+        background: rgba(139, 109, 255, 0.13);
+        color: var(--violet-bright);
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .changelog-trigger-pill:hover {
+        transform: translateY(-2px);
+        background: rgba(139, 109, 255, 0.24);
+        border-color: var(--violet);
+        box-shadow: 0 4px 14px rgba(139, 109, 255, 0.25);
+      }
+
+      .hero-proof {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 18px;
+      }
+      .proof-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        color: var(--ink);
+        background: var(--pill-bg);
+        font-size: 10.5px;
+        font-weight: 750;
+      }
+      .proof-pill b {
+        color: var(--emerald-mc);
+        font-size: 12px;
+      }
+
+      /* ================= 3B LAUNCHER VİTRİNİ & VOKSEL KÜPLER ================= */
+      .showcase {
+        position: relative;
+        width: min(1040px, calc(100% - 48px));
+        margin: 38px auto 0;
+        perspective: 1400px;
+      }
+      .showcase-halo {
+        position: absolute;
+        inset: 6% -6% -12%;
+        border-radius: 50%;
+        background: linear-gradient(115deg, rgba(139, 109, 255, 0.36), rgba(56, 189, 248, 0.32), rgba(52, 211, 153, 0.24));
+        filter: blur(65px);
+        opacity: 0.85;
+        animation: halo-breathe 7s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .voxel-wrap {
+        position: absolute;
+        z-index: 5;
+        width: 44px;
+        height: 44px;
+        perspective: 300px;
+        pointer-events: none;
+        animation: voxel-float 5.5s ease-in-out infinite;
+      }
+      .voxel-left {
+        top: 14%;
+        left: -24px;
+      }
+      .voxel-right {
+        bottom: 15%;
+        right: -22px;
+        animation-delay: -2.7s;
+      }
+      .voxel-cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: voxel-spin 14s linear infinite;
+      }
+      .voxel-face {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        image-rendering: pixelated;
+      }
+      .voxel-ice .voxel-face {
+        background: linear-gradient(180deg, #ffffff 0 34%, #38bdf8 34% 52%, #5b4636 52% 100%);
+        box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.45);
+      }
+      .voxel-ice .face-top {
+        background: radial-gradient(circle at 35% 35%, #ffffff, #dbeafe);
+      }
+      .voxel-gift .voxel-face {
+        background:
+          linear-gradient(90deg, transparent 40%, #fbbf24 40% 60%, transparent 60%),
+          linear-gradient(180deg, transparent 40%, #fbbf24 40% 60%, transparent 60%),
+          linear-gradient(135deg, #e11d48, #9f1239);
+        box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.35);
+      }
+      .face-front  { transform: rotateY(0deg) translateZ(22px); }
+      .face-back   { transform: rotateY(180deg) translateZ(22px); }
+      .face-right  { transform: rotateY(90deg) translateZ(22px); }
+      .face-left   { transform: rotateY(-90deg) translateZ(22px); }
+      .face-top    { transform: rotateX(90deg) translateZ(22px); }
+      .face-bottom { transform: rotateX(-90deg) translateZ(22px); }
+
+      @keyframes voxel-spin {
+        0% { transform: rotateX(-22deg) rotateY(0deg); }
+        100% { transform: rotateX(-22deg) rotateY(360deg); }
+      }
+      @keyframes voxel-float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -12px; }
+      }
+
+      .preview-frame {
+        position: relative;
+        z-index: 2;
+        padding: 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 22px;
+        background: var(--bg-elevated);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-main);
+        transform-style: preserve-3d;
+        transform: rotateX(3deg) rotateY(0deg);
+        transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      }
+      .preview-frame::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 28px;
+        right: 28px;
+        height: 9px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, #ffffff 0%, rgba(224, 242, 254, 0.85) 100%);
+        box-shadow: 0 3px 12px rgba(56, 189, 248, 0.35);
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+      .preview-glare {
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        pointer-events: none;
+        background: radial-gradient(
+          circle 380px at var(--glare-x, 50%) var(--glare-y, 20%),
+          rgba(255, 255, 255, 0.16),
+          transparent 70%
+        );
+        z-index: 3;
+      }
+
+      .launcher-screen {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        background: #141220;
+      }
+      .launcher-preview-image {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* ================= SONSUZ KAYAN ŞERİT (MARQUEE) ================= */
+      .strip {
+        position: relative;
+        z-index: 2;
+        margin-top: 56px;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--strip-bg);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 38px;
+        animation: marquee-scroll 28s linear infinite;
+      }
+      .strip:hover .marquee-track {
+        animation-play-state: paused;
+      }
+      .marquee-group {
+        display: flex;
+        align-items: center;
+        gap: 38px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+      }
+      .marquee-group span {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        white-space: nowrap;
+      }
+      .marquee-group i {
+        color: var(--cyan-ice);
+        font-style: normal;
+        font-size: 14px;
+      }
+      @keyframes marquee-scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(-50% - 19px)); }
+      }
+
+      /* ================= ÖZELLİKLER (SPOTLIGHT BENTO) ================= */
+      .features {
+        padding: 100px 0 105px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 34px;
+      }
+      .section-heading h2 {
+        max-width: 560px;
+        margin: 0;
+        font-size: clamp(34px, 5vw, 54px);
+        line-height: 1.04;
+        letter-spacing: -0.06em;
+      }
+      .section-heading p {
+        max-width: 370px;
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.78;
+      }
+      .section-kicker {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: var(--violet-bright);
+        font-size: 10.5px;
+        font-weight: 850;
+        letter-spacing: 0.12em;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .spotlight-card {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: var(--bg-card);
+        backdrop-filter: blur(12px);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+      .spotlight-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          320px circle at var(--mx) var(--my),
+          rgba(139, 109, 255, 0.18),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .spotlight-card:hover::after {
+        opacity: 1;
+      }
+      .spotlight-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--line-strong);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
+      }
+
+      .feature-card {
+        min-height: 225px;
+        padding: 26px;
+      }
+      .feature-card:nth-child(2) {
+        background: var(--bg-card-2);
+      }
+      .feature-card:nth-child(3) {
+        background: var(--bg-card-3);
+      }
+      .feature-symbol {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 24px;
+        border-radius: 13px;
+        border: 1px solid rgba(139, 109, 255, 0.3);
+        color: var(--violet-bright);
+        background: rgba(139, 109, 255, 0.14);
+        font-size: 19px;
+        transition: transform 0.3s ease;
+      }
+      .feature-card:hover .feature-symbol {
+        transform: scale(1.1) rotate(-5deg);
+      }
+      .feature-card:nth-child(2) .feature-symbol {
+        color: var(--cyan-ice);
+        border-color: rgba(56, 189, 248, 0.3);
+        background: rgba(56, 189, 248, 0.14);
+      }
+      .feature-card:nth-child(3) .feature-symbol {
+        color: var(--emerald-mc);
+        border-color: rgba(52, 211, 153, 0.3);
+        background: rgba(52, 211, 153, 0.14);
+      }
+      .feature-card h3 {
+        margin: 0 0 9px;
+        font-size: 15.5px;
+        letter-spacing: -0.02em;
+      }
+      .feature-card p {
+        max-width: 305px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.75;
+      }
+
+      /* ================= İNDİRME BÖLÜMÜ ================= */
+      .download-section {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        padding: 88px 0 94px;
+        color: #ffffff;
+        background: var(--download-bg);
+        border-top: 1px solid var(--line);
+      }
+      .download-layout {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: center;
+        gap: 52px;
+      }
+      .download-copy .section-kicker {
+        color: #c4b5fd;
+      }
+      .download-copy h2 {
+        max-width: 450px;
+        margin: 0;
+        font-size: clamp(38px, 5.5vw, 60px);
+        line-height: 1.02;
+        letter-spacing: -0.065em;
+      }
+      .download-copy p {
+        max-width: 380px;
+        margin: 16px 0 0;
+        color: #c7c0dc;
+        font-size: 13.5px;
+        line-height: 1.8;
+      }
+      .download-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .download-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 215px;
+        padding: 23px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .download-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 20px;
+        right: 20px;
+        height: 3px;
+        border-radius: 0 0 8px 8px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+      .download-card-top {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .download-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        color: #ede9fe;
+        background: rgba(255, 255, 255, 0.09);
+        font-size: 18px;
+      }
+      .download-card-top small {
+        padding: 4px 8px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #d8d1eb;
+        font-size: 9.5px;
+        font-weight: 800;
+      }
+      .download-card h3 {
+        margin: 20px 0 6px;
+        font-size: 16px;
+      }
+      .download-card p {
+        margin: 0;
+        color: #bdb5d2;
+        font-size: 11.5px;
+      }
+      .download-card .button {
+        min-height: 42px;
+        margin-top: auto;
+        padding: 0 15px;
+        font-size: 11px;
+        width: 100%;
+      }
+      .button-light {
+        color: #1e1638;
+        background: #f5f3ff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      }
+      .button-light:hover {
+        background: #ffffff;
+      }
+      .release-note {
+        min-height: 16px;
+        margin: 14px 0 0;
+        color: #b8b0cc;
+        font-size: 11px;
+      }
+
+      /* ================= YAMA NOTLARI (CHANGELOG) MODAL ================= */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgba(6, 5, 14, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+      }
+      .modal-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .changelog-modal {
+        position: relative;
+        width: min(740px, 100%);
+        max-height: min(82vh, 760px);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line-strong);
+        border-radius: 24px;
+        background: var(--bg-modal);
+        color: var(--ink);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.6), 0 0 50px rgba(139, 109, 255, 0.16);
+        transform: translateY(18px) scale(0.97);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow: hidden;
+      }
+      .modal-backdrop.open .changelog-modal {
+        transform: translateY(0) scale(1);
+      }
+
+      .changelog-modal::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 36px;
+        right: 36px;
+        height: 3px;
+        border-radius: 0 0 8px 8px;
+        background: linear-gradient(90deg, transparent, var(--violet-bright), var(--cyan-ice), transparent);
+        pointer-events: none;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 26px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .modal-title-group h2 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .modal-title-group p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .modal-close-btn {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 11px;
+        background: var(--pill-bg);
+        color: var(--ink);
+        font-size: 15px;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .modal-close-btn:hover {
+        transform: rotate(90deg);
+        border-color: var(--festive-red);
+      }
+
+      .changelog-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 26px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(139, 109, 255, 0.04);
+      }
+      .changelog-tabs {
+        display: inline-flex;
+        gap: 6px;
+      }
+      .changelog-tab {
+        padding: 6px 13px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--pill-bg);
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .changelog-tab:hover {
+        color: var(--ink);
+      }
+      .changelog-tab.active {
+        background: var(--violet-dark);
+        border-color: var(--violet);
+        color: #ffffff;
+        box-shadow: 0 3px 12px rgba(105, 76, 226, 0.35);
+      }
+      .repo-ext-link {
+        font-size: 11px;
+        font-weight: 750;
+        color: var(--violet-bright);
+        transition: opacity 0.2s ease;
+      }
+      .repo-ext-link:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+
+      .changelog-body {
+        padding: 22px 26px 26px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .changelog-body::-webkit-scrollbar {
+        width: 7px;
+      }
+      .changelog-body::-webkit-scrollbar-thumb {
+        background: var(--line-strong);
+        border-radius: 99px;
+      }
+
+      .changelog-timeline {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding-left: 20px;
+      }
+      .changelog-timeline::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: 8px;
+        left: 5px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--violet), var(--cyan-ice), transparent);
+        border-radius: 99px;
+      }
+
+      .release-entry {
+        position: relative;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--bg-card);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+      .release-entry:hover {
+        border-color: var(--line-strong);
+      }
+      .release-entry::before {
+        content: "";
+        position: absolute;
+        top: 22px;
+        left: -20px;
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+        background: var(--violet);
+        border: 2px solid var(--bg-modal);
+        box-shadow: 0 0 0 3px rgba(139, 109, 255, 0.25);
+      }
+      .release-entry.is-latest::before {
+        background: var(--emerald-mc);
+        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.28);
+      }
+
+      .release-entry-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        margin-bottom: 12px;
+      }
+      .release-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+      }
+      .ver-title {
+        font-size: 15.5px;
+        font-weight: 850;
+        letter-spacing: -0.02em;
+      }
+      .badge-tag {
+        padding: 3px 8px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.04em;
+      }
+      .badge-latest {
+        background: rgba(52, 211, 153, 0.16);
+        color: var(--emerald-mc);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+      }
+      .badge-windows {
+        background: rgba(56, 189, 248, 0.15);
+        color: var(--cyan-ice);
+        border: 1px solid rgba(56, 189, 248, 0.32);
+      }
+      .badge-linux {
+        background: rgba(251, 191, 36, 0.15);
+        color: var(--festive-gold);
+        border: 1px solid rgba(251, 191, 36, 0.32);
+      }
+      .badge-universal {
+        background: rgba(139, 109, 255, 0.15);
+        color: var(--violet-bright);
+        border: 1px solid rgba(139, 109, 255, 0.32);
+      }
+      .release-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 650;
+      }
+
+      .md-notes {
+        font-size: 12.5px;
+        line-height: 1.72;
+        color: var(--ink);
+      }
+      .md-notes h4 {
+        margin: 12px 0 6px;
+        font-size: 13px;
+        color: var(--violet-bright);
+        letter-spacing: -0.01em;
+      }
+      .md-notes h4:first-child {
+        margin-top: 0;
+      }
+      .md-notes ul {
+        margin: 6px 0;
+        padding-left: 18px;
+      }
+      .md-notes li {
+        margin-bottom: 5px;
+      }
+      .md-notes li::marker {
+        color: var(--cyan-ice);
+      }
+      .md-notes p {
+        margin: 6px 0;
+        color: var(--muted);
+      }
+      .md-notes code {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: var(--code-bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+      }
+      .md-notes a {
+        color: var(--cyan-ice);
+        text-decoration: underline;
+      }
+      .md-fallback {
+        margin: 0;
+        color: var(--muted);
+        font-style: italic;
+        font-size: 12px;
+      }
+
+      .release-entry-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 14px;
+        padding-top: 11px;
+        border-top: 1px dashed var(--line);
+        font-size: 11px;
+      }
+      .entry-gh-link {
+        color: var(--muted);
+        font-weight: 700;
+        transition: color 0.2s ease;
+      }
+      .entry-gh-link:hover {
+        color: var(--ink);
+      }
+      .entry-dl-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 8px;
+        background: rgba(139, 109, 255, 0.16);
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 11px;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .entry-dl-link:hover {
+        background: var(--violet-dark);
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .changelog-state-box {
+        text-align: center;
+        padding: 38px 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .changelog-state-box .button {
+        margin-top: 14px;
+        min-height: 40px;
+        font-size: 11.5px;
+      }
+
+      /* ================= FOOTER ================= */
+      footer {
+        position: relative;
+        z-index: 2;
+        padding: 26px 0 34px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-weight: 700;
+      }
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--violet-bright);
+      }
+
+      /* ================= KIŞ EFEKTİ KAPATILDIĞINDA ================= */
+      body.festive-off #snow-canvas,
+      body.festive-off .holiday-lights,
+      body.festive-off .santa-hat,
+      body.festive-off .preview-frame::before,
+      body.festive-off .download-card::before {
+        opacity: 0;
+        pointer-events: none;
+      }
+      body.festive-off .festive-countdown {
+        display: none;
+      }
+
+      /* ================= ANİMASYONLAR & RESPONSIVE ================= */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @keyframes halo-breathe {
+        0%, 100% { transform: scale(0.96); opacity: 0.68; }
+        50% { transform: scale(1.05); opacity: 0.96; }
+      }
+
+      @media (max-width: 980px) {
+        .nav-discord-word {
+          display: none;
+        }
+        .nav-discord-count {
+          padding-left: 2px;
+          border-left: 0;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .hero { padding-top: 58px; }
+        .showcase { width: calc(100% - 28px); }
+        .download-layout { grid-template-columns: 1fr; gap: 34px; }
+        .download-copy h2, .download-copy p { max-width: 600px; }
+        .feature-grid { grid-template-columns: 1fr; }
+        .feature-card { min-height: 0; }
+        .section-heading { flex-direction: column; align-items: flex-start; gap: 12px; }
+      }
+
+      @media (max-width: 680px) {
+        .shell { width: calc(100% - 32px); }
+        .nav { height: 70px; gap: 8px; }
+        .nav-link-text { display: none; }
+        .nav-discord-online-label { display: none; }
+        .nav-discord-pill { padding: 0 9px; gap: 5px; }
+        .brand { font-size: 11px; gap: 8px; }
+        .brand-logo-wrap, .brand img, .logo-fallback { width: 33px; height: 33px; }
+        .santa-hat { width: 24px; height: 24px; top: -11px; left: -8px; }
+        .nav-download span.dl-label-long { display: none; }
+        .icon-btn span.btn-text { display: none; }
+        .holiday-lights .bulb:nth-child(even) { display: none; }
+        .voxel-wrap { transform: scale(0.74); }
+        .voxel-left { left: -10px; top: 8%; }
+        .voxel-right { right: -10px; bottom: 8%; }
+        h1 { font-size: clamp(40px, 12vw, 64px); }
+        .hero-copy { font-size: 13.5px; }
+        .hero-discord-badge { padding: 7px 12px; font-size: 10.5px; gap: 8px; }
         .download-grid { grid-template-columns: 1fr; }
-        .download-card { min-height: 155px; }
-        .hero-actions .button { width: 100%; }
+        .footer-row { flex-direction: column; align-items: flex-start; }
+
+        .modal-backdrop {
+          padding: 0;
+          align-items: flex-end;
+        }
+        .changelog-modal {
+          width: 100%;
+          max-height: 88vh;
+          border-radius: 22px 22px 0 0;
+        }
+        .modal-header,
+        .changelog-toolbar,
+        .changelog-body {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
       }
+
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
         .reveal { opacity: 1; transform: none; }
+        #snow-canvas { display: none; }
       }
     </style>
   </head>
   <body>
-    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+    <!-- Kuzey Işıkları & Voksel Izgara -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="aurora-blob aurora-1"></div>
+      <div class="aurora-blob aurora-2"></div>
+      <div class="aurora-blob aurora-3"></div>
+      <div class="voxel-grid-overlay"></div>
+    </div>
+
+    <!-- İnteraktif Voksel + Kar Yağışı Canvas -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Üst Yılbaşı Işıkları -->
+    <div class="holiday-lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- ÜST BAR -->
     <header class="topbar">
       <div class="shell nav">
-        <a class="brand" href="#top" aria-label="Atemingo ana sayfa" data-i18n-aria="brandHome">
-          <img src="./logo.png" alt="" />
+        <a class="brand" href="#top" aria-label="Atemingo">
+          <span class="brand-logo-wrap">
+            <img
+              src="./logo.png"
+              alt=""
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="logo-fallback" aria-hidden="true">A</span>
+            <svg class="santa-hat" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 46C15 24 31 11 52 14C43 22 39 32 42 44H10Z" fill="#E5484D" />
+              <path d="M10 46C15 24 31 11 52 14C46 18 35 26 28 44H10Z" fill="#FF6B72" />
+              <rect x="6" y="41" width="40" height="11" rx="5.5" fill="#FFFFFF" />
+              <circle cx="54" cy="15" r="7" fill="#FFFFFF" />
+            </svg>
+          </span>
           <span class="brand-word">ATEMINGO<span>.</span></span>
         </a>
-        <nav class="nav-links" aria-label="Ana menü" data-i18n-aria="mainMenu">
-          <a href="#features" data-i18n="navFeatures">Özellikler</a>
-          <a href="https://discord.gg/jknhMGrrVG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-          <a class="nav-download" href="#download"><span data-i18n="navDownload">Ücretsiz indir</span> <span aria-hidden="true">↓</span></a>
-        </nav>
-        <div class="nav-tools" role="group" aria-label="Site ayarları" data-i18n-aria="siteControls">
-          <button class="language-toggle" id="language-toggle" type="button" aria-label="İngilizceye geç">EN</button>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Yeni yıl temasını aç veya kapat">
-            <span class="theme-toggle-icon" aria-hidden="true">❄</span>
-            <span class="theme-toggle-label" id="theme-toggle-label" data-i18n="themeToggle">Yeni yıl teması</span>
+
+        <nav class="nav-links" aria-label="Ana menü">
+          <a class="nav-link-text" href="#ozellikler" data-i18n="nav_features">Özellikler</a>
+          <button type="button" class="nav-link-text" data-open-changelog data-i18n="nav_changelog">
+            Yama Notları
           </button>
-        </div>
+
+          <!-- Üst Menü Canlı Discord Rozeti -->
+          <a
+            class="nav-discord-pill"
+            id="nav-discord-badge"
+            href="https://discord.gg/jknhMGrrVG"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="discord-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+            </svg>
+            <span class="nav-discord-word">Discord</span>
+            <span class="nav-discord-count" id="nav-discord-live" hidden>
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="nav-discord-num">0</span>
+              <span class="nav-discord-online-label" data-i18n="discord_online_short">Çevrimiçi</span>
+            </span>
+          </a>
+
+          <div class="nav-controls">
+            <!-- TR / EN Dil Anahtarı -->
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button type="button" class="lang-btn active" data-lang-btn="tr">TR</button>
+              <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+            </div>
+
+            <!-- Kış Efekt Butonu -->
+            <button
+              class="icon-btn"
+              id="festive-toggle"
+              type="button"
+              aria-pressed="true"
+              title="Kış modunu aç/kapat"
+            >
+              ❄️ <span class="btn-text" data-i18n="winter_btn">Kış</span>
+            </button>
+
+            <!-- Gece / Gündüz Tema Butonu -->
+            <button
+              class="icon-btn"
+              id="theme-toggle"
+              type="button"
+              title="Temayı değiştir"
+              aria-label="Temayı değiştir"
+            >
+              <span id="theme-icon">☀️</span>
+            </button>
+          </div>
+
+          <a class="nav-download" href="#indir">
+            <span class="dl-label-long" data-i18n="nav_download">Ücretsiz indir</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </nav>
       </div>
     </header>
 
+    <!-- ANA İÇERİK -->
     <main>
       <section class="shell hero" id="top">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">MINECRAFT'I KENDİ TARZINDA OYNA</span></div>
-        <h1><span data-i18n="heroTitleTop">Bir dünya.</span><br /><span class="title-accent" data-i18n="heroTitleAccent">Binlerce ihtimal.</span></h1>
-        <p class="hero-copy" data-i18n="heroCopy">Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" data-download="windows" href="#" aria-disabled="true"><span class="platform-icon-small" aria-hidden="true">W</span><span data-i18n="downloadWindows">Windows için indir</span><span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" data-download="linux" href="#" aria-disabled="true"><span class="platform-icon-small" aria-hidden="true">L</span><span data-i18n="downloadLinux">Linux için indir (.deb)</span><span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="release-line" id="release" aria-live="polite">Güncel sürüm kontrol ediliyor...</p>
-        <div class="hero-proof" aria-label="Launcher özellikleri" data-i18n-aria="launcherFeatures">
-          <span class="proof-pill"><b>✓</b><span data-i18n="proofFree">Ücretsiz</span></span>
-          <span class="proof-pill"><b>✓</b><span data-i18n="proofPlatforms">Windows ve Linux</span></span>
-          <span class="proof-pill"><b>✓</b><span data-i18n="proofModrinth">Modrinth modları</span></span>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="hero_eyebrow">MINECRAFT'I KENDİ TARZINDA OYNA</span>
+          <span class="festive-countdown" id="countdown-pill">🎄 2027</span>
         </div>
 
-        <div class="showcase" aria-label="Atemingo Launcher arayüz önizlemesi" data-i18n-aria="showcaseLabel">
+        <h1>
+          <span data-i18n="hero_title_1">Bir dünya.</span><br />
+          <span class="title-accent" data-i18n="hero_title_2">Binlerce ihtimal.</span>
+        </h1>
+
+        <p class="hero-copy" data-i18n="hero_copy">
+          Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" data-download="windows" href="#" aria-disabled="true">
+            <span class="platform-icon-small" aria-hidden="true">W</span>
+            <span data-i18n="btn_win">Windows için indir</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button button-secondary" data-download="linux" href="#" aria-disabled="true">
+            <span class="platform-icon-small" aria-hidden="true">L</span>
+            <span data-i18n="btn_linux">Linux için indir (.deb)</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="release-bar">
+          <p class="release-line" id="release" aria-live="polite">Güncel sürüm kontrol ediliyor...</p>
+          <button type="button" class="changelog-trigger-pill" data-open-changelog>
+            <span aria-hidden="true">✨</span>
+            <span data-i18n="whats_new_btn">Yenilikleri Gör</span>
+          </button>
+        </div>
+
+        <div class="hero-proof">
+          <span class="proof-pill"><b>✓</b> <span data-i18n="pill_free">Ücretsiz</span></span>
+          <span class="proof-pill"><b>✓</b> <span data-i18n="pill_os">Windows ve Linux</span></span>
+          <span class="proof-pill"><b>✓</b> <span data-i18n="pill_mods">Modrinth modları</span></span>
+        </div>
+
+        <!-- Hero Canlı Discord Topluluk Rozeti -->
+        <div class="hero-discord-wrap">
+          <a
+            class="hero-discord-badge"
+            id="hero-discord-badge"
+            href="https://discord.gg/jknhMGrrVG"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="hero-discord-icon-box" aria-hidden="true">
+              <svg class="discord-svg" viewBox="0 0 24 24">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+              </svg>
+            </span>
+            <span class="hero-discord-stats" id="hero-discord-stats">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="hero-discord-text" data-i18n="discord_hero_fallback">Atemingo Discord Topluluğu</span>
+            </span>
+            <span class="hero-discord-cta">
+              <span data-i18n="discord_join_cta">Katıl</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- 3D İNTERAKTİF VİTRİN -->
+        <div class="showcase" id="showcase-area">
           <div class="showcase-halo" aria-hidden="true"></div>
-          <div class="showcase-spark spark-one" aria-hidden="true">✦</div>
-          <div class="showcase-spark spark-two" aria-hidden="true">✧</div>
-          <div class="preview-frame">
+
+          <!-- Sol 3D Karlı Minecraft Bloğu -->
+          <div class="voxel-wrap voxel-left" aria-hidden="true">
+            <div class="voxel-cube voxel-ice">
+              <div class="voxel-face face-front"></div>
+              <div class="voxel-face face-back"></div>
+              <div class="voxel-face face-right"></div>
+              <div class="voxel-face face-left"></div>
+              <div class="voxel-face face-top"></div>
+              <div class="voxel-face face-bottom"></div>
+            </div>
+          </div>
+
+          <!-- Sağ 3D Yılbaşı Hediye Bloğu -->
+          <div class="voxel-wrap voxel-right" aria-hidden="true">
+            <div class="voxel-cube voxel-gift">
+              <div class="voxel-face face-front"></div>
+              <div class="voxel-face face-back"></div>
+              <div class="voxel-face face-right"></div>
+              <div class="voxel-face face-left"></div>
+              <div class="voxel-face face-top"></div>
+              <div class="voxel-face face-bottom"></div>
+            </div>
+          </div>
+
+          <div class="preview-frame" id="tilt-frame">
+            <div class="preview-glare" id="tilt-glare" aria-hidden="true"></div>
             <div class="launcher-screen">
-              <img class="launcher-preview-image" src="https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/launcher.png" alt="Atemingo Launcher uygulamasının tam ekran önizlemesi" data-i18n-alt="showcaseAlt" />
+              <img
+                class="launcher-preview-image"
+                src="https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/launcher.png"
+                alt="Atemingo Launcher"
+                data-i18n-alt="preview_alt"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      <div class="strip" aria-label="Launcher öne çıkanları" data-i18n-aria="highlights">
-        <div class="shell strip-inner">
-          <span><i>✦</i><span data-i18n="highlightMods">Modlarını bul</span></span>
-          <span><i>✦</i><span data-i18n="highlightProfiles">Profillerini düzenle</span></span>
-          <span><i>✦</i><span data-i18n="highlightServers">Sunucularına bağlan</span></span>
-          <span><i>✦</i><span data-i18n="highlightFriends">Arkadaşlarınla oyna</span></span>
+      <!-- SONSUZ KAYAN BANT -->
+      <div class="strip" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span><i>❄</i> <b data-i18n="strip_1">Modrinth Entegrasyonu</b></span>
+            <span><i>✦</i> <b data-i18n="strip_2">Vanilla & Fabric Profilleri</b></span>
+            <span><i>❄</i> <b data-i18n="strip_3">Hızlı Sunucu Bağlantısı</b></span>
+            <span><i>✦</i> <b data-i18n="strip_4">Çevrimiçi Arkadaş Sistemi</b></span>
+            <span><i>🎄</i> <b data-i18n="strip_5">2027 Kış Özel Sürümü</b></span>
+            <span><i>⚡</i> <b data-i18n="strip_6">Yüksek Performans & Hafif Arayüz</b></span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span><i>❄</i> <b data-i18n="strip_1">Modrinth Entegrasyonu</b></span>
+            <span><i>✦</i> <b data-i18n="strip_2">Vanilla & Fabric Profilleri</b></span>
+            <span><i>❄</i> <b data-i18n="strip_3">Hızlı Sunucu Bağlantısı</b></span>
+            <span><i>✦</i> <b data-i18n="strip_4">Çevrimiçi Arkadaş Sistemi</b></span>
+            <span><i>🎄</i> <b data-i18n="strip_5">2027 Kış Özel Sürümü</b></span>
+            <span><i>⚡</i> <b data-i18n="strip_6">Yüksek Performans & Hafif Arayüz</b></span>
+          </div>
         </div>
       </div>
 
-      <section class="shell features" id="features">
+      <!-- ÖZELLİKLER -->
+      <section class="shell features" id="ozellikler">
         <div class="section-heading reveal">
-          <div><span class="section-kicker" data-i18n="featuresKicker">DAHA AZ UĞRAŞ, DAHA ÇOK OYUN</span><h2><span data-i18n="featuresTitleTop">Oyun keyfin,</span><br /><span data-i18n="featuresTitleBottom">kendi düzeninde.</span></h2></div>
-          <p data-i18n="featuresCopy">Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.</p>
+          <div>
+            <span class="section-kicker" data-i18n="feat_kicker">DAHA AZ UĞRAŞ, DAHA ÇOK OYUN</span>
+            <h2>
+              <span data-i18n="feat_title_1">Oyun keyfin,</span><br />
+              <span data-i18n="feat_title_2">kendi düzeninde.</span>
+            </h2>
+          </div>
+          <p data-i18n="feat_sub">
+            Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.
+          </p>
         </div>
+
         <div class="feature-grid">
-          <article class="feature-card reveal">
+          <article class="feature-card spotlight-card reveal">
             <div class="feature-symbol" aria-hidden="true">⌘</div>
-            <h3 data-i18n="featureModsTitle">Modlarını keşfet</h3>
-            <p data-i18n="featureModsCopy">Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları profiline ekle.</p>
+            <h3 data-i18n="f1_title">Modlarını keşfet</h3>
+            <p data-i18n="f1_desc">
+              Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları tek tıkla profiline ekle.
+            </p>
           </article>
-          <article class="feature-card reveal">
+
+          <article class="feature-card spotlight-card reveal">
             <div class="feature-symbol" aria-hidden="true">▦</div>
-            <h3 data-i18n="featureProfilesTitle">Her dünyaya ayrı profil</h3>
-            <p data-i18n="featureProfilesCopy">Vanilla ve Fabric profillerini oluştur. Modların ve oyun ayarların düzenli kalsın.</p>
+            <h3 data-i18n="f2_title">Her dünyaya ayrı profil</h3>
+            <p data-i18n="f2_desc">
+              Vanilla ve Fabric profillerini oluştur. Modların, kaynak paketlerin ve oyun ayarların birbirine karışmasın.
+            </p>
           </article>
-          <article class="feature-card reveal">
+
+          <article class="feature-card spotlight-card reveal">
             <div class="feature-symbol" aria-hidden="true">◎</div>
-            <h3 data-i18n="featureFriendsTitle">Arkadaşlarınla buluş</h3>
-            <p data-i18n="featureFriendsCopy">Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu gör ve birlikte oyna.</p>
+            <h3 data-i18n="f3_title">Arkadaşlarınla buluş</h3>
+            <p data-i18n="f3_desc">
+              Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu anlık gör ve favori dünyalarınıza birlikte katılın.
+            </p>
           </article>
         </div>
       </section>
 
-      <section class="download-section" id="download">
+      <!-- İNDİRME BÖLÜMÜ -->
+      <section class="download-section" id="indir">
         <div class="shell download-layout">
           <div class="download-copy reveal">
-            <span class="section-kicker" data-i18n="downloadKicker">ÜCRETSİZ İNDİR</span>
-            <h2><span data-i18n="downloadTitleTop">Maceraya</span><br /><span data-i18n="downloadTitleBottom">hazır mısın?</span></h2>
-            <p data-i18n="downloadCopy">Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.</p>
+            <span class="section-kicker" data-i18n="dl_kicker">ÜCRETSİZ İNDİR</span>
+            <h2>
+              <span data-i18n="dl_title_1">Maceraya</span><br />
+              <span data-i18n="dl_title_2">hazır mısın?</span>
+            </h2>
+            <p data-i18n="dl_sub">
+              Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.
+            </p>
             <p class="release-note" id="release-details" aria-live="polite">Sürüm bilgisi yükleniyor...</p>
           </div>
+
           <div class="download-grid">
-            <article class="download-card reveal">
-              <div class="download-card-top"><span class="download-icon" aria-hidden="true">⊞</span><small>64-BIT</small></div>
-              <h3 data-i18n="windowsTitle">Windows</h3>
-              <p data-i18n="windowsDetails">Windows 10/11 · Kurulum dosyası</p>
-              <a class="button button-light" data-download="windows" href="#" aria-disabled="true"><span data-i18n="downloadWindows">Windows için indir</span><span aria-hidden="true">↓</span></a>
+            <article class="download-card spotlight-card reveal">
+              <div class="download-card-top">
+                <span class="download-icon" aria-hidden="true">⊞</span>
+                <small>64-BIT</small>
+              </div>
+              <h3>Windows</h3>
+              <p data-i18n="dl_win_desc">Windows 10/11 · Kurulum dosyası (.exe)</p>
+              <a class="button button-light" data-download="windows" href="#" aria-disabled="true">
+                <span data-i18n="btn_win">Windows için indir</span>
+                <span aria-hidden="true">↓</span>
+              </a>
             </article>
-            <article class="download-card reveal">
-              <div class="download-card-top"><span class="download-icon" aria-hidden="true">◈</span><small>64-BIT</small></div>
-              <h3 data-i18n="linuxTitle">Linux / Debian</h3>
-              <p data-i18n="linuxDetails">Debian ve Ubuntu · Tek .deb paketi</p>
-              <a class="button button-light" data-download="linux" href="#" aria-disabled="true"><span data-i18n="downloadLinuxCard">Linux için indir</span><span aria-hidden="true">↓</span></a>
+
+            <article class="download-card spotlight-card reveal">
+              <div class="download-card-top">
+                <span class="download-icon" aria-hidden="true">◈</span>
+                <small>64-BIT</small>
+              </div>
+              <h3>Linux / Debian</h3>
+              <p data-i18n="dl_linux_desc">Debian ve Ubuntu · Tek .deb paketi</p>
+              <a class="button button-light" data-download="linux" href="#" aria-disabled="true">
+                <span data-i18n="btn_linux_short">Linux için indir</span>
+                <span aria-hidden="true">↓</span>
+              </a>
             </article>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- ALT BİLGİ -->
     <footer>
       <div class="shell footer-row">
-        <span>© <span id="year"></span> Atemingo Launcher · <span data-i18n="footerGreeting">İyi oyunlar!</span></span>
+        <span>
+          © <span id="year"></span> Atemingo Launcher ·
+          <span data-i18n="footer_wish">İyi oyunlar ve mutlu yıllar! 🎄</span>
+        </span>
         <div class="footer-links">
+          <button type="button" class="nav-link-text" style="display:inline" data-open-changelog data-i18n="nav_changelog">
+            Yama Notları
+          </button>
           <a href="https://discord.gg/jknhMGrrVG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-          <a href="#top" data-i18n="backToTop">Başa dön ↑</a>
+          <a href="#top" data-i18n="footer_top">Başa dön ↑</a>
         </div>
       </div>
     </footer>
 
+    <!-- ================= SÜRÜM NOTLARI (CHANGELOG) AÇILIR PENCERESİ ================= -->
+    <div
+      class="modal-backdrop"
+      id="changelog-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="changelog-modal-title"
+      aria-hidden="true"
+    >
+      <div class="changelog-modal">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h2 id="changelog-modal-title">
+              <span aria-hidden="true">📋</span>
+              <span data-i18n="cl_title">Sürüm ve Yama Notları</span>
+            </h2>
+            <p data-i18n="cl_subtitle">GitHub Releases üzerindeki en son Atemingo Launcher güncellemeleri</p>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="changelog-close"
+            aria-label="Close"
+          >✕</button>
+        </div>
+
+        <div class="changelog-toolbar">
+          <div class="changelog-tabs" role="tablist">
+            <button type="button" class="changelog-tab active" data-cl-filter="all" data-i18n="cl_tab_all">
+              Tümü
+            </button>
+            <button type="button" class="changelog-tab" data-cl-filter="windows">Windows</button>
+            <button type="button" class="changelog-tab" data-cl-filter="linux">Linux</button>
+          </div>
+          <a
+            class="repo-ext-link"
+            href="https://github.com/atemingo/AtemingoLauncher/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="cl_all_github"
+          >Tümünü GitHub'da Gör ↗</a>
+        </div>
+
+        <div class="changelog-body" id="changelog-list-container">
+          <!-- Dinamik sürüm zaman çizelgesi buraya çizilir -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
     <script>
-      const releasesUrl = new URL("https://api.github.com/repos/atemingo/AtemingoLauncher/releases?per_page=20");
+      // 1. ÇOK DİLLİ ÇEVİRİ SÖZLÜĞÜ (TR & EN)
+      const I18N = {
+        tr: {
+          page_title: "Atemingo Launcher — Oyununa göre yaşa",
+          meta_desc: "Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir.",
+          nav_features: "Özellikler",
+          nav_changelog: "Yama Notları",
+          whats_new_btn: "Yenilikleri Gör",
+          winter_btn: "Kış",
+          winter_tooltip: "Yılbaşı ve kar efektlerini aç/kapat",
+          theme_tooltip: "Gece / Gündüz temasını değiştir",
+          nav_download: "Ücretsiz indir",
+          hero_eyebrow: "MINECRAFT'I KENDİ TARZINDA OYNA",
+          hero_title_1: "Bir dünya.",
+          hero_title_2: "Binlerce ihtimal.",
+          hero_copy: "Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.",
+          btn_win: "Windows için indir",
+          btn_linux: "Linux için indir (.deb)",
+          btn_linux_short: "Linux için indir",
+          pill_free: "Ücretsiz",
+          pill_os: "Windows ve Linux",
+          pill_mods: "Modrinth modları",
+          // Discord Çevirileri
+          discord_online_short: "Çevrimiçi",
+          discord_hero_fallback: "Atemingo Discord Topluluğu",
+          discord_join_cta: "Sunucuya Katıl",
+          discord_hero_live: (online, total) =>
+            total > 0
+              ? `<strong>${online.toLocaleString("tr-TR")} Oyuncu Çevrimiçi</strong> <span class="hero-discord-sep">·</span> <span class="hero-discord-total">${total.toLocaleString("tr-TR")} Üye</span>`
+              : `<strong>${online.toLocaleString("tr-TR")} Oyuncu Çevrimiçi</strong>`,
+          preview_alt: "Atemingo Launcher uygulamasının tam ekran önizlemesi",
+          strip_1: "Modrinth Entegrasyonu",
+          strip_2: "Vanilla & Fabric Profilleri",
+          strip_3: "Hızlı Sunucu Bağlantısı",
+          strip_4: "Çevrimiçi Arkadaş Sistemi",
+          strip_5: "Yeni Yıl Kış Teması",
+          strip_6: "Yüksek Performans & Hafif Arayüz",
+          feat_kicker: "DAHA AZ UĞRAŞ, DAHA ÇOK OYUN",
+          feat_title_1: "Oyun keyfin,",
+          feat_title_2: "kendi düzeninde.",
+          feat_sub: "Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.",
+          f1_title: "Modlarını keşfet",
+          f1_desc: "Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları tek tıkla profiline ekle.",
+          f2_title: "Her dünyaya ayrı profil",
+          f2_desc: "Vanilla ve Fabric profillerini oluştur. Modların, kaynak paketlerin ve oyun ayarların birbirine karışmasın.",
+          f3_title: "Arkadaşlarınla buluş",
+          f3_desc: "Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu anlık gör ve favori dünyalarınıza birlikte katılın.",
+          dl_kicker: "ÜCRETSİZ İNDİR",
+          dl_title_1: "Maceraya",
+          dl_title_2: "hazır mısın?",
+          dl_sub: "Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.",
+          dl_win_desc: "Windows 10/11 · Kurulum dosyası (.exe)",
+          dl_linux_desc: "Debian ve Ubuntu · Tek .deb paketi",
+          footer_wish: "İyi oyunlar ve mutlu yıllar! 🎄",
+          footer_top: "Başa dön ↑",
+          rel_checking: "Güncel sürümler kontrol ediliyor...",
+          rel_searching: "GitHub Releases üzerinden güncel dosyalar aranıyor...",
+          rel_older: " (eski sürüm)",
+          rel_linux_older_note: (ver) =>
+            `Linux için son mevcut sürüm ${ver}; Windows'taki en yeni değişiklikleri içermeyebilir. Debian/Ubuntu için aynı .deb dosyası kullanılır.`,
+          rel_linux_same_note: "Linux ve Debian/Ubuntu için aynı .deb paketi kullanılır.",
+          rel_retry: "İndirme bilgisi alınamadı. Tekrar denemek için bir indirme düğmesine tıkla.",
+          rel_err_fetch: (code) => `Sürüm bilgisi alınamadı (${code}).`,
+          rel_err_format: "Sürüm bilgisi beklenen biçimde değil.",
+          rel_err_missing: (p) => `${p} için indirme dosyası bulunamadı.`,
+          rel_err_unsafe: (p) => `${p} indirme adresi güvenli değil.`,
+          countdown_live: (year, d, h) => `🎄 ${year}'YE ${d}G ${h}S`,
+          countdown_happy: (year) => `🎄 MUTLU YILLAR ${year}!`,
+          cl_title: "Sürüm ve Yama Notları",
+          cl_subtitle: "GitHub Releases üzerindeki en son Atemingo Launcher güncellemeleri",
+          cl_tab_all: "Tümü",
+          cl_all_github: "Tümünü GitHub'da Gör ↗",
+          cl_latest_badge: "GÜNCEL",
+          cl_universal: "Genel",
+          cl_loading: "GitHub üzerinden sürüm geçmişi yükleniyor...",
+          cl_empty_filter: "Bu platform filtresi için kayıtlı sürüm bulunamadı.",
+          cl_empty_body: "Bu sürüm için yazılı yama notu eklenmemiş; performans, kararlılık ve altyapı iyileştirmeleri içerir.",
+          cl_view_release: "GitHub Sürüm Sayfası ↗",
+          cl_direct_dl: (name) => `İndir (${name}) ↓`,
+          cl_downloads_count: (n) => `${n.toLocaleString("tr-TR")} indirme`,
+          cl_retry_btn: "Tekrar Dene"
+        },
+        en: {
+          page_title: "Atemingo Launcher — Play Your Way",
+          meta_desc: "Manage your Minecraft profiles, Modrinth mods, and friends in one place with Atemingo Launcher. Free download for Windows and Linux.",
+          nav_features: "Features",
+          nav_changelog: "Changelog",
+          whats_new_btn: "What's New",
+          winter_btn: "Snow",
+          winter_tooltip: "Toggle holiday lights & snowfall",
+          theme_tooltip: "Switch Dark / Light theme",
+          nav_download: "Free Download",
+          hero_eyebrow: "PLAY MINECRAFT YOUR OWN WAY",
+          hero_title_1: "One world.",
+          hero_title_2: "Endless possibilities.",
+          hero_copy: "Discover mods, craft custom profiles, and bring your friends along. Everything you need for the ultimate Minecraft experience in one sleek launcher.",
+          btn_win: "Download for Windows",
+          btn_linux: "Download for Linux (.deb)",
+          btn_linux_short: "Download for Linux",
+          pill_free: "100% Free",
+          pill_os: "Windows & Linux",
+          pill_mods: "Modrinth Mods",
+          // Discord Translations
+          discord_online_short: "Online",
+          discord_hero_fallback: "Atemingo Discord Community",
+          discord_join_cta: "Join Server",
+          discord_hero_live: (online, total) =>
+            total > 0
+              ? `<strong>${online.toLocaleString("en-US")} Players Online</strong> <span class="hero-discord-sep">·</span> <span class="hero-discord-total">${total.toLocaleString("en-US")} Members</span>`
+              : `<strong>${online.toLocaleString("en-US")} Players Online</strong>`,
+          preview_alt: "Full screen preview of the Atemingo Launcher interface",
+          strip_1: "Built-in Modrinth Browser",
+          strip_2: "Vanilla & Fabric Profiles",
+          strip_3: "Instant Server Join",
+          strip_4: "Live Friends System",
+          strip_5: "Holiday Winter Edition",
+          strip_6: "Lightweight & Blazing Fast",
+          feat_kicker: "LESS HASSLE, MORE GAMING",
+          feat_title_1: "Your game,",
+          feat_title_2: "organized your way.",
+          feat_sub: "Skip tedious folder setups. Browse, manage, and launch all your favorite Minecraft content effortlessly.",
+          f1_title: "Discover Modrinth mods",
+          f1_desc: "Search Modrinth directly inside the launcher and install version-compatible mods in a single click.",
+          f2_title: "Isolated world profiles",
+          f2_desc: "Create separate Vanilla and Fabric instances so your mods, resource packs, and settings stay neat.",
+          f3_title: "Play with friends",
+          f3_desc: "Add your friends, see who is online in real time, and jump into your favorite worlds together.",
+          dl_kicker: "FREE DOWNLOAD",
+          dl_title_1: "Ready for the",
+          dl_title_2: "next adventure?",
+          dl_sub: "Pick the build for your operating system. Set up in seconds—where you go next is up to you.",
+          dl_win_desc: "Windows 10/11 · Installer (.exe)",
+          dl_linux_desc: "Debian & Ubuntu · Single .deb package",
+          footer_wish: "Have fun & Happy New Year! 🎄",
+          footer_top: "Back to top ↑",
+          rel_checking: "Checking latest releases...",
+          rel_searching: "Fetching latest installers from GitHub Releases...",
+          rel_older: " (older build)",
+          rel_linux_older_note: (ver) =>
+            `Latest available Linux build is ${ver} and may lag behind the newest Windows changes. Uses a universal .deb package for Debian/Ubuntu.`,
+          rel_linux_same_note: "Uses the same .deb package across Debian and Ubuntu distributions.",
+          rel_retry: "Could not load release info. Click any download button to retry.",
+          rel_err_fetch: (code) => `Failed to fetch release data (${code}).`,
+          rel_err_format: "Release response format was unexpected.",
+          rel_err_missing: (p) => `No installer asset found for ${p}.`,
+          rel_err_unsafe: (p) => `Download URL for ${p} is not verified.`,
+          countdown_live: (year, d, h) => `🎄 ${d}D ${h}H TO ${year}`,
+          countdown_happy: (year) => `🎄 HAPPY NEW YEAR ${year}!`,
+          cl_title: "Release Notes & Changelog",
+          cl_subtitle: "Latest Atemingo Launcher updates fetched live from GitHub Releases",
+          cl_tab_all: "All Builds",
+          cl_all_github: "View All on GitHub ↗",
+          cl_latest_badge: "LATEST",
+          cl_universal: "Universal",
+          cl_loading: "Fetching release history from GitHub...",
+          cl_empty_filter: "No releases found for this platform filter.",
+          cl_empty_body: "No written release notes were provided for this build; includes stability and performance improvements.",
+          cl_view_release: "GitHub Release Page ↗",
+          cl_direct_dl: (name) => `Download (${name}) ↓`,
+          cl_downloads_count: (n) => `${n.toLocaleString("en-US")} downloads`,
+          cl_retry_btn: "Try Again"
+        }
+      };
+
+      const savedLang = localStorage.getItem("atemingo_lang");
+      const browserLang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+      let currentLang = savedLang === "en" || savedLang === "tr" ? savedLang : browserLang;
+
+      const releaseState = {
+        status: "loading",
+        windowsVer: "",
+        linuxVer: "",
+        linuxIsOlder: false,
+        errorKey: "",
+        errorParam: "",
+        items: []
+      };
+
+      const discordState = {
+        loaded: false,
+        animatedOnce: false,
+        online: 0,
+        total: 0
+      };
+
+      let currentChangelogFilter = "all";
+
       const releaseLine = document.getElementById("release");
       const releaseDetails = document.getElementById("release-details");
       const downloadButtons = [...document.querySelectorAll("[data-download]")];
-      const translations = {
-        tr: {
-          title: "Atemingo Launcher — Oyununa göre yaşa",
-          description: "Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir.",
-          brandHome: "Atemingo ana sayfa",
-          mainMenu: "Ana menü",
-          siteControls: "Site ayarları",
-          navFeatures: "Özellikler",
-          navDownload: "Ücretsiz indir",
-          languageSwitch: "Switch to English",
-          themeToggle: "Yeni yıl teması",
-          themeAria: "Yeni yıl temasını aç veya kapat",
-          heroEyebrow: "MINECRAFT'I KENDİ TARZINDA OYNA",
-          heroTitleTop: "Bir dünya.",
-          heroTitleAccent: "Binlerce ihtimal.",
-          heroCopy: "Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.",
-          downloadWindows: "Windows için indir",
-          downloadLinux: "Linux için indir (.deb)",
-          downloadLinuxCard: "Linux için indir",
-          proofFree: "Ücretsiz",
-          proofPlatforms: "Windows ve Linux",
-          proofModrinth: "Modrinth modları",
-          launcherFeatures: "Launcher özellikleri",
-          showcaseLabel: "Atemingo Launcher arayüz önizlemesi",
-          showcaseAlt: "Atemingo Launcher uygulamasının tam ekran önizlemesi",
-          highlights: "Launcher öne çıkanları",
-          highlightMods: "Modlarını bul",
-          highlightProfiles: "Profillerini düzenle",
-          highlightServers: "Sunucularına bağlan",
-          highlightFriends: "Arkadaşlarınla oyna",
-          featuresKicker: "DAHA AZ UĞRAŞ, DAHA ÇOK OYUN",
-          featuresTitleTop: "Oyun keyfin,",
-          featuresTitleBottom: "kendi düzeninde.",
-          featuresCopy: "Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.",
-          featureModsTitle: "Modlarını keşfet",
-          featureModsCopy: "Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları profiline ekle.",
-          featureProfilesTitle: "Her dünyaya ayrı profil",
-          featureProfilesCopy: "Vanilla ve Fabric profillerini oluştur. Modların ve oyun ayarların düzenli kalsın.",
-          featureFriendsTitle: "Arkadaşlarınla buluş",
-          featureFriendsCopy: "Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu gör ve birlikte oyna.",
-          downloadKicker: "ÜCRETSİZ İNDİR",
-          downloadTitleTop: "Maceraya",
-          downloadTitleBottom: "hazır mısın?",
-          downloadCopy: "Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.",
-          windowsTitle: "Windows",
-          windowsDetails: "Windows 10/11 · Kurulum dosyası",
-          linuxTitle: "Linux / Debian",
-          linuxDetails: "Debian ve Ubuntu · Tek .deb paketi",
-          footerGreeting: "İyi oyunlar!",
-          backToTop: "Başa dön ↑",
-          releaseLoading: "Güncel sürüm kontrol ediliyor...",
-          releaseSearching: "GitHub Releases üzerinden güncel dosyalar aranıyor.",
-          releaseFailed: "İndirme bilgisi alınamadı. Tekrar denemek için bir indirme düğmesine bas.",
-          releaseErrorDetails: "Sürümler geçici olarak yüklenemedi. Lütfen biraz sonra tekrar deneyin.",
-          releaseDetails: "Linux ve Debian/Ubuntu için aynı .deb dosyası kullanılır."
-        },
-        en: {
-          title: "Atemingo Launcher — Play your way",
-          description: "Manage Minecraft profiles, Modrinth mods, and friends in one place with Atemingo Launcher. Free for Windows and Linux.",
-          brandHome: "Atemingo home",
-          mainMenu: "Main menu",
-          siteControls: "Site settings",
-          navFeatures: "Features",
-          navDownload: "Free download",
-          languageSwitch: "Türkçe'ye geç",
-          themeToggle: "New Year theme",
-          themeAria: "Toggle the New Year theme",
-          heroEyebrow: "PLAY MINECRAFT YOUR WAY",
-          heroTitleTop: "One world.",
-          heroTitleAccent: "Endless possibilities.",
-          heroCopy: "Discover mods, set up profiles, and bring your friends along. Everything you need for Minecraft, all in one launcher.",
-          downloadWindows: "Download for Windows",
-          downloadLinux: "Download for Linux (.deb)",
-          downloadLinuxCard: "Download for Linux",
-          proofFree: "Free",
-          proofPlatforms: "Windows and Linux",
-          proofModrinth: "Modrinth mods",
-          launcherFeatures: "Launcher highlights",
-          showcaseLabel: "Atemingo Launcher interface preview",
-          showcaseAlt: "Full-screen preview of the Atemingo Launcher app",
-          highlights: "Launcher highlights",
-          highlightMods: "Find your mods",
-          highlightProfiles: "Organize profiles",
-          highlightServers: "Connect to servers",
-          highlightFriends: "Play with friends",
-          featuresKicker: "LESS SETUP, MORE PLAY",
-          featuresTitleTop: "Your game,",
-          featuresTitleBottom: "your way.",
-          featuresCopy: "Skip the setup hassle. Find and organize what you use for Minecraft, then jump into the game when you're ready.",
-          featureModsTitle: "Discover mods",
-          featureModsCopy: "Browse Modrinth from the launcher and add compatible mods to your profile.",
-          featureProfilesTitle: "A profile for every world",
-          featureProfilesCopy: "Create Vanilla and Fabric profiles. Keep your mods and game settings organized.",
-          featureFriendsTitle: "Meet up with friends",
-          featureFriendsCopy: "Add friends, see who's online, and play together.",
-          downloadKicker: "DOWNLOAD FOR FREE",
-          downloadTitleTop: "Ready for",
-          downloadTitleBottom: "an adventure?",
-          downloadCopy: "Choose the version for your computer. The launcher will be ready in a few steps; where you go next is up to you.",
-          windowsTitle: "Windows",
-          windowsDetails: "Windows 10/11 · Installer",
-          linuxTitle: "Linux / Debian",
-          linuxDetails: "Debian and Ubuntu · One .deb package",
-          footerGreeting: "Have fun!",
-          backToTop: "Back to top ↑",
-          releaseLoading: "Checking for the latest versions...",
-          releaseSearching: "Finding the latest downloads on GitHub Releases.",
-          releaseFailed: "Could not load download information. Click a download button to try again.",
-          releaseErrorDetails: "Releases are temporarily unavailable. Please try again in a moment.",
-          releaseDetails: "The same .deb package works on Linux and Debian/Ubuntu."
-        }
-      };
-      const languageToggle = document.getElementById("language-toggle");
+      const langButtons = [...document.querySelectorAll("[data-lang-btn]")];
+      const festiveToggle = document.getElementById("festive-toggle");
       const themeToggle = document.getElementById("theme-toggle");
-      const snowLayer = document.getElementById("snow-layer");
-      let currentLanguage = "tr";
-      let winterEnabled = false;
-      let loadingReleases = false;
-      let releaseError = false;
-      let releaseVersions = null;
+      const themeIcon = document.getElementById("theme-icon");
+      const metaThemeColor = document.getElementById("meta-theme-color");
 
-      function readPreference(key, fallback) {
-        try {
-          return localStorage.getItem(key) ?? fallback;
-        } catch {
-          return fallback;
-        }
-      }
+      const navDiscordLive = document.getElementById("nav-discord-live");
+      const navDiscordNum = document.getElementById("nav-discord-num");
+      const heroDiscordText = document.getElementById("hero-discord-text");
 
-      currentLanguage = readPreference("atemingo-site-language", "tr") === "en" ? "en" : "tr";
-      winterEnabled = readPreference("atemingo-site-winter-theme", "0") === "1";
+      const changelogBackdrop = document.getElementById("changelog-backdrop");
+      const changelogClose = document.getElementById("changelog-close");
+      const changelogContainer = document.getElementById("changelog-list-container");
+      const changelogTabs = [...document.querySelectorAll("[data-cl-filter]")];
+
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      function renderReleaseStatus() {
-        const copy = translations[currentLanguage];
-        if (loadingReleases || (!releaseVersions && !releaseError)) {
-          releaseLine.textContent = copy.releaseLoading;
-          releaseDetails.textContent = copy.releaseSearching;
-        } else if (releaseError) {
-          releaseLine.textContent = copy.releaseFailed;
-          releaseDetails.textContent = copy.releaseErrorDetails;
+      // Yılbaşı Canlı Geri Sayım
+      function updateCountdownBadge() {
+        const pill = document.getElementById("countdown-pill");
+        if (!pill) return;
+        const now = new Date();
+        const year = now.getFullYear();
+        const dict = I18N[currentLang];
+
+        if (now.getMonth() === 0 && now.getDate() <= 10) {
+          pill.textContent = dict.countdown_happy(year);
+          return;
+        }
+        const nextYear = year + 1;
+        const target = new Date(nextYear, 0, 1, 0, 0, 0);
+        const diffMs = target - now;
+        if (diffMs > 0 && diffMs < 1000 * 60 * 60 * 24 * 75) {
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+          pill.textContent = dict.countdown_live(nextYear, days, hours);
         } else {
-          releaseLine.textContent = "Windows " + releaseVersions.windows.version + " · Linux " + releaseVersions.linux.version + " · 64-bit";
-          releaseDetails.textContent = copy.releaseDetails;
+          pill.textContent = dict.countdown_happy(nextYear);
         }
       }
 
-      function applyLanguage() {
-        const copy = translations[currentLanguage];
-        document.documentElement.lang = currentLanguage;
-        document.title = copy.title;
-        document.getElementById("page-description").content = copy.description;
-        document.querySelectorAll("[data-i18n]").forEach((element) => {
-          const value = copy[element.dataset.i18n];
-          if (value) element.textContent = value;
-        });
-        document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
-          const value = copy[element.dataset.i18nAria];
-          if (value) element.setAttribute("aria-label", value);
-        });
-        document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
-          const value = copy[element.dataset.i18nAlt];
-          if (value) element.alt = value;
-        });
-        languageToggle.textContent = currentLanguage === "tr" ? "EN" : "TR";
-        languageToggle.setAttribute("aria-label", copy.languageSwitch);
-        languageToggle.title = copy.languageSwitch;
-        themeToggle.setAttribute("aria-label", copy.themeAria);
-        themeToggle.title = copy.themeAria;
-        renderReleaseStatus();
+      // ================= CANLI DISCORD İSTATİSTİK SİSTEMİ =================
+      function renderDiscordBadges(onlineVal = discordState.online, totalVal = discordState.total) {
+        const dict = I18N[currentLang];
+        const locale = currentLang === "tr" ? "tr-TR" : "en-US";
+
+        if (!discordState.loaded) {
+          if (navDiscordLive) navDiscordLive.hidden = true;
+          if (heroDiscordText) heroDiscordText.textContent = dict.discord_hero_fallback;
+          return;
+        }
+
+        if (navDiscordLive && navDiscordNum) {
+          navDiscordLive.hidden = false;
+          navDiscordNum.textContent = onlineVal.toLocaleString(locale);
+        }
+
+        if (heroDiscordText) {
+          heroDiscordText.removeAttribute("data-i18n");
+          heroDiscordText.innerHTML = dict.discord_hero_live(onlineVal, totalVal);
+        }
       }
 
-      function applyWinterTheme() {
-        document.documentElement.dataset.winterTheme = winterEnabled ? "true" : "false";
-        document.querySelector('meta[name="theme-color"]').content = winterEnabled ? "#f0f5fd" : "#d6d1df";
-        themeToggle.setAttribute("aria-pressed", String(winterEnabled));
+      function animateDiscordCount(targetOnline, targetTotal) {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced || discordState.animatedOnce) {
+          renderDiscordBadges(targetOnline, targetTotal);
+          return;
+        }
+        discordState.animatedOnce = true;
+        const duration = 850;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentOnline = Math.round(targetOnline * eased);
+          const currentTotal = Math.round(targetTotal * eased);
+          renderDiscordBadges(currentOnline, currentTotal);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
       }
 
-      function savePreference(key, value) {
+      async function loadDiscordPresence() {
         try {
-          localStorage.setItem(key, value);
-        } catch {}
-      }
+          const res = await fetch(
+            "https://discord.com/api/v9/invites/jknhMGrrVG?with_counts=true",
+            { headers: { Accept: "application/json" } }
+          );
+          if (!res.ok) return;
+          const data = await res.json();
+          const online = Number(data.approximate_presence_count);
+          const total = Number(data.approximate_member_count) || 0;
 
-      languageToggle.addEventListener("click", () => {
-        currentLanguage = currentLanguage === "tr" ? "en" : "tr";
-        savePreference("atemingo-site-language", currentLanguage);
-        applyLanguage();
-      });
-
-      themeToggle.addEventListener("click", () => {
-        winterEnabled = !winterEnabled;
-        savePreference("atemingo-site-winter-theme", winterEnabled ? "1" : "0");
-        applyWinterTheme();
-      });
-
-      const snowSymbols = ["·", "❄", "✦"];
-      for (let index = 0; index < 24; index += 1) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        flake.textContent = snowSymbols[index % snowSymbols.length];
-        flake.style.setProperty("--flake-x", Math.random() * 100 + "%");
-        flake.style.setProperty("--flake-size", 8 + Math.random() * 9 + "px");
-        flake.style.setProperty("--flake-duration", 12 + Math.random() * 16 + "s");
-        flake.style.setProperty("--flake-delay", -Math.random() * 24 + "s");
-        flake.style.setProperty("--flake-opacity", .18 + Math.random() * .42);
-        snowLayer.appendChild(flake);
-      }
-
-      applyLanguage();
-      applyWinterTheme();
-
-      downloadButtons.forEach((button) => button.addEventListener("click", (event) => {
-        if (button.getAttribute("aria-disabled") === "true") {
-          event.preventDefault();
-          loadReleases();
+          if (Number.isFinite(online) && online >= 0) {
+            discordState.loaded = true;
+            discordState.online = online;
+            discordState.total = total;
+            animateDiscordCount(online, total);
+          }
+        } catch (_) {
+          // Ağ engeli veya çevrimdışı durumda varsayılan topluluk rozeti korunur
         }
-      }));
+      }
+
+      // XSS Korumalı Hafif Markdown Çözümleyici
+      function escapeHtml(raw) {
+        return String(raw)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatInlineMarkdown(safeLine) {
+        return safeLine
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
+
+      function parseReleaseMarkdown(markdownText, fallbackText) {
+        if (!markdownText || !markdownText.trim()) {
+          return `<p class="md-fallback">${escapeHtml(fallbackText)}</p>`;
+        }
+        const lines = markdownText.replace(/\r\n/g, "\n").split("\n");
+        let html = "";
+        let inList = false;
+
+        for (const rawLine of lines) {
+          const trimmed = rawLine.trim();
+          if (!trimmed) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            continue;
+          }
+
+          const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+          const bulletMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+
+          if (headingMatch) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += `<h4>${formatInlineMarkdown(escapeHtml(headingMatch[1]))}</h4>`;
+          } else if (bulletMatch) {
+            if (!inList) {
+              html += "<ul>";
+              inList = true;
+            }
+            html += `<li>${formatInlineMarkdown(escapeHtml(bulletMatch[1]))}</li>`;
+          } else {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += `<p>${formatInlineMarkdown(escapeHtml(trimmed))}</p>`;
+          }
+        }
+        if (inList) html += "</ul>";
+        return html;
+      }
+
+      // Sürüm Zaman Çizelgesini Modal İçine Çizdir
+      function renderChangelogModal() {
+        if (!changelogContainer) return;
+        const dict = I18N[currentLang];
+
+        if (releaseState.status === "loading") {
+          changelogContainer.innerHTML = `<div class="changelog-state-box">⏳ ${escapeHtml(dict.cl_loading)}</div>`;
+          return;
+        }
+
+        if (releaseState.status === "error" && releaseState.items.length === 0) {
+          changelogContainer.innerHTML = `
+            <div class="changelog-state-box">
+              <p>${escapeHtml(dict.rel_retry)}</p>
+              <button type="button" class="button button-primary" id="cl-retry-action">${escapeHtml(dict.cl_retry_btn)}</button>
+            </div>`;
+          const retryBtn = document.getElementById("cl-retry-action");
+          if (retryBtn) retryBtn.addEventListener("click", loadReleases);
+          return;
+        }
+
+        const filtered = releaseState.items.filter((rel) => {
+          if (currentChangelogFilter === "all") return true;
+          return rel.platform === currentChangelogFilter;
+        });
+
+        if (filtered.length === 0) {
+          changelogContainer.innerHTML = `<div class="changelog-state-box">${escapeHtml(dict.cl_empty_filter)}</div>`;
+          return;
+        }
+
+        const locale = currentLang === "tr" ? "tr-TR" : "en-US";
+        const dateFormatter = new Intl.DateTimeFormat(locale, {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+
+        const cardsHtml = filtered
+          .map((rel, index) => {
+            const isLatest = index === 0;
+            const dateStr = rel.publishedAt ? dateFormatter.format(new Date(rel.publishedAt)) : "";
+            const platformBadge =
+              rel.platform === "windows"
+                ? `<span class="badge-tag badge-windows">WINDOWS</span>`
+                : rel.platform === "linux"
+                ? `<span class="badge-tag badge-linux">LINUX</span>`
+                : `<span class="badge-tag badge-universal">${escapeHtml(dict.cl_universal.toUpperCase())}</span>`;
+
+            const latestBadge = isLatest
+              ? `<span class="badge-tag badge-latest">${escapeHtml(dict.cl_latest_badge)}</span>`
+              : "";
+
+            const downloadsMeta =
+              rel.totalDownloads > 0
+                ? `<span>⬇ ${escapeHtml(dict.cl_downloads_count(rel.totalDownloads))}</span>`
+                : "";
+
+            const assetBtn = rel.primaryAsset
+              ? `<a class="entry-dl-link" href="${escapeHtml(rel.primaryAsset.url)}" target="_blank" rel="noopener noreferrer">
+                   ${escapeHtml(dict.cl_direct_dl(rel.primaryAsset.shortExt))}
+                 </a>`
+              : "";
+
+            return `
+              <article class="release-entry ${isLatest ? "is-latest" : ""}">
+                <div class="release-entry-head">
+                  <div class="release-badges">
+                    <span class="ver-title">${escapeHtml(rel.displayTitle)}</span>
+                    ${platformBadge}
+                    ${latestBadge}
+                  </div>
+                  <div class="release-meta">
+                    ${downloadsMeta}
+                    <span>📅 ${escapeHtml(dateStr)}</span>
+                  </div>
+                </div>
+                <div class="md-notes">
+                  ${parseReleaseMarkdown(rel.body, dict.cl_empty_body)}
+                </div>
+                <div class="release-entry-foot">
+                  <a class="entry-gh-link" href="${escapeHtml(rel.htmlUrl)}" target="_blank" rel="noopener noreferrer">
+                    ${escapeHtml(dict.cl_view_release)}
+                  </a>
+                  ${assetBtn}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        changelogContainer.innerHTML = `<div class="changelog-timeline">${cardsHtml}</div>`;
+      }
+
+      // Modal Açma / Kapama Kontrolleri
+      function setModalOpen(open) {
+        if (!changelogBackdrop) return;
+        changelogBackdrop.classList.toggle("open", open);
+        changelogBackdrop.setAttribute("aria-hidden", String(!open));
+        document.body.classList.toggle("modal-open", open);
+        if (open) {
+          renderChangelogModal();
+          changelogClose?.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-open-changelog]").forEach((btn) => {
+        btn.addEventListener("click", () => setModalOpen(true));
+      });
+      changelogClose?.addEventListener("click", () => setModalOpen(false));
+      changelogBackdrop?.addEventListener("click", (e) => {
+        if (e.target === changelogBackdrop) setModalOpen(false);
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && changelogBackdrop?.classList.contains("open")) {
+          setModalOpen(false);
+        }
+      });
+
+      changelogTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          currentChangelogFilter = tab.dataset.clFilter;
+          changelogTabs.forEach((t) => t.classList.toggle("active", t === tab));
+          renderChangelogModal();
+        });
+      });
+
+      // Sürüm Metinlerini Aktif Dile Göre Yazdır
+      function renderReleaseTexts() {
+        const dict = I18N[currentLang];
+        if (releaseState.status === "loading") {
+          releaseLine.textContent = dict.rel_checking;
+          releaseDetails.textContent = dict.rel_searching;
+        } else if (releaseState.status === "ready") {
+          releaseLine.textContent =
+            `Windows ${releaseState.windowsVer} · Linux ${releaseState.linuxVer}` +
+            (releaseState.linuxIsOlder ? dict.rel_older : "") +
+            " · 64-bit";
+          releaseDetails.textContent = releaseState.linuxIsOlder
+            ? dict.rel_linux_older_note(releaseState.linuxVer)
+            : dict.rel_linux_same_note;
+        } else {
+          releaseLine.textContent = dict.rel_retry;
+          const errFnOrStr = dict[releaseState.errorKey];
+          releaseDetails.textContent =
+            typeof errFnOrStr === "function"
+              ? errFnOrStr(releaseState.errorParam)
+              : errFnOrStr || releaseState.errorParam;
+        }
+      }
+
+      // Dil Uygulama Fonksiyonu
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem("atemingo_lang", lang);
+        const dict = I18N[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict.page_title;
+        const metaDesc = document.getElementById("meta-desc");
+        if (metaDesc) metaDesc.setAttribute("content", dict.meta_desc);
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-alt");
+          if (dict[key]) el.setAttribute("alt", dict[key]);
+        });
+
+        festiveToggle.title = dict.winter_tooltip;
+        themeToggle.title = dict.theme_tooltip;
+
+        langButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.langBtn === lang);
+        });
+
+        updateCountdownBadge();
+        renderReleaseTexts();
+        renderDiscordBadges();
+        if (changelogBackdrop?.classList.contains("open")) {
+          renderChangelogModal();
+        }
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.langBtn));
+      });
+
+      // 2. TEMA DEĞİŞTİRİCİ (DARK AURORA / LIGHT LILAC)
+      const savedTheme = localStorage.getItem("atemingo_theme") || "dark";
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("atemingo_theme", theme);
+        themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute("content", theme === "dark" ? "#0b0914" : "#dbd6e6");
+        }
+      }
+      applyTheme(savedTheme);
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      // 3. GITHUB RELEASES İNDİRME VE YAMA NOTU SİSTEMİ
+      const releasesUrl = new URL("https://api.github.com/repos/atemingo/AtemingoLauncher/releases?per_page=20");
+      let loadingReleases = false;
+
+      downloadButtons.forEach((button) =>
+        button.addEventListener("click", (event) => {
+          if (button.getAttribute("aria-disabled") === "true") {
+            event.preventDefault();
+            loadReleases();
+          }
+        })
+      );
+
+      function normalizeReleaseItem(item) {
+        const tag = String(item.tag_name || "");
+        let platform = "universal";
+        if (/-windows$/i.test(tag)) platform = "windows";
+        else if (/-linux$/i.test(tag)) platform = "linux";
+
+        const cleanVer = tag.replace(/^v/i, "").replace(/-(windows|linux)$/i, "");
+        const displayTitle = item.name && item.name.trim() ? item.name.trim() : `v${cleanVer}`;
+
+        const assets = Array.isArray(item.assets) ? item.assets : [];
+        const totalDownloads = assets.reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+
+        let primaryAsset = null;
+        const preferredAsset = assets.find((a) => /setup\.exe$|\.deb$/i.test(a.name)) || assets[0];
+        if (preferredAsset && preferredAsset.browser_download_url) {
+          try {
+            const parsedUrl = new URL(preferredAsset.browser_download_url);
+            if (parsedUrl.protocol === "https:" && parsedUrl.hostname === "github.com") {
+              const extMatch = preferredAsset.name.match(/\.(exe|deb|AppImage|tar\.gz|zip)$/i);
+              primaryAsset = {
+                url: parsedUrl.href,
+                shortExt: extMatch ? `.${extMatch[1].toLowerCase()}` : preferredAsset.name
+              };
+            }
+          } catch (_) {}
+        }
+
+        let safeHtmlUrl = "https://github.com/atemingo/AtemingoLauncher/releases";
+        if (item.html_url) {
+          try {
+            const parsedHtml = new URL(item.html_url);
+            if (parsedHtml.protocol === "https:" && parsedHtml.hostname === "github.com") {
+              safeHtmlUrl = parsedHtml.href;
+            }
+          } catch (_) {}
+        }
+
+        return {
+          tag,
+          platform,
+          displayTitle,
+          publishedAt: item.published_at || item.created_at || "",
+          body: item.body || "",
+          totalDownloads,
+          primaryAsset,
+          htmlUrl: safeHtmlUrl
+        };
+      }
 
       function findRelease(releases, platform, assetPattern) {
         const tagPattern = new RegExp("-" + platform + "$", "i");
-        const releaseInfo = releases.find((item) =>
-          !item.draft && !item.prerelease && tagPattern.test(item.tag_name) &&
-          Array.isArray(item.assets) && item.assets.some((asset) => assetPattern.test(asset.name))
+        const releaseInfo = releases.find(
+          (item) =>
+            !item.draft &&
+            !item.prerelease &&
+            tagPattern.test(item.tag_name) &&
+            Array.isArray(item.assets) &&
+            item.assets.some((asset) => assetPattern.test(asset.name))
         );
-        if (!releaseInfo) throw new Error(platform + " release not found");
+        if (!releaseInfo) {
+          const err = new Error("missing");
+          err.i18nKey = "rel_err_missing";
+          err.i18nParam = platform;
+          throw err;
+        }
         const asset = releaseInfo.assets.find((item) => assetPattern.test(item.name));
         const assetUrl = new URL(asset.browser_download_url);
         if (assetUrl.protocol !== "https:" || assetUrl.hostname !== "github.com") {
-          throw new Error(platform + " download URL is not trusted");
+          const err = new Error("unsafe");
+          err.i18nKey = "rel_err_unsafe";
+          err.i18nParam = platform;
+          throw err;
         }
-        return { version: releaseInfo.tag_name.replace(/^v/i, "").replace(tagPattern, ""), url: assetUrl.href };
+        return {
+          version: releaseInfo.tag_name.replace(/^v/i, "").replace(tagPattern, ""),
+          url: assetUrl.href
+        };
       }
 
       function setPlatformDownload(platform, downloadInfo) {
-        downloadButtons.filter((button) => button.dataset.download === platform).forEach((button) => {
-          button.href = downloadInfo.url;
-          button.target = "_blank";
-          button.rel = "noopener noreferrer";
-          button.removeAttribute("aria-disabled");
-        });
+        downloadButtons
+          .filter((button) => button.dataset.download === platform)
+          .forEach((button) => {
+            button.href = downloadInfo.url;
+            button.target = "_blank";
+            button.rel = "noopener noreferrer";
+            button.removeAttribute("aria-disabled");
+          });
+      }
+
+      function isOlderVersion(version, reference) {
+        const parts = (value) => value.split(".").map((part) => Number.parseInt(part, 10) || 0);
+        const left = parts(version);
+        const right = parts(reference);
+        for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+          const a = left[index] || 0;
+          const b = right[index] || 0;
+          if (a !== b) return a < b;
+        }
+        return false;
       }
 
       async function loadReleases() {
         if (loadingReleases) return;
         loadingReleases = true;
-        releaseError = false;
-        renderReleaseStatus();
+        releaseState.status = "loading";
+        renderReleaseTexts();
+        if (changelogBackdrop?.classList.contains("open")) renderChangelogModal();
+
         downloadButtons.forEach((button) => {
           button.removeAttribute("href");
           button.setAttribute("aria-disabled", "true");
         });
+
         try {
-          const response = await fetch(releasesUrl, { headers: { Accept: "application/vnd.github+json" } });
-          if (!response.ok) throw new Error("GitHub Releases returned " + response.status);
+          const response = await fetch(releasesUrl, {
+            headers: { Accept: "application/vnd.github+json" }
+          });
+          if (!response.ok) {
+            const err = new Error("fetch");
+            err.i18nKey = "rel_err_fetch";
+            err.i18nParam = response.status;
+            throw err;
+          }
           const releases = await response.json();
-          if (!Array.isArray(releases)) throw new Error("Unexpected GitHub Releases response");
+          if (!Array.isArray(releases)) {
+            const err = new Error("format");
+            err.i18nKey = "rel_err_format";
+            throw err;
+          }
+
+          releaseState.items = releases
+            .filter((item) => !item.draft && !item.prerelease)
+            .map(normalizeReleaseItem);
+
           const windows = findRelease(releases, "windows", /setup\.exe$/i);
           const linux = findRelease(releases, "linux", /\.deb$/i);
           setPlatformDownload("windows", windows);
           setPlatformDownload("linux", linux);
-          releaseVersions = { windows, linux };
+
+          releaseState.status = "ready";
+          releaseState.windowsVer = windows.version;
+          releaseState.linuxVer = linux.version;
+          releaseState.linuxIsOlder = isOlderVersion(linux.version, windows.version);
+          renderReleaseTexts();
         } catch (error) {
-          releaseError = true;
-          console.error("Atemingo Launcher release lookup failed:", error);
+          releaseState.status = "error";
+          releaseState.errorKey = error.i18nKey || "";
+          releaseState.errorParam = error.i18nParam || error.message;
+          renderReleaseTexts();
+          console.error("Atemingo release load error:", error);
         } finally {
           loadingReleases = false;
-          renderReleaseStatus();
+          if (changelogBackdrop?.classList.contains("open")) renderChangelogModal();
         }
       }
 
+      applyLanguage(currentLang);
       loadReleases();
-      const observer = "IntersectionObserver" in window
-        ? new IntersectionObserver((entries, currentObserver) => entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              currentObserver.unobserve(entry.target);
-            }
-          }), { threshold: .12 })
-        : null;
-      document.querySelectorAll(".reveal").forEach((element) => {
-        if (observer) observer.observe(element);
-        else element.classList.add("visible");
+      loadDiscordPresence();
+      setInterval(updateCountdownBadge, 60000);
+      setInterval(loadDiscordPresence, 120000);
+
+      // 4. SCROLL REVEAL & MOUSE SPOTLIGHT KARTLAR
+      const observer =
+        "IntersectionObserver" in window
+          ? new IntersectionObserver(
+              (entries, currentObserver) =>
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    currentObserver.unobserve(entry.target);
+                  }
+                }),
+              { threshold: 0.12 }
+            )
+          : null;
+
+      document.querySelectorAll(".reveal").forEach((el, idx) => {
+        el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+        if (observer) observer.observe(el);
+        else el.classList.add("visible");
       });
+
+      document.querySelectorAll(".spotlight-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 5. LAUNCHER ÖNİZLEMESİ 3B TILT EFEKTİ
+      const showcaseArea = document.getElementById("showcase-area");
+      const tiltFrame = document.getElementById("tilt-frame");
+      const tiltGlare = document.getElementById("tilt-glare");
+      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (canHover && !reducedMotion && showcaseArea && tiltFrame) {
+        showcaseArea.addEventListener("pointermove", (e) => {
+          const rect = showcaseArea.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotY = (px - 0.5) * 10;
+          const rotX = (0.5 - py) * 8 + 2;
+          tiltFrame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+          if (tiltGlare) {
+            tiltGlare.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+            tiltGlare.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+          }
+        });
+        showcaseArea.addEventListener("pointerleave", () => {
+          tiltFrame.style.transform = "rotateX(3deg) rotateY(0deg)";
+        });
+      }
+
+      // 6. VOKSEL + KAR FİZİK MOTORU (FARE ETKİLEŞİMLİ)
+      (() => {
+        const canvas = document.getElementById("snow-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        let festiveActive = !reducedMotion;
+        let animId = null;
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        const mouse = { x: -9999, y: -9999 };
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+          },
+          { passive: true }
+        );
+
+        function createParticles() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width;
+          canvas.height = height;
+          const count = Math.min(95, Math.max(38, Math.floor(width / 18)));
+
+          particles = Array.from({ length: count }, () => {
+            const isVoxel = Math.random() < 0.36;
+            return {
+              x: Math.random() * width,
+              y: Math.random() * height,
+              size: isVoxel ? Math.random() * 3.2 + 2.2 : Math.random() * 2.4 + 1.1,
+              vy: Math.random() * 0.95 + 0.45,
+              vx: (Math.random() - 0.5) * 0.45,
+              sway: Math.random() * Math.PI * 2,
+              swaySpeed: Math.random() * 0.02 + 0.008,
+              rot: Math.random() * Math.PI,
+              rotSpeed: (Math.random() - 0.5) * 0.025,
+              alpha: Math.random() * 0.5 + 0.4,
+              isVoxel
+            };
+          });
+        }
+
+        function renderSnow() {
+          if (!festiveActive) return;
+          ctx.clearRect(0, 0, width, height);
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+          for (const p of particles) {
+            p.sway += p.swaySpeed;
+            p.rot += p.rotSpeed;
+
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 13000 && distSq > 1) {
+              const force = (13000 - distSq) / 13000;
+              p.x += (dx / Math.sqrt(distSq)) * force * 2.1;
+              p.y += (dy / Math.sqrt(distSq)) * force * 0.8;
+            }
+
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.sway) * 0.38;
+
+            if (p.y > height + 10) {
+              p.y = -10;
+              p.x = Math.random() * width;
+            }
+            if (p.x > width + 10) p.x = -10;
+            if (p.x < -10) p.x = width + 10;
+
+            if (p.isVoxel) {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = isLight
+                ? `rgba(95, 115, 225, ${p.alpha * 0.55})`
+                : `rgba(186, 230, 253, ${p.alpha * 0.85})`;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+              ctx.restore();
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fillStyle = isLight
+                ? `rgba(255, 255, 255, ${Math.min(1, p.alpha + 0.25)})`
+                : `rgba(255, 255, 255, ${p.alpha})`;
+              ctx.fill();
+            }
+          }
+
+          animId = requestAnimationFrame(renderSnow);
+        }
+
+        function setFestive(active) {
+          festiveActive = active;
+          document.body.classList.toggle("festive-off", !active);
+          festiveToggle.setAttribute("aria-pressed", String(active));
+          cancelAnimationFrame(animId);
+          if (active && !reducedMotion) {
+            renderSnow();
+          } else {
+            ctx.clearRect(0, 0, width, height);
+          }
+        }
+
+        festiveToggle.addEventListener("click", () => setFestive(!festiveActive));
+        window.addEventListener("resize", createParticles, { passive: true });
+
+        createParticles();
+        setFestive(festiveActive);
+      })();
     </script>
   </body>
 </html>
