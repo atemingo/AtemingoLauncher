@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#d6d1df" />
-    <meta name="description" content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir." />
+    <meta id="page-description" name="description" content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir." />
     <title>Atemingo Launcher — Oyununa göre yaşa</title>
     <style>
       :root {
@@ -53,6 +53,12 @@
       .nav-links a:hover { color: var(--violet); }
       .nav-download { padding: 11px 16px; border: 1px solid #bdb4d4; border-radius: 10px; color: var(--violet-dark); background: rgba(231,226,236,.82); }
       .nav-download:hover { background: #e7e2ec; }
+      .nav-tools { display: flex; align-items: center; gap: 8px; margin-left: 22px; }
+      .language-toggle, .theme-toggle { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #bdb4d4; border-radius: 10px; color: #483982; background: rgba(231,226,236,.9); font: inherit; font-size: 10px; font-weight: 850; cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+      .language-toggle { min-width: 42px; letter-spacing: .04em; }
+      .language-toggle:hover, .theme-toggle:hover { transform: translateY(-1px); border-color: #9988d4; background: #e7e2ec; }
+      .language-toggle:focus-visible, .theme-toggle:focus-visible { outline: 3px solid rgba(115,86,242,.38); outline-offset: 3px; }
+      .theme-toggle-icon { color: #6750c7; font-size: 14px; }
       .hero { padding: 78px 0 40px; text-align: center; }
       .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #c3b9db; border-radius: 99px; color: #4e3f88; background: rgba(231,226,236,.9); font-size: 10px; font-weight: 800; letter-spacing: .09em; }
       .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #8e73ff; box-shadow: 0 0 0 4px rgba(142,115,255,.13); }
@@ -126,6 +132,105 @@
       .footer-links a:hover { color: var(--violet); }
       .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
       .reveal.visible { opacity: 1; transform: translateY(0); }
+      .snow-layer { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; display: none; }
+      .snowflake { position: absolute; top: -24px; left: var(--flake-x); color: rgba(239, 251, 255, .9); font-size: var(--flake-size); line-height: 1; text-shadow: 0 0 10px rgba(183, 231, 255, .65); opacity: var(--flake-opacity); animation: snow-fall var(--flake-duration) linear var(--flake-delay) infinite; will-change: transform; }
+      @keyframes snow-fall { to { transform: translate3d(42px, 112vh, 0) rotate(250deg); } }
+      html[data-winter-theme="true"] {
+        color-scheme: dark;
+        color: #eaf6ff;
+        background: #101d28;
+        --ink: #eaf6ff;
+        --muted: #b7cbd8;
+        --paper: #101d28;
+        --white: #1b2e3b;
+        --line: rgba(195, 228, 245, .22);
+        --violet: #a9e5ff;
+        --violet-dark: #d7f4ff;
+        --lilac: #243a49;
+        --lime: #b8efff;
+        --coral: #ffc2c4;
+      }
+      html[data-winter-theme="true"] body { background: var(--paper); color: var(--ink); }
+      html[data-winter-theme="true"] body::before {
+        height: 1250px;
+        background:
+          radial-gradient(ellipse at 82% 25%, rgba(80, 148, 181, .3), transparent 38%),
+          radial-gradient(ellipse at 18% 8%, rgba(162, 199, 222, .18), transparent 35%),
+          linear-gradient(180deg, #1b2b38, var(--paper));
+      }
+      html[data-winter-theme="true"] .snow-layer { display: block; }
+      html[data-winter-theme="true"] .nav { border-bottom-color: rgba(202, 234, 250, .2); }
+      html[data-winter-theme="true"] .nav-links { color: #d8eaf4; }
+      html[data-winter-theme="true"] .nav-download,
+      html[data-winter-theme="true"] .language-toggle,
+      html[data-winter-theme="true"] .theme-toggle {
+        border-color: rgba(190, 228, 248, .38);
+        color: #e7f7ff;
+        background: rgba(29, 49, 63, .9);
+        box-shadow: inset 0 1px 0 rgba(244, 251, 255, .12);
+      }
+      html[data-winter-theme="true"] .nav-download:hover,
+      html[data-winter-theme="true"] .language-toggle:hover,
+      html[data-winter-theme="true"] .theme-toggle:hover { border-color: rgba(221, 244, 255, .78); background: #284354; }
+      html[data-winter-theme="true"] .theme-toggle-icon { color: #b9ecff; }
+      html[data-winter-theme="true"] .eyebrow { border-color: rgba(194, 232, 252, .48); color: #d8f3ff; background: rgba(27, 47, 61, .8); }
+      html[data-winter-theme="true"] .eyebrow-dot { background: #a8e8ff; box-shadow: 0 0 0 4px rgba(168, 232, 255, .14); }
+      html[data-winter-theme="true"] .title-accent,
+      html[data-winter-theme="true"] .brand-word span { color: #a9e5ff; }
+      html[data-winter-theme="true"] .hero-copy,
+      html[data-winter-theme="true"] .section-heading p,
+      html[data-winter-theme="true"] .feature-card p { color: #c1d3df; }
+      html[data-winter-theme="true"] .button-primary { color: #102a39; background: linear-gradient(115deg, #d9f6ff, #83cde9); box-shadow: 0 8px 24px rgba(110, 193, 225, .2); }
+      html[data-winter-theme="true"] .button-primary:hover { box-shadow: 0 12px 30px rgba(110, 193, 225, .32); }
+      html[data-winter-theme="true"] .button-secondary { border-color: rgba(192, 230, 250, .42); color: #e6f7ff; background: rgba(28, 48, 62, .85); }
+      html[data-winter-theme="true"] .button-secondary:hover { border-color: rgba(223, 245, 255, .8); background: #284354; }
+      html[data-winter-theme="true"] .release-line,
+      html[data-winter-theme="true"] .proof-pill,
+      html[data-winter-theme="true"] .strip-inner,
+      html[data-winter-theme="true"] footer { color: #d4e5ef; }
+      html[data-winter-theme="true"] .proof-pill { border-color: rgba(199, 231, 248, .24); background: rgba(32, 52, 66, .88); }
+      html[data-winter-theme="true"] .proof-pill b,
+      html[data-winter-theme="true"] .strip-inner i { color: #a9e5ff; }
+      html[data-winter-theme="true"] .showcase-halo { background: linear-gradient(110deg, rgba(113, 187, 217, .34), rgba(114, 157, 202, .32), rgba(199, 230, 246, .22)); }
+      html[data-winter-theme="true"] .showcase-spark { border-color: rgba(229, 248, 255, .75); color: #b9ecff; background: rgba(31, 57, 72, .9); box-shadow: 0 12px 32px rgba(86, 164, 200, .18); }
+      html[data-winter-theme="true"] .spark-two { color: #d8f4ff; }
+      html[data-winter-theme="true"] .preview-frame { border-color: rgba(207, 240, 255, .56); background: rgba(28, 49, 63, .92); box-shadow: 0 38px 100px rgba(0, 0, 0, .38), 0 0 28px rgba(138, 210, 240, .17), inset 0 1px 0 rgba(239, 250, 255, .28); }
+      html[data-winter-theme="true"] .strip { border-color: rgba(193, 226, 243, .18); background: rgba(26, 44, 57, .82); }
+      html[data-winter-theme="true"] .section-kicker { color: #b6eaff; }
+      html[data-winter-theme="true"] .feature-card { border-color: rgba(196, 230, 248, .28); background: linear-gradient(155deg, rgba(35, 59, 74, .96), rgba(22, 39, 51, .98)); box-shadow: 0 10px 28px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(239, 250, 255, .13); }
+      html[data-winter-theme="true"] .feature-card:nth-child(2) { background: linear-gradient(155deg, rgba(39, 63, 79, .96), rgba(23, 42, 56, .98)); }
+      html[data-winter-theme="true"] .feature-card:nth-child(3) { background: linear-gradient(155deg, rgba(34, 62, 73, .96), rgba(20, 42, 52, .98)); }
+      html[data-winter-theme="true"] .feature-symbol,
+      html[data-winter-theme="true"] .feature-card:nth-child(2) .feature-symbol,
+      html[data-winter-theme="true"] .feature-card:nth-child(3) .feature-symbol { color: #d8f4ff; background: rgba(158, 219, 245, .14); }
+      html[data-winter-theme="true"] .download-section { background: linear-gradient(145deg, #1a2d3b, #101c27 75%); }
+      html[data-winter-theme="true"] .download-copy .section-kicker { color: #b8eaff; }
+      html[data-winter-theme="true"] .download-copy p { color: #c1d4df; }
+      html[data-winter-theme="true"] .download-card { border-color: rgba(194, 231, 249, .25); background: linear-gradient(145deg, rgba(44, 70, 87, .78), rgba(24, 43, 57, .88)); box-shadow: inset 0 1px 0 rgba(239, 250, 255, .1); }
+      html[data-winter-theme="true"] .download-card:hover { border-color: rgba(220, 244, 255, .55); background: linear-gradient(145deg, rgba(52, 83, 102, .86), rgba(28, 52, 67, .94)); }
+      html[data-winter-theme="true"] .download-icon { border-color: rgba(200, 235, 251, .3); color: #d8f4ff; background: rgba(174, 224, 246, .12); }
+      html[data-winter-theme="true"] .download-card-top small,
+      html[data-winter-theme="true"] .download-card p,
+      html[data-winter-theme="true"] .release-note { color: #c0d5e1; }
+      html[data-winter-theme="true"] .button-light { color: #133142; background: linear-gradient(110deg, #e1f8ff, #a4dff5); }
+      html[data-winter-theme="true"] .button-light:hover { background: #f3fcff; }
+      html[data-winter-theme="true"] .footer-links a:hover { color: #a9e5ff; }
+      html[data-winter-theme="true"] .snowflake { filter: drop-shadow(0 0 2px rgba(216, 245, 255, .55)); }
+      @media (max-width: 640px) {
+        .nav { gap: 10px; }
+        .nav-tools { gap: 5px; margin-left: 8px; }
+        .nav-links { margin-left: auto; }
+        .nav-links a:not(.nav-download) { display: none; }
+        .nav-download { display: none; }
+        .language-toggle, .theme-toggle { min-height: 34px; padding: 0 9px; font-size: 9px; }
+        .theme-toggle { gap: 5px; }
+      }
+      @media (max-width: 390px) {
+        .theme-toggle-label { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .snow-layer { display: none !important; }
+      }
       @keyframes halo-breathe { 0%, 100% { transform: scale(.96); opacity: .68; } 50% { transform: scale(1.04); opacity: .95; } }
       @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
       @keyframes preview-enter { from { opacity: 0; transform: translateY(20px) rotateX(2deg) scale(.99); } to { opacity: 1; transform: translateY(0) rotateX(2deg) scale(1); } }
@@ -191,101 +296,109 @@
     </style>
   </head>
   <body>
+    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
     <header class="topbar">
       <div class="shell nav">
-        <a class="brand" href="#top" aria-label="Atemingo ana sayfa">
+        <a class="brand" href="#top" aria-label="Atemingo ana sayfa" data-i18n-aria="brandHome">
           <img src="./logo.png" alt="" />
           <span class="brand-word">ATEMINGO<span>.</span></span>
         </a>
-        <nav class="nav-links" aria-label="Ana menü">
-          <a href="#ozellikler">Özellikler</a>
+        <nav class="nav-links" aria-label="Ana menü" data-i18n-aria="mainMenu">
+          <a href="#features" data-i18n="navFeatures">Özellikler</a>
           <a href="https://discord.gg/jknhMGrrVG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-          <a class="nav-download" href="#indir">Ücretsiz indir <span aria-hidden="true">↓</span></a>
+          <a class="nav-download" href="#download"><span data-i18n="navDownload">Ücretsiz indir</span> <span aria-hidden="true">↓</span></a>
         </nav>
+        <div class="nav-tools" role="group" aria-label="Site ayarları" data-i18n-aria="siteControls">
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="İngilizceye geç">EN</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Yeni yıl temasını aç veya kapat">
+            <span class="theme-toggle-icon" aria-hidden="true">❄</span>
+            <span class="theme-toggle-label" id="theme-toggle-label" data-i18n="themeToggle">Yeni yıl teması</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main>
       <section class="shell hero" id="top">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> MINECRAFT'I KENDİ TARZINDA OYNA</div>
-        <h1>Bir dünya.<br /><span class="title-accent">Binlerce ihtimal.</span></h1>
-        <p class="hero-copy">Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.</p>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">MINECRAFT'I KENDİ TARZINDA OYNA</span></div>
+        <h1><span data-i18n="heroTitleTop">Bir dünya.</span><br /><span class="title-accent" data-i18n="heroTitleAccent">Binlerce ihtimal.</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.</p>
         <div class="hero-actions">
-          <a class="button button-primary" data-download="windows" href="#" aria-disabled="true"><span class="platform-icon-small" aria-hidden="true">W</span> Windows için indir <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" data-download="linux" href="#" aria-disabled="true"><span class="platform-icon-small" aria-hidden="true">L</span> Linux için indir (.deb) <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" data-download="windows" href="#" aria-disabled="true"><span class="platform-icon-small" aria-hidden="true">W</span><span data-i18n="downloadWindows">Windows için indir</span><span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" data-download="linux" href="#" aria-disabled="true"><span class="platform-icon-small" aria-hidden="true">L</span><span data-i18n="downloadLinux">Linux için indir (.deb)</span><span aria-hidden="true">↓</span></a>
         </div>
         <p class="release-line" id="release" aria-live="polite">Güncel sürüm kontrol ediliyor...</p>
-        <div class="hero-proof" aria-label="Launcher özellikleri">
-          <span class="proof-pill"><b>✓</b> Ücretsiz</span>
-          <span class="proof-pill"><b>✓</b> Windows ve Linux</span>
-          <span class="proof-pill"><b>✓</b> Modrinth modları</span>
+        <div class="hero-proof" aria-label="Launcher özellikleri" data-i18n-aria="launcherFeatures">
+          <span class="proof-pill"><b>✓</b><span data-i18n="proofFree">Ücretsiz</span></span>
+          <span class="proof-pill"><b>✓</b><span data-i18n="proofPlatforms">Windows ve Linux</span></span>
+          <span class="proof-pill"><b>✓</b><span data-i18n="proofModrinth">Modrinth modları</span></span>
         </div>
 
-        <div class="showcase" aria-label="Atemingo Launcher arayüz önizlemesi">
+        <div class="showcase" aria-label="Atemingo Launcher arayüz önizlemesi" data-i18n-aria="showcaseLabel">
           <div class="showcase-halo" aria-hidden="true"></div>
           <div class="showcase-spark spark-one" aria-hidden="true">✦</div>
           <div class="showcase-spark spark-two" aria-hidden="true">✧</div>
           <div class="preview-frame">
             <div class="launcher-screen">
-              <img class="launcher-preview-image" src="https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/launcher.png" alt="Atemingo Launcher uygulamasının tam ekran önizlemesi" />
+              <img class="launcher-preview-image" src="https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/launcher.png" alt="Atemingo Launcher uygulamasının tam ekran önizlemesi" data-i18n-alt="showcaseAlt" />
             </div>
           </div>
         </div>
       </section>
 
-      <div class="strip" aria-label="Launcher öne çıkanları">
+      <div class="strip" aria-label="Launcher öne çıkanları" data-i18n-aria="highlights">
         <div class="shell strip-inner">
-          <span><i>✦</i> Modlarını bul</span>
-          <span><i>✦</i> Profillerini düzenle</span>
-          <span><i>✦</i> Sunucularına bağlan</span>
-          <span><i>✦</i> Arkadaşlarınla oyna</span>
+          <span><i>✦</i><span data-i18n="highlightMods">Modlarını bul</span></span>
+          <span><i>✦</i><span data-i18n="highlightProfiles">Profillerini düzenle</span></span>
+          <span><i>✦</i><span data-i18n="highlightServers">Sunucularına bağlan</span></span>
+          <span><i>✦</i><span data-i18n="highlightFriends">Arkadaşlarınla oyna</span></span>
         </div>
       </div>
 
-      <section class="shell features" id="ozellikler">
+      <section class="shell features" id="features">
         <div class="section-heading reveal">
-          <div><span class="section-kicker">DAHA AZ UĞRAŞ, DAHA ÇOK OYUN</span><h2>Oyun keyfin,<br />kendi düzeninde.</h2></div>
-          <p>Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.</p>
+          <div><span class="section-kicker" data-i18n="featuresKicker">DAHA AZ UĞRAŞ, DAHA ÇOK OYUN</span><h2><span data-i18n="featuresTitleTop">Oyun keyfin,</span><br /><span data-i18n="featuresTitleBottom">kendi düzeninde.</span></h2></div>
+          <p data-i18n="featuresCopy">Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card reveal">
             <div class="feature-symbol" aria-hidden="true">⌘</div>
-            <h3>Modlarını keşfet</h3>
-            <p>Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları profiline ekle.</p>
+            <h3 data-i18n="featureModsTitle">Modlarını keşfet</h3>
+            <p data-i18n="featureModsCopy">Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları profiline ekle.</p>
           </article>
           <article class="feature-card reveal">
             <div class="feature-symbol" aria-hidden="true">▦</div>
-            <h3>Her dünyaya ayrı profil</h3>
-            <p>Vanilla ve Fabric profillerini oluştur. Modların ve oyun ayarların düzenli kalsın.</p>
+            <h3 data-i18n="featureProfilesTitle">Her dünyaya ayrı profil</h3>
+            <p data-i18n="featureProfilesCopy">Vanilla ve Fabric profillerini oluştur. Modların ve oyun ayarların düzenli kalsın.</p>
           </article>
           <article class="feature-card reveal">
             <div class="feature-symbol" aria-hidden="true">◎</div>
-            <h3>Arkadaşlarınla buluş</h3>
-            <p>Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu gör ve birlikte oyna.</p>
+            <h3 data-i18n="featureFriendsTitle">Arkadaşlarınla buluş</h3>
+            <p data-i18n="featureFriendsCopy">Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu gör ve birlikte oyna.</p>
           </article>
         </div>
       </section>
 
-      <section class="download-section" id="indir">
+      <section class="download-section" id="download">
         <div class="shell download-layout">
           <div class="download-copy reveal">
-            <span class="section-kicker">ÜCRETSİZ İNDİR</span>
-            <h2>Maceraya<br />hazır mısın?</h2>
-            <p>Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.</p>
+            <span class="section-kicker" data-i18n="downloadKicker">ÜCRETSİZ İNDİR</span>
+            <h2><span data-i18n="downloadTitleTop">Maceraya</span><br /><span data-i18n="downloadTitleBottom">hazır mısın?</span></h2>
+            <p data-i18n="downloadCopy">Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.</p>
             <p class="release-note" id="release-details" aria-live="polite">Sürüm bilgisi yükleniyor...</p>
           </div>
           <div class="download-grid">
             <article class="download-card reveal">
               <div class="download-card-top"><span class="download-icon" aria-hidden="true">⊞</span><small>64-BIT</small></div>
-              <h3>Windows</h3>
-              <p>Windows 10/11 · Kurulum dosyası</p>
-              <a class="button button-light" data-download="windows" href="#" aria-disabled="true"><span>Windows için indir</span><span aria-hidden="true">↓</span></a>
+              <h3 data-i18n="windowsTitle">Windows</h3>
+              <p data-i18n="windowsDetails">Windows 10/11 · Kurulum dosyası</p>
+              <a class="button button-light" data-download="windows" href="#" aria-disabled="true"><span data-i18n="downloadWindows">Windows için indir</span><span aria-hidden="true">↓</span></a>
             </article>
             <article class="download-card reveal">
               <div class="download-card-top"><span class="download-icon" aria-hidden="true">◈</span><small>64-BIT</small></div>
-              <h3>Linux / Debian</h3>
-              <p>Debian ve Ubuntu · Tek .deb paketi</p>
-              <a class="button button-light" data-download="linux" href="#" aria-disabled="true"><span>Linux için indir</span><span aria-hidden="true">↓</span></a>
+              <h3 data-i18n="linuxTitle">Linux / Debian</h3>
+              <p data-i18n="linuxDetails">Debian ve Ubuntu · Tek .deb paketi</p>
+              <a class="button button-light" data-download="linux" href="#" aria-disabled="true"><span data-i18n="downloadLinuxCard">Linux için indir</span><span aria-hidden="true">↓</span></a>
             </article>
           </div>
         </div>
@@ -294,10 +407,10 @@
 
     <footer>
       <div class="shell footer-row">
-        <span>© <span id="year"></span> Atemingo Launcher · İyi oyunlar!</span>
+        <span>© <span id="year"></span> Atemingo Launcher · <span data-i18n="footerGreeting">İyi oyunlar!</span></span>
         <div class="footer-links">
           <a href="https://discord.gg/jknhMGrrVG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-          <a href="#top">Başa dön ↑</a>
+          <a href="#top" data-i18n="backToTop">Başa dön ↑</a>
         </div>
       </div>
     </footer>
@@ -307,8 +420,217 @@
       const releaseLine = document.getElementById("release");
       const releaseDetails = document.getElementById("release-details");
       const downloadButtons = [...document.querySelectorAll("[data-download]")];
+      const translations = {
+        tr: {
+          title: "Atemingo Launcher — Oyununa göre yaşa",
+          description: "Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir.",
+          brandHome: "Atemingo ana sayfa",
+          mainMenu: "Ana menü",
+          siteControls: "Site ayarları",
+          navFeatures: "Özellikler",
+          navDownload: "Ücretsiz indir",
+          languageSwitch: "Switch to English",
+          themeToggle: "Yeni yıl teması",
+          themeAria: "Yeni yıl temasını aç veya kapat",
+          heroEyebrow: "MINECRAFT'I KENDİ TARZINDA OYNA",
+          heroTitleTop: "Bir dünya.",
+          heroTitleAccent: "Binlerce ihtimal.",
+          heroCopy: "Modlarını keşfet, profillerini hazırla, arkadaşlarını yanına al. Minecraft keyfin için gereken her şey tek bir launcher'da.",
+          downloadWindows: "Windows için indir",
+          downloadLinux: "Linux için indir (.deb)",
+          downloadLinuxCard: "Linux için indir",
+          proofFree: "Ücretsiz",
+          proofPlatforms: "Windows ve Linux",
+          proofModrinth: "Modrinth modları",
+          launcherFeatures: "Launcher özellikleri",
+          showcaseLabel: "Atemingo Launcher arayüz önizlemesi",
+          showcaseAlt: "Atemingo Launcher uygulamasının tam ekran önizlemesi",
+          highlights: "Launcher öne çıkanları",
+          highlightMods: "Modlarını bul",
+          highlightProfiles: "Profillerini düzenle",
+          highlightServers: "Sunucularına bağlan",
+          highlightFriends: "Arkadaşlarınla oyna",
+          featuresKicker: "DAHA AZ UĞRAŞ, DAHA ÇOK OYUN",
+          featuresTitleTop: "Oyun keyfin,",
+          featuresTitleBottom: "kendi düzeninde.",
+          featuresCopy: "Tek tek ayarlarla uğraşma. Minecraft için kullandığın şeyleri kolayca bul, düzenle ve hazır olduğunda oyuna geç.",
+          featureModsTitle: "Modlarını keşfet",
+          featureModsCopy: "Modrinth içeriklerini launcher içinden ara, sürümüne uygun olanları profiline ekle.",
+          featureProfilesTitle: "Her dünyaya ayrı profil",
+          featureProfilesCopy: "Vanilla ve Fabric profillerini oluştur. Modların ve oyun ayarların düzenli kalsın.",
+          featureFriendsTitle: "Arkadaşlarınla buluş",
+          featureFriendsCopy: "Arkadaşlarını ekle, kimlerin çevrimiçi olduğunu gör ve birlikte oyna.",
+          downloadKicker: "ÜCRETSİZ İNDİR",
+          downloadTitleTop: "Maceraya",
+          downloadTitleBottom: "hazır mısın?",
+          downloadCopy: "Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.",
+          windowsTitle: "Windows",
+          windowsDetails: "Windows 10/11 · Kurulum dosyası",
+          linuxTitle: "Linux / Debian",
+          linuxDetails: "Debian ve Ubuntu · Tek .deb paketi",
+          footerGreeting: "İyi oyunlar!",
+          backToTop: "Başa dön ↑",
+          releaseLoading: "Güncel sürüm kontrol ediliyor...",
+          releaseSearching: "GitHub Releases üzerinden güncel dosyalar aranıyor.",
+          releaseFailed: "İndirme bilgisi alınamadı. Tekrar denemek için bir indirme düğmesine bas.",
+          releaseErrorDetails: "Sürümler geçici olarak yüklenemedi. Lütfen biraz sonra tekrar deneyin.",
+          releaseDetails: "Linux ve Debian/Ubuntu için aynı .deb dosyası kullanılır."
+        },
+        en: {
+          title: "Atemingo Launcher — Play your way",
+          description: "Manage Minecraft profiles, Modrinth mods, and friends in one place with Atemingo Launcher. Free for Windows and Linux.",
+          brandHome: "Atemingo home",
+          mainMenu: "Main menu",
+          siteControls: "Site settings",
+          navFeatures: "Features",
+          navDownload: "Free download",
+          languageSwitch: "Türkçe'ye geç",
+          themeToggle: "New Year theme",
+          themeAria: "Toggle the New Year theme",
+          heroEyebrow: "PLAY MINECRAFT YOUR WAY",
+          heroTitleTop: "One world.",
+          heroTitleAccent: "Endless possibilities.",
+          heroCopy: "Discover mods, set up profiles, and bring your friends along. Everything you need for Minecraft, all in one launcher.",
+          downloadWindows: "Download for Windows",
+          downloadLinux: "Download for Linux (.deb)",
+          downloadLinuxCard: "Download for Linux",
+          proofFree: "Free",
+          proofPlatforms: "Windows and Linux",
+          proofModrinth: "Modrinth mods",
+          launcherFeatures: "Launcher highlights",
+          showcaseLabel: "Atemingo Launcher interface preview",
+          showcaseAlt: "Full-screen preview of the Atemingo Launcher app",
+          highlights: "Launcher highlights",
+          highlightMods: "Find your mods",
+          highlightProfiles: "Organize profiles",
+          highlightServers: "Connect to servers",
+          highlightFriends: "Play with friends",
+          featuresKicker: "LESS SETUP, MORE PLAY",
+          featuresTitleTop: "Your game,",
+          featuresTitleBottom: "your way.",
+          featuresCopy: "Skip the setup hassle. Find and organize what you use for Minecraft, then jump into the game when you're ready.",
+          featureModsTitle: "Discover mods",
+          featureModsCopy: "Browse Modrinth from the launcher and add compatible mods to your profile.",
+          featureProfilesTitle: "A profile for every world",
+          featureProfilesCopy: "Create Vanilla and Fabric profiles. Keep your mods and game settings organized.",
+          featureFriendsTitle: "Meet up with friends",
+          featureFriendsCopy: "Add friends, see who's online, and play together.",
+          downloadKicker: "DOWNLOAD FOR FREE",
+          downloadTitleTop: "Ready for",
+          downloadTitleBottom: "an adventure?",
+          downloadCopy: "Choose the version for your computer. The launcher will be ready in a few steps; where you go next is up to you.",
+          windowsTitle: "Windows",
+          windowsDetails: "Windows 10/11 · Installer",
+          linuxTitle: "Linux / Debian",
+          linuxDetails: "Debian and Ubuntu · One .deb package",
+          footerGreeting: "Have fun!",
+          backToTop: "Back to top ↑",
+          releaseLoading: "Checking for the latest versions...",
+          releaseSearching: "Finding the latest downloads on GitHub Releases.",
+          releaseFailed: "Could not load download information. Click a download button to try again.",
+          releaseErrorDetails: "Releases are temporarily unavailable. Please try again in a moment.",
+          releaseDetails: "The same .deb package works on Linux and Debian/Ubuntu."
+        }
+      };
+      const languageToggle = document.getElementById("language-toggle");
+      const themeToggle = document.getElementById("theme-toggle");
+      const snowLayer = document.getElementById("snow-layer");
+      let currentLanguage = "tr";
+      let winterEnabled = false;
       let loadingReleases = false;
+      let releaseError = false;
+      let releaseVersions = null;
+
+      function readPreference(key, fallback) {
+        try {
+          return localStorage.getItem(key) ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      currentLanguage = readPreference("atemingo-site-language", "tr") === "en" ? "en" : "tr";
+      winterEnabled = readPreference("atemingo-site-winter-theme", "0") === "1";
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      function renderReleaseStatus() {
+        const copy = translations[currentLanguage];
+        if (loadingReleases || (!releaseVersions && !releaseError)) {
+          releaseLine.textContent = copy.releaseLoading;
+          releaseDetails.textContent = copy.releaseSearching;
+        } else if (releaseError) {
+          releaseLine.textContent = copy.releaseFailed;
+          releaseDetails.textContent = copy.releaseErrorDetails;
+        } else {
+          releaseLine.textContent = "Windows " + releaseVersions.windows.version + " · Linux " + releaseVersions.linux.version + " · 64-bit";
+          releaseDetails.textContent = copy.releaseDetails;
+        }
+      }
+
+      function applyLanguage() {
+        const copy = translations[currentLanguage];
+        document.documentElement.lang = currentLanguage;
+        document.title = copy.title;
+        document.getElementById("page-description").content = copy.description;
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const value = copy[element.dataset.i18n];
+          if (value) element.textContent = value;
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+          const value = copy[element.dataset.i18nAria];
+          if (value) element.setAttribute("aria-label", value);
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+          const value = copy[element.dataset.i18nAlt];
+          if (value) element.alt = value;
+        });
+        languageToggle.textContent = currentLanguage === "tr" ? "EN" : "TR";
+        languageToggle.setAttribute("aria-label", copy.languageSwitch);
+        languageToggle.title = copy.languageSwitch;
+        themeToggle.setAttribute("aria-label", copy.themeAria);
+        themeToggle.title = copy.themeAria;
+        renderReleaseStatus();
+      }
+
+      function applyWinterTheme() {
+        document.documentElement.dataset.winterTheme = winterEnabled ? "true" : "false";
+        document.querySelector('meta[name="theme-color"]').content = winterEnabled ? "#101d28" : "#d6d1df";
+        themeToggle.setAttribute("aria-pressed", String(winterEnabled));
+      }
+
+      function savePreference(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {}
+      }
+
+      languageToggle.addEventListener("click", () => {
+        currentLanguage = currentLanguage === "tr" ? "en" : "tr";
+        savePreference("atemingo-site-language", currentLanguage);
+        applyLanguage();
+      });
+
+      themeToggle.addEventListener("click", () => {
+        winterEnabled = !winterEnabled;
+        savePreference("atemingo-site-winter-theme", winterEnabled ? "1" : "0");
+        applyWinterTheme();
+      });
+
+      const snowSymbols = ["·", "❄", "✦"];
+      for (let index = 0; index < 24; index += 1) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = snowSymbols[index % snowSymbols.length];
+        flake.style.setProperty("--flake-x", Math.random() * 100 + "%");
+        flake.style.setProperty("--flake-size", 8 + Math.random() * 9 + "px");
+        flake.style.setProperty("--flake-duration", 12 + Math.random() * 16 + "s");
+        flake.style.setProperty("--flake-delay", -Math.random() * 24 + "s");
+        flake.style.setProperty("--flake-opacity", .35 + Math.random() * .55);
+        snowLayer.appendChild(flake);
+      }
+
+      applyLanguage();
+      applyWinterTheme();
 
       downloadButtons.forEach((button) => button.addEventListener("click", (event) => {
         if (button.getAttribute("aria-disabled") === "true") {
@@ -323,11 +645,11 @@
           !item.draft && !item.prerelease && tagPattern.test(item.tag_name) &&
           Array.isArray(item.assets) && item.assets.some((asset) => assetPattern.test(asset.name))
         );
-        if (!releaseInfo) throw new Error(platform + " için indirme dosyası bulunamadı.");
+        if (!releaseInfo) throw new Error(platform + " release not found");
         const asset = releaseInfo.assets.find((item) => assetPattern.test(item.name));
         const assetUrl = new URL(asset.browser_download_url);
         if (assetUrl.protocol !== "https:" || assetUrl.hostname !== "github.com") {
-          throw new Error(platform + " indirme adresi güvenli değil.");
+          throw new Error(platform + " download URL is not trusted");
         }
         return { version: releaseInfo.tag_name.replace(/^v/i, "").replace(tagPattern, ""), url: assetUrl.href };
       }
@@ -344,29 +666,28 @@
       async function loadReleases() {
         if (loadingReleases) return;
         loadingReleases = true;
-        releaseLine.textContent = "Güncel sürümler kontrol ediliyor...";
-        releaseDetails.textContent = "GitHub Releases üzerinden güncel dosyalar aranıyor.";
+        releaseError = false;
+        renderReleaseStatus();
         downloadButtons.forEach((button) => {
           button.removeAttribute("href");
           button.setAttribute("aria-disabled", "true");
         });
         try {
           const response = await fetch(releasesUrl, { headers: { Accept: "application/vnd.github+json" } });
-          if (!response.ok) throw new Error("Sürüm bilgisi alınamadı (" + response.status + ").");
+          if (!response.ok) throw new Error("GitHub Releases returned " + response.status);
           const releases = await response.json();
-          if (!Array.isArray(releases)) throw new Error("Sürüm bilgisi beklenen biçimde değil.");
+          if (!Array.isArray(releases)) throw new Error("Unexpected GitHub Releases response");
           const windows = findRelease(releases, "windows", /setup\.exe$/i);
           const linux = findRelease(releases, "linux", /\.deb$/i);
           setPlatformDownload("windows", windows);
           setPlatformDownload("linux", linux);
-          releaseLine.textContent = "Windows " + windows.version + " · Linux " + linux.version + " · 64-bit";
-          releaseDetails.textContent = "Linux ve Debian/Ubuntu için aynı .deb dosyası kullanılır.";
+          releaseVersions = { windows, linux };
         } catch (error) {
-          releaseLine.textContent = "İndirme bilgisi alınamadı. Tekrar denemek için bir indirme düğmesine bas.";
-          releaseDetails.textContent = error.message;
-          console.error("Atemingo Launcher sürüm bilgisi yüklenemedi:", error);
+          releaseError = true;
+          console.error("Atemingo Launcher release lookup failed:", error);
         } finally {
           loadingReleases = false;
+          renderReleaseStatus();
         }
       }
 
