@@ -14,5 +14,9 @@
   "linux_sha1": "dba8c8c5faf36dacd1914b0facf04f371a368846",
   "linux_deb": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.5-linux/AtemingoLauncher-2.2.5-linux-x64.deb",
   "linux_deb_sha256": "43bac0a493cec4cc5676526fa1ea0ac26d84fe8430bde04824c8689c0ed78f80",
-  "linux_deb_sha1": "50f833f035f29f8f69f14ff5831b9043c4630453"
+  "linux_deb_sha1": "50f833f035f29f8f69f14ff5831b9043c4630453",
+  "android_version": "0.1.0",
+  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v0.1.0-android/AtemingoLauncher-0.1.0-android.apk",
+  "android_sha256": "f53c586c3e57ee850349416d9aa7b96f2f62c1b8bf4b678e260259c982de2518",
+  "android_notes": "Atemingo Launcher Android v0.1.0: PC tarzı arayüz, özel dokunmatik tuşlar, klavye/fare desteği, 30+ FPS optimizasyon, Fabric Kurucu, Modrinth Keşfet ve PC ile ortak canlı Arkadaşlar & Sohbet."
 }

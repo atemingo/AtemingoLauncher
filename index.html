@@ -1127,7 +1127,7 @@
       }
       .download-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
       }
       .download-card {
@@ -1814,6 +1814,11 @@
             <span data-i18n="btn_linux">Linux için indir (.deb)</span>
             <span aria-hidden="true">↓</span>
           </a>
+          <a class="button button-secondary" data-download="android" href="#" aria-disabled="true">
+            <span class="platform-icon-small" aria-hidden="true">A</span>
+            <span data-i18n="btn_android">Android için indir (.apk)</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
         <div class="release-bar">
@@ -2002,6 +2007,19 @@
                 <span aria-hidden="true">↓</span>
               </a>
             </article>
+
+            <article class="download-card spotlight-card reveal">
+              <div class="download-card-top">
+                <span class="download-icon" aria-hidden="true">📱</span>
+                <small>ANDROID</small>
+              </div>
+              <h3>Android</h3>
+              <p data-i18n="dl_android_desc">Android · Kurulum dosyası (.apk) · 30+ FPS</p>
+              <a class="button button-light" data-download="android" href="#" aria-disabled="true">
+                <span data-i18n="btn_android_short">Android için indir (.apk)</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </article>
           </div>
         </div>
       </section>
@@ -2057,6 +2075,7 @@
             </button>
             <button type="button" class="changelog-tab" data-cl-filter="windows">Windows</button>
             <button type="button" class="changelog-tab" data-cl-filter="linux">Linux</button>
+            <button type="button" class="changelog-tab" data-cl-filter="android">Android</button>
           </div>
           <a
             class="repo-ext-link"
@@ -2094,8 +2113,10 @@
           btn_win: "Windows için indir",
           btn_linux: "Linux için indir (.deb)",
           btn_linux_short: "Linux için indir",
+          btn_android: "Android için indir (.apk)",
+          btn_android_short: "Android için indir (.apk)",
           pill_free: "Ücretsiz",
-          pill_os: "Windows ve Linux",
+          pill_os: "Windows, Linux ve Android",
           pill_mods: "Modrinth modları",
           // Discord Çevirileri
           discord_online_short: "Çevrimiçi",
@@ -2128,6 +2149,7 @@
           dl_sub: "Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.",
           dl_win_desc: "Windows 10/11 · Kurulum dosyası (.exe)",
           dl_linux_desc: "Debian ve Ubuntu · Tek .deb paketi",
+          dl_android_desc: "Android · Kurulum dosyası (.apk) · 30+ FPS",
           footer_wish: "İyi oyunlar ve mutlu yıllar! 🎄",
           footer_top: "Başa dön ↑",
           rel_checking: "Güncel sürümler kontrol ediliyor...",
@@ -2174,8 +2196,10 @@
           btn_win: "Download for Windows",
           btn_linux: "Download for Linux (.deb)",
           btn_linux_short: "Download for Linux",
+          btn_android: "Download for Android (.apk)",
+          btn_android_short: "Download for Android (.apk)",
           pill_free: "100% Free",
-          pill_os: "Windows & Linux",
+          pill_os: "Windows, Linux & Android",
           pill_mods: "Modrinth Mods",
           // Discord Translations
           discord_online_short: "Online",
@@ -2208,6 +2232,7 @@
           dl_sub: "Pick the build for your operating system. Set up in seconds—where you go next is up to you.",
           dl_win_desc: "Windows 10/11 · Installer (.exe)",
           dl_linux_desc: "Debian & Ubuntu · Single .deb package",
+          dl_android_desc: "Android · Installer (.apk) · 30+ FPS",
           footer_wish: "Have fun & Happy New Year! 🎄",
           footer_top: "Back to top ↑",
           rel_checking: "Checking latest releases...",
@@ -2658,20 +2683,21 @@
         let platform = "universal";
         if (/-windows$/i.test(tag)) platform = "windows";
         else if (/-linux$/i.test(tag)) platform = "linux";
+        else if (/-android$/i.test(tag)) platform = "android";
 
-        const cleanVer = tag.replace(/^v/i, "").replace(/-(windows|linux)$/i, "");
+        const cleanVer = tag.replace(/^v/i, "").replace(/-(windows|linux|android)$/i, "");
         const displayTitle = item.name && item.name.trim() ? item.name.trim() : `v${cleanVer}`;
 
         const assets = Array.isArray(item.assets) ? item.assets : [];
         const totalDownloads = assets.reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
 
         let primaryAsset = null;
-        const preferredAsset = assets.find((a) => /setup\.exe$|\.deb$/i.test(a.name)) || assets[0];
+        const preferredAsset = assets.find((a) => /setup\.exe$|\.deb$|\.apk$/i.test(a.name)) || assets[0];
         if (preferredAsset && preferredAsset.browser_download_url) {
           try {
             const parsedUrl = new URL(preferredAsset.browser_download_url);
             if (parsedUrl.protocol === "https:" && parsedUrl.hostname === "github.com") {
-              const extMatch = preferredAsset.name.match(/\.(exe|deb|AppImage|tar\.gz|zip)$/i);
+              const extMatch = preferredAsset.name.match(/\.(exe|deb|apk|AppImage|tar\.gz|zip)$/i);
               primaryAsset = {
                 url: parsedUrl.href,
                 shortExt: extMatch ? `.${extMatch[1].toLowerCase()}` : preferredAsset.name
@@ -2792,6 +2818,17 @@
           const linux = findRelease(releases, "linux", /\.deb$/i);
           setPlatformDownload("windows", windows);
           setPlatformDownload("linux", linux);
+          try {
+            const android = findRelease(releases, "android", /\.apk$/i);
+            setPlatformDownload("android", android);
+            releaseState.androidVer = android.version;
+          } catch (_) {
+            setPlatformDownload("android", {
+              version: "0.1.0",
+              url: "https://github.com/atemingo/AtemingoLauncher/releases/download/v0.1.0-android/AtemingoLauncher-0.1.0-android.apk"
+            });
+            releaseState.androidVer = "0.1.0";
+          }
 
           releaseState.status = "ready";
           releaseState.windowsVer = windows.version;
