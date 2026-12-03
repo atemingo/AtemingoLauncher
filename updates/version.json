@@ -15,8 +15,8 @@
   "linux_deb": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.5-linux/AtemingoLauncher-2.2.5-linux-x64.deb",
   "linux_deb_sha256": "43bac0a493cec4cc5676526fa1ea0ac26d84fe8430bde04824c8689c0ed78f80",
   "linux_deb_sha1": "50f833f035f29f8f69f14ff5831b9043c4630453",
-  "android_version": "0.1.5",
-  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v0.1.5-android/AtemingoLauncher-0.1.5-android.apk",
-  "android_sha256": "ad5956092ca7aa6f84334bf393aa87cae1b495e69ec1018e00fe6f808af8ffb3",
-  "android_notes": "Kırmızı Mojang Studios ekranında crash düzeltildi (mipmapLevels:0, renderDistance:6, geliştirilmiş 64-bit RAM ve crash anında otomatik LTW/Vulkan Zink/GL4ES geçişi). PC'deki zorunlu AtemingoLauncher.zip paketi her başlatmada zorunlu ve en üst öncelikle etkinleştiriliyor. Güncelleme kontrolü önbelleksiz direkt en son sürüme atlar."
+  "android_version": "0.1.6",
+  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v0.1.6-android/AtemingoLauncher-0.1.6-android.apk",
+  "android_sha256": "58afec12321daac28a3a97e9515dd3ddba612afc899925a5f1f3d6b8ad8199b5",
+  "android_notes": "• Yeni OpenGL 4.0 görüntü motoru: MobileGlues 2.0.0 eklendi ve varsayılan yapıldı (Minecraft 1.17–1.21.11 kırmızı ve siyah ekran sorunları giderildi).\n• Güncelleme artık 'Paket yükleyici ile aç' sormadan doğrudan cihazın kendi Güncelle ekranını açar.\n• Güncelleme sonrası yenilikler ekranda otomatik gösterilir.\n• PC'deki zorunlu AtemingoLauncher.zip (mobil FPS partikülsüz) her başlatmada zorunlu aktif edilir."
 }
