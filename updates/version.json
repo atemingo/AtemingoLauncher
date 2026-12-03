@@ -15,8 +15,8 @@
   "linux_deb": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.5-linux/AtemingoLauncher-2.2.5-linux-x64.deb",
   "linux_deb_sha256": "43bac0a493cec4cc5676526fa1ea0ac26d84fe8430bde04824c8689c0ed78f80",
   "linux_deb_sha1": "50f833f035f29f8f69f14ff5831b9043c4630453",
-  "android_version": "0.1.8",
-  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v0.1.8-android/AtemingoLauncher-0.1.8-android.apk",
-  "android_sha256": "260f852aae3aa76fd9984be2a8ceb71c143e3c1b0c4d38b9c22873a1e655497c",
-  "android_notes": "• Canlı istatistik kalp atışı eklendi: Mobil launcher kullanan oyuncular artık Discord botundaki canlı LAUNCHER sayacına anında yansıyor.\n• Android Keystore AES-256-GCM veri koruması, geniş yatay mod ve F3 AtemingoLauncher markası dahil."
+  "android_version": "2.3.4",
+  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.4-android/AtemingoLauncher-2.3.4-android.apk",
+  "android_sha256": "53b6cf49187b2dd1a33dbe2c9f3d8f60d79c1616ec5ca7c32e14eb6811492af2",
+  "android_notes": "• Admin panelindeki canlı Duyuru Çubuğu, Bakım Modu ve Haberler artık Android launcher'a da eklendi.\n• Bakım modu açıkken oyun başlatma engellenir ve bakım mesajı gösterilir.\n• Android sürüm numaralandırması PC sürüm serisiyle (v2.3.4) eşitlendi."
 }
