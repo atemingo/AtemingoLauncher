@@ -1677,7 +1677,27 @@
         .reveal { opacity: 1; transform: none; }
         #snow-canvas { display: none; }
       }
-    </style>
+      .button-android-glow {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.22)) !important;
+      border: 1px solid rgba(52, 211, 153, 0.45) !important;
+      color: #ecfdf5 !important;
+      box-shadow: 0 8px 28px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255,255,255,0.16);
+    }
+    .button-android-glow:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(56, 189, 248, 0.32)) !important;
+      border-color: rgba(110, 231, 183, 0.75) !important;
+      box-shadow: 0 12px 34px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255,255,255,0.22);
+      transform: translateY(-2px);
+    }
+    .download-card, .feature-card, .card, .hero-card {
+      transition: transform 0.25s cubic-bezier(.22,1,.36,1), border-color 0.25s ease, box-shadow 0.25s ease !important;
+    }
+    .download-card:hover, .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.42) !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 28px rgba(56, 189, 248, 0.12) !important;
+    }
+  </style>
   </head>
   <body>
     <!-- Kuzey Işıkları & Voksel Izgara -->
@@ -1814,7 +1834,7 @@
             <span data-i18n="btn_linux">Linux için indir (.deb)</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <a class="button button-secondary" data-download="android" href="#" aria-disabled="true">
+          <a class="button button-secondary button-android-glow" data-download="android" href="#" aria-disabled="true">
             <span class="platform-icon-small" aria-hidden="true">A</span>
             <span data-i18n="btn_android">Android için indir (.apk)</span>
             <span aria-hidden="true">↓</span>
@@ -2013,8 +2033,8 @@
                 <span class="download-icon" aria-hidden="true">📱</span>
                 <small>ANDROID</small>
               </div>
-              <h3>Android</h3>
-              <p data-i18n="dl_android_desc">Android · Kurulum dosyası (.apk) · 30+ FPS</p>
+              <h3>Phone (Android)</h3>
+              <p data-i18n="dl_android_desc">Android Telefon · .apk · 90+ FPS · MobileGlues 2.0</p>
               <a class="button button-light" data-download="android" href="#" aria-disabled="true">
                 <span data-i18n="btn_android_short">Android için indir (.apk)</span>
                 <span aria-hidden="true">↓</span>
@@ -2149,7 +2169,7 @@
           dl_sub: "Bilgisayarına uygun sürümü seç. Birkaç adımda launcher hazır; sonraki adım tamamen sana kalmış.",
           dl_win_desc: "Windows 10/11 · Kurulum dosyası (.exe)",
           dl_linux_desc: "Debian ve Ubuntu · Tek .deb paketi",
-          dl_android_desc: "Android · Kurulum dosyası (.apk) · 30+ FPS",
+          dl_android_desc: "Android Telefon · .apk · 90+ FPS · MobileGlues 2.0",
           footer_wish: "İyi oyunlar ve mutlu yıllar! 🎄",
           footer_top: "Başa dön ↑",
           rel_checking: "Güncel sürümler kontrol ediliyor...",
@@ -2232,7 +2252,7 @@
           dl_sub: "Pick the build for your operating system. Set up in seconds—where you go next is up to you.",
           dl_win_desc: "Windows 10/11 · Installer (.exe)",
           dl_linux_desc: "Debian & Ubuntu · Single .deb package",
-          dl_android_desc: "Android · Installer (.apk) · 30+ FPS",
+          dl_android_desc: "Android Phone · .apk · 90+ FPS · MobileGlues 2.0",
           footer_wish: "Have fun & Happy New Year! 🎄",
           footer_top: "Back to top ↑",
           rel_checking: "Checking latest releases...",
@@ -2593,7 +2613,7 @@
           releaseDetails.textContent = dict.rel_searching;
         } else if (releaseState.status === "ready") {
           releaseLine.textContent =
-            `Windows ${releaseState.windowsVer} · Linux ${releaseState.linuxVer}` +
+            `Windows ${releaseState.windowsVer} · Phone (Android) ${releaseState.androidVer || "2.3.4"} · Linux ${releaseState.linuxVer}` +
             (releaseState.linuxIsOlder ? dict.rel_older : "") +
             " · 64-bit";
           releaseDetails.textContent = releaseState.linuxIsOlder
@@ -2824,10 +2844,10 @@
             releaseState.androidVer = android.version;
           } catch (_) {
             setPlatformDownload("android", {
-              version: "0.1.0",
-              url: "https://github.com/atemingo/AtemingoLauncher/releases/download/v0.1.0-android/AtemingoLauncher-0.1.0-android.apk"
+              version: "2.3.4",
+              url: "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.4-android/AtemingoLauncher-2.3.4-android.apk"
             });
-            releaseState.androidVer = "0.1.0";
+            releaseState.androidVer = "2.3.4";
           }
 
           releaseState.status = "ready";
