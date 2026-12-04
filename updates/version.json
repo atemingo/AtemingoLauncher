@@ -1,12 +1,12 @@
 {
-  "version": "2.3.5",
-  "url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.5-windows/AtemingoLauncher-setup.exe",
-  "sha256": "62a27db0c2c0f0d9efa23cdd21cd66f31a2a429ad97c1291e484c56aca1bd4a0",
-  "sha1": "6f35a954eb838b33e6552186e948e13b8d564071",
+  "version": "2.3.6",
+  "url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.6-windows/AtemingoLauncher-setup.exe",
+  "sha256": "c78acd32a640603d6567947c52607e8ba2d5d0a0b9f5fbac1f2fb29e31c67682",
+  "sha1": "3a702fd12db8dbfd0235b70c57fcc402b0fdef4c",
   "msi_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.0-windows/AtemingoLauncher_2.3.0_x64_en-US.msi",
   "msi_sha256": "c4e005d8cbc81a192eed0255c5b7572b710fc0e9de49a3bd398ebfb8479c96af",
   "msi_sha1": "12cbba6426f76402a8337d703f0cc8e330872cc1",
-  "notes": "Mobilde 90+ FPS sağlayan partikül, yağmur ve kar optimizasyonu PC sürümündeki zorunlu AtemingoLauncher.zip kaynak paketine eklendi; patlama, duman, büyü, baloncuk, yağmur ve kar dokuları hafifletilerek daha akıcı performans sağlandı.",
+  "notes": "Günlük seri artık Minecraft'a girildiğinde otomatik işaretlenir ve DPAPI yedeğiyle güncellemelerde sıfırlanmaz. OYNA'ya bastıktan sonra butonun tekrar OYNA'ya dönüp 'Oyun zaten açık' hatası vermesi giderildi. Linux ve Android de v2.3.6 sürümüne güncellendi.",
   "linux_version": "2.2.5",
   "linux_notes": "Linux için mevcut son sürüm 2.2.5'tir. 2.2.7 Linux paketi henüz yayımlanmadı.",
   "linux_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.5-linux/AtemingoLauncher-2.2.5-linux-x64.AppImage",
@@ -15,8 +15,8 @@
   "linux_deb": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.5-linux/AtemingoLauncher-2.2.5-linux-x64.deb",
   "linux_deb_sha256": "43bac0a493cec4cc5676526fa1ea0ac26d84fe8430bde04824c8689c0ed78f80",
   "linux_deb_sha1": "50f833f035f29f8f69f14ff5831b9043c4630453",
-  "android_version": "2.3.5",
-  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.5-android/AtemingoLauncher-2.3.5-android.apk",
-  "android_sha256": "36eafb0b2b5f9a249a3130eec843c359f4dd63c42f30837f4bb429d109160080",
-  "android_notes": "• BlueStacks ve emülatörlerdeki Minecraft indirme hatası düzeltildi (3x otomatik tekrar deneme, 25sn zaman aşımı ve emülatöre özel kararlı bağlantı havuzu).\n• Canlı Duyuru Çubuğu, Bakım Modu, Haberler ve MobileGlues 2.0.0 (90+ FPS) dahil."
+  "android_version": "2.3.6",
+  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.6-android/AtemingoLauncher-2.3.6-android.apk",
+  "android_sha256": "38ea2a501515b292c48e46b848e698d5189e3e246971cb7c2ba58ecd80d33dc5",
+  "android_notes": "• Günlük seri artık Minecraft'a girince otomatik olarak işaretlenir ve güncellemelerde korunur.\n• OYNA butonuna çift basma / hazırlanırken tekrar tetikleme hatası giderildi."
 }
