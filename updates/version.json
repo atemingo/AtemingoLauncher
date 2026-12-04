@@ -16,9 +16,9 @@
   "linux_deb": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.6-linux/AtemingoLauncher-2.3.6-linux-x64.deb",
   "linux_deb_sha256": "3847b1e0ca2ddfbecab38a05a37ad377cd6ab54f608bf516d9cb589e13139907",
   "linux_deb_sha1": "2d970030499e32cb692267fb498db061901585c6",
-  "android_version": "2.3.6",
-  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.6-android/AtemingoLauncher-2.3.6-android.apk",
-  "android_sha256": "38ea2a501515b292c48e46b848e698d5189e3e246971cb7c2ba58ecd80d33dc5",
-  "android_notes": "• Günlük seri artık Minecraft'a girince otomatik olarak işaretlenir ve güncellemelerde korunur.\n• OYNA butonuna çift basma / hazırlanırken tekrar tetikleme hatası giderildi.",
-  "android_notes_en": "• Daily streak is now automatically claimed when launching Minecraft and preserved across updates.\n• Fixed Play button double-tap / re-trigger during launch preparation.\n• Includes 90+ FPS MobileGlues 2.0, BlueStacks download stability, live announcements & maintenance mode."
+  "android_version": "2.3.7",
+  "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.7-android/AtemingoLauncher-2.3.7-android.apk",
+  "android_sha256": "9bf3d8f37837458d8cb7d1005fdfc43a547e1a0c39b6d75e033c46c6b247504f",
+  "android_notes": "• Yataydan dikeye ekran döndürürken yaşanan uygulama çökmesi giderildi.\n• PC'deki Partner Sunucular & Sunucularım (tek tıkla IP kopyalama, şifreli kayıt) sekmesi Android'e eklendi.\n• Windows ve Linux ile aynı sürüm numarasına (v2.3.7) eşitlendi.",
+  "android_notes_en": "• Fixed crash when rotating the screen from landscape to portrait.\n• Added Partner Servers & My Servers tab (live partner list, encrypted custom servers, one-tap IP copy).\n• Synced Android release version with Windows & Linux (v2.3.7)."
 }
