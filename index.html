@@ -2,12 +2,12 @@
 <html lang="tr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0b18" id="meta-theme-color" />
     <meta
       name="description"
       id="meta-desc"
-      content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows ve Linux için ücretsiz indir."
+      content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows, Linux ve Android için ücretsiz indir."
     />
     <title>Atemingo Launcher — Oyununa göre yaşa</title>
     <style>
@@ -87,15 +87,21 @@
         font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
         min-width: 320px;
         margin: 0;
-        overflow-x: hidden;
+        overflow-x: clip;
         background: var(--bg);
         color: var(--ink);
         transition: background-color 0.4s ease, color 0.4s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      a, button {
+        touch-action: manipulation;
       }
       body.modal-open {
         overflow: hidden;
@@ -1630,41 +1636,184 @@
       }
 
       @media (max-width: 680px) {
-        .shell { width: calc(100% - 32px); }
-        .nav { height: 70px; gap: 8px; }
+        html { scroll-padding-top: 72px; }
+        .shell { width: calc(100% - 28px); }
+
+        /* Mobilde GPU dostu hafif aurora */
+        .aurora-blob { filter: blur(56px); opacity: 0.55; animation: none; }
+        .aurora-1 { width: 280px; height: 220px; }
+        .aurora-2 { width: 240px; height: 220px; }
+        .aurora-3 { display: none; }
+
+        /* Kompakt & taşmayan mobil üst bar */
+        .nav { height: 62px; gap: 6px; }
+        .nav-links { gap: 6px; }
+        .nav-controls { gap: 4px; }
         .nav-link-text { display: none; }
         .nav-discord-online-label { display: none; }
-        .nav-discord-pill { padding: 0 9px; gap: 5px; }
-        .brand { font-size: 11px; gap: 8px; }
-        .brand-logo-wrap, .brand img, .logo-fallback { width: 33px; height: 33px; }
-        .santa-hat { width: 24px; height: 24px; top: -11px; left: -8px; }
-        .nav-download span.dl-label-long { display: none; }
+        .nav-discord-pill { height: 32px; padding: 0 8px; gap: 4px; border-radius: 9px; }
+        .brand { font-size: 11px; gap: 7px; letter-spacing: 0.08em; flex-shrink: 0; }
+        .brand-logo-wrap, .brand img, .logo-fallback { width: 30px; height: 30px; border-radius: 9px; }
+        .santa-hat { width: 22px; height: 22px; top: -10px; left: -7px; }
+        .lang-switch { padding: 2px; border-radius: 9px; }
+        .lang-btn { padding: 4px 6px; font-size: 9.5px; }
+        .icon-btn { height: 32px; min-width: 32px; padding: 0 7px; border-radius: 9px; font-size: 12px; }
         .icon-btn span.btn-text { display: none; }
-        .holiday-lights .bulb:nth-child(even) { display: none; }
-        .voxel-wrap { transform: scale(0.74); }
-        .voxel-left { left: -10px; top: 8%; }
-        .voxel-right { right: -10px; bottom: 8%; }
-        h1 { font-size: clamp(40px, 12vw, 64px); }
-        .hero-copy { font-size: 13.5px; }
-        .hero-discord-badge { padding: 7px 12px; font-size: 10.5px; gap: 8px; }
-        .download-grid { grid-template-columns: 1fr; }
-        .footer-row { flex-direction: column; align-items: flex-start; }
+        .nav-download {
+          height: 32px;
+          padding: 0 11px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9px;
+          font-size: 13px;
+        }
+        .nav-download span.dl-label-long { display: none; }
+        .holiday-lights { height: 18px; }
+        .holiday-lights .bulb:nth-child(n + 13) { display: none; }
 
+        /* Mobil Hero düzeni */
+        .hero { padding: 34px 0 28px; }
+        .eyebrow {
+          padding: 6px 11px;
+          gap: 6px;
+          font-size: 9.5px;
+          letter-spacing: 0.06em;
+          max-width: 100%;
+        }
+        .festive-countdown { padding-left: 7px; }
+        h1 {
+          margin: 18px auto 14px;
+          font-size: clamp(34px, 10.5vw, 50px);
+          line-height: 1.03;
+          letter-spacing: -0.045em;
+        }
+        .hero-copy { font-size: 14px; line-height: 1.68; padding: 0 4px; }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+          max-width: 380px;
+          margin: 22px auto 0;
+          gap: 10px;
+        }
+        .hero-actions .button {
+          width: 100%;
+          min-height: 48px;
+          padding: 0 16px;
+          font-size: 13px;
+        }
+        body.is-android-mobile .hero-actions [data-download="android"] {
+          order: -1;
+          background: linear-gradient(115deg, #10b981, #059669 55%, #0284c7) !important;
+          border-color: rgba(110, 231, 183, 0.7) !important;
+          color: #ffffff !important;
+          box-shadow: 0 12px 30px rgba(16, 185, 129, 0.36) !important;
+        }
+        body.is-android-mobile .hero-actions [data-download="windows"] {
+          background: var(--pill-bg);
+          color: var(--ink);
+          border-color: var(--line-strong);
+          box-shadow: none;
+        }
+        body.is-android-mobile .hero-actions [data-download="windows"]::after {
+          display: none;
+        }
+
+        .release-bar { margin-top: 14px; gap: 8px; }
+        .release-line { font-size: 11px; line-height: 1.5; }
+        .hero-proof { gap: 6px; margin-top: 14px; }
+        .proof-pill { padding: 6px 10px; font-size: 10px; }
+
+        .hero-discord-wrap { margin-top: 14px; }
+        .hero-discord-badge {
+          padding: 8px 13px;
+          font-size: 11px;
+          gap: 7px;
+          border-radius: 16px;
+          max-width: 100%;
+        }
+
+        /* Mobil vitrin: taşma yok, net çerçeve */
+        .showcase { width: 100%; margin-top: 24px; perspective: none; }
+        .showcase-halo { inset: 4% 0 -8%; filter: blur(42px); }
+        .voxel-wrap { display: none; }
+        .preview-frame {
+          padding: 6px;
+          border-radius: 16px;
+          transform: none !important;
+        }
+        .preview-frame::before { left: 16px; right: 16px; height: 6px; top: -3px; }
+        .launcher-screen { border-radius: 11px; }
+
+        /* Kayan şerit, özellikler ve indirme bölümleri */
+        .strip { margin-top: 34px; padding: 12px 0; }
+        .marquee-track, .marquee-group { gap: 24px; }
+        .features { padding: 56px 0 60px; }
+        .section-heading { margin-bottom: 22px; }
+        .section-heading h2 { font-size: clamp(28px, 8.2vw, 38px); letter-spacing: -0.04em; }
+        .section-heading p { font-size: 13px; line-height: 1.68; }
+        .feature-grid { gap: 12px; }
+        .feature-card { padding: 20px; border-radius: 16px; }
+        .feature-symbol { width: 38px; height: 38px; margin-bottom: 14px; font-size: 17px; }
+        .feature-card p { max-width: none; font-size: 13px; }
+
+        .download-section { padding: 56px 0 64px; }
+        .download-layout { gap: 26px; }
+        .download-copy h2 { font-size: clamp(30px, 9vw, 42px); letter-spacing: -0.045em; }
+        .download-copy p { font-size: 13px; margin-top: 12px; }
+        .download-grid { grid-template-columns: 1fr; gap: 12px; }
+        .download-card { min-height: 0; padding: 18px; border-radius: 16px; }
+        .download-card h3 { margin: 14px 0 5px; font-size: 16px; }
+        .download-card p { font-size: 12.5px; line-height: 1.5; }
+        .download-card .button { margin-top: 16px; min-height: 46px; font-size: 12.5px; }
+        body.is-android-mobile .download-grid .download-card:nth-child(3) {
+          order: -1;
+          border-color: rgba(52, 211, 153, 0.5);
+          background: rgba(16, 185, 129, 0.12);
+        }
+
+        /* Mobil Footer */
+        footer { padding: 22px 0 calc(26px + env(safe-area-inset-bottom, 0px)); }
+        .footer-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+        .footer-links { flex-wrap: wrap; gap: 14px; }
+
+        /* Mobil Bottom-Sheet Yama Notları Modalı */
         .modal-backdrop {
           padding: 0;
           align-items: flex-end;
         }
         .changelog-modal {
           width: 100%;
-          max-height: 88vh;
+          max-height: 88dvh;
           border-radius: 22px 22px 0 0;
+          padding-bottom: env(safe-area-inset-bottom, 0px);
         }
-        .modal-header,
-        .changelog-toolbar,
-        .changelog-body {
-          padding-left: 18px;
-          padding-right: 18px;
+        .modal-header { padding: 18px 16px 14px; }
+        .modal-title-group h2 { font-size: 17px; }
+        .changelog-toolbar { padding: 10px 16px; gap: 8px; }
+        .changelog-tabs {
+          max-width: 100%;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding-bottom: 2px;
         }
+        .changelog-tabs::-webkit-scrollbar { display: none; }
+        .changelog-tab { white-space: nowrap; flex-shrink: 0; padding: 6px 11px; }
+        .changelog-body { padding: 16px 16px 22px; }
+        .changelog-timeline { padding-left: 14px; gap: 14px; }
+        .release-entry { padding: 14px; }
+        .release-entry::before { left: -14px; width: 10px; height: 10px; top: 18px; }
+      }
+
+      @media (max-width: 400px) {
+        .shell { width: calc(100% - 22px); }
+        .brand-word { display: none; }
+        .nav { gap: 4px; }
+        .nav-links { gap: 5px; }
+        .eyebrow { font-size: 9px; padding: 5px 10px; }
+        .festive-countdown { border-left: 0; padding-left: 0; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -2613,7 +2762,7 @@
           releaseDetails.textContent = dict.rel_searching;
         } else if (releaseState.status === "ready") {
           releaseLine.textContent =
-            `Windows ${releaseState.windowsVer} · Phone (Android) ${releaseState.androidVer || "2.3.6"} · Linux ${releaseState.linuxVer} · 64-bit`;
+            `Windows ${releaseState.windowsVer} · Phone (Android) ${releaseState.androidVer || "2.3.7"} · Linux ${releaseState.linuxVer} · 64-bit`;
           releaseDetails.textContent = dict.rel_linux_same_note;
         } else {
           releaseLine.textContent = dict.rel_retry;
@@ -2863,6 +3012,11 @@
         }
       }
 
+      // Mobil cihaz tespiti (Android ziyaretçilerde Android indirme butonunu öne çıkar)
+      if (/Android/i.test(navigator.userAgent)) {
+        document.body.classList.add("is-android-mobile");
+      }
+
       applyLanguage(currentLang);
       loadReleases();
       loadDiscordPresence();
@@ -2950,7 +3104,9 @@
           height = window.innerHeight;
           canvas.width = width;
           canvas.height = height;
-          const count = Math.min(95, Math.max(38, Math.floor(width / 18)));
+          const count = width < 680
+            ? Math.min(22, Math.max(14, Math.floor(width / 22)))
+            : Math.min(95, Math.max(38, Math.floor(width / 18)));
 
           particles = Array.from({ length: count }, () => {
             const isVoxel = Math.random() < 0.36;
@@ -2971,7 +3127,7 @@
         }
 
         function renderSnow() {
-          if (!festiveActive) return;
+          if (!festiveActive || document.hidden) return;
           ctx.clearRect(0, 0, width, height);
           const isLight = document.documentElement.getAttribute("data-theme") === "light";
 
@@ -3034,6 +3190,12 @@
 
         festiveToggle.addEventListener("click", () => setFestive(!festiveActive));
         window.addEventListener("resize", createParticles, { passive: true });
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && festiveActive && !reducedMotion) {
+            cancelAnimationFrame(animId);
+            renderSnow();
+          }
+        });
 
         createParticles();
         setFestive(festiveActive);
