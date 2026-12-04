@@ -2613,12 +2613,8 @@
           releaseDetails.textContent = dict.rel_searching;
         } else if (releaseState.status === "ready") {
           releaseLine.textContent =
-            `Windows ${releaseState.windowsVer} · Phone (Android) ${releaseState.androidVer || "2.3.4"} · Linux ${releaseState.linuxVer}` +
-            (releaseState.linuxIsOlder ? dict.rel_older : "") +
-            " · 64-bit";
-          releaseDetails.textContent = releaseState.linuxIsOlder
-            ? dict.rel_linux_older_note(releaseState.linuxVer)
-            : dict.rel_linux_same_note;
+            `Windows ${releaseState.windowsVer} · Phone (Android) ${releaseState.androidVer || "2.3.6"} · Linux ${releaseState.linuxVer} · 64-bit`;
+          releaseDetails.textContent = dict.rel_linux_same_note;
         } else {
           releaseLine.textContent = dict.rel_retry;
           const errFnOrStr = dict[releaseState.errorKey];

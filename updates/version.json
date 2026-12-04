@@ -7,6 +7,7 @@
   "msi_sha256": "c4e005d8cbc81a192eed0255c5b7572b710fc0e9de49a3bd398ebfb8479c96af",
   "msi_sha1": "12cbba6426f76402a8337d703f0cc8e330872cc1",
   "notes": "Günlük seri artık Minecraft'a girildiğinde otomatik işaretlenir ve DPAPI yedeğiyle güncellemelerde sıfırlanmaz. OYNA'ya bastıktan sonra butonun tekrar OYNA'ya dönüp 'Oyun zaten açık' hatası vermesi giderildi. Linux ve Android de v2.3.6 sürümüne güncellendi.",
+  "notes_en": "• Daily streak is now automatically claimed upon entering Minecraft and safely backed up via DPAPI across updates.\n• Fixed the Play button flashing back to Play after preparation and reporting 'Game is already running'.\n• Windows, Linux (.AppImage & .deb), and Android are all synced on v2.3.6.",
   "linux_version": "2.2.5",
   "linux_notes": "Linux için mevcut son sürüm 2.2.5'tir. 2.2.7 Linux paketi henüz yayımlanmadı.",
   "linux_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.2.5-linux/AtemingoLauncher-2.2.5-linux-x64.AppImage",
@@ -18,5 +19,6 @@
   "android_version": "2.3.6",
   "android_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.6-android/AtemingoLauncher-2.3.6-android.apk",
   "android_sha256": "38ea2a501515b292c48e46b848e698d5189e3e246971cb7c2ba58ecd80d33dc5",
-  "android_notes": "• Günlük seri artık Minecraft'a girince otomatik olarak işaretlenir ve güncellemelerde korunur.\n• OYNA butonuna çift basma / hazırlanırken tekrar tetikleme hatası giderildi."
+  "android_notes": "• Günlük seri artık Minecraft'a girince otomatik olarak işaretlenir ve güncellemelerde korunur.\n• OYNA butonuna çift basma / hazırlanırken tekrar tetikleme hatası giderildi.",
+  "android_notes_en": "• Daily streak is now automatically claimed when launching Minecraft and preserved across updates.\n• Fixed Play button double-tap / re-trigger during launch preparation.\n• Includes 90+ FPS MobileGlues 2.0, BlueStacks download stability, live announcements & maintenance mode."
 }
