@@ -42,7 +42,7 @@ const RELEASE_NOTES = {
   '2.4.2': {
     title: 'LIQUID GLASS MOBİL ARAYÜZ, GERÇEK FPS VE GÜVENLİK',
     tr: [
-      'Android için sıfırdan yatay Zalith 2 tarzı mavimsi Liquid Glass arayüz, 4K hareketli video/fotoğraf arka plan (ses aç/kapat + kaldırma) ve oval cam kontrol tuşları eklendi.',
+      'Android için sıfırdan yatay mavimsi Liquid Glass arayüz, 4K hareketli video/fotoğraf arka plan (ses aç/kapat + kaldırma) ve oval cam kontrol tuşları eklendi.',
       'Oyun içi sürüklenebilir oval Canlı FPS + 3 çizgili ayarlar düğmesi gerçek Minecraft render FPS değerini gösterecek şekilde güncellendi.',
       'Açık kaynak (GNU GPL-3.0) uyumluluğu, 2 sekmeli sohbet girişi ve genel kararlılık/güvenlik iyileştirmeleri.',
     ],
