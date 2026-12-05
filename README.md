@@ -32,7 +32,7 @@ npm run tauri build
 ### Android (`AtemingoAndroid`)
 ```bash
 cd AtemingoAndroid
-./gradlew :app_pojavlauncher:assembleRelease
+./gradlew assembleRelease
 ```
 
 ---
