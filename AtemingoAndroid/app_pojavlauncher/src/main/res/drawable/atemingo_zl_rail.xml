@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Şeffaf Mavimsi-Beyaz Liquid Glass Sol Kenar Çubuğu -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#7A122C54"
+                android:centerColor="#6E0B1E3D"
+                android:endColor="#7A081630" />
+            <corners android:radius="24dp" />
+            <stroke
+                android:width="1.3dp"
+                android:color="#80E0F2FE" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="42dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#44FFFFFF"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="23dp" />
+        </shape>
+    </item>
+</layer-list>

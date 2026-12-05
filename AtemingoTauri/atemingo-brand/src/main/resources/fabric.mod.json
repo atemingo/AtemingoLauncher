@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "atemingo_brand",
+	"version": "${version}",
+	"name": "ATEMINGO Brand",
+	"description": "ATEMINGO launcher tema modu.",
+	"icon": "assets/atemingo_brand/icon.png",
+	"authors": [ "ATEMINGO" ],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.atemingo.brand.client.AtemingoBrandClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "atemingo.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "=${minecraft_version}",
+		"java": ">=21"
+	}
+}

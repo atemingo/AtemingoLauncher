@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Üst Başlık Çubuğu -->
+    <LinearLayout
+        android:id="@+id/friends_topbar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:background="@drawable/atemingo_liquid_topbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_10sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/friends_back_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_30sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:text="← Geri"
+            android:textAllCaps="false"
+            android:textColor="#E2E8F0"
+            android:textSize="@dimen/_10ssp" />
+
+        <TextView
+            android:id="@+id/friends_header_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:text="ATEMINGO ARKADAŞLAR &amp; SOHBET"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:textSize="@dimen/_11ssp" />
+
+        <Button
+            android:id="@+id/friends_privacy_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:text="⚙ Profil"
+            android:textAllCaps="false"
+            android:textColor="#7DD3FC"
+            android:textSize="@dimen/_9ssp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/friends_logout_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_28sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:text="Çıkış"
+            android:textAllCaps="false"
+            android:textColor="#FDA4AF"
+            android:textSize="@dimen/_9ssp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- GİRİŞ / KAYIT PANELİ -->
+    <ScrollView
+        android:id="@+id/friends_auth_panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="@dimen/_14sdp"
+        app:layout_constraintTop_toBottomOf="@id/friends_topbar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/atemingo_hero_card"
+            android:orientation="vertical"
+            android:padding="@dimen/_16sdp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Atemingo Sohbet Hesabı"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="PC'deki Atemingo Launcher arkadaşlarınla mobilden canlı mesajlaş!"
+                android:textColor="#94A3B8"
+                android:textSize="@dimen/_9ssp" />
+
+            <!-- 2 Sekmeli Liquid Glass Geçiş: Giriş Yap | Hesap Oluştur -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/atemingo_dock_bg"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/friends_tab_login"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/atemingo_zl_rail_active"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Giriş Yap"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/friends_tab_register"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Hesap Oluştur"
+                    android:textColor="#BAE6FD"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/friends_auth_display_name"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/atemingo_glass_card"
+                android:hint="Görünen adın (örn. Atemingo)"
+                android:inputType="textPersonName"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#93C5FD"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/friends_auth_name"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/atemingo_glass_card"
+                android:hint="Kullanıcı adı veya e-posta"
+                android:inputType="textNoSuggestions"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#93C5FD"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/friends_auth_email"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/atemingo_glass_card"
+                android:hint="E-posta (şifre sıfırlama için)"
+                android:inputType="textEmailAddress"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#93C5FD"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/friends_auth_pass"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/atemingo_glass_card"
+                android:hint="Sohbet parolası"
+                android:inputType="textPassword"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#93C5FD"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/friends_auth_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="#FCA5A5"
+                android:textSize="11.5sp"
+                android:visibility="gone" />
+
+            <com.kdt.mcgui.MineButton
+                android:id="@+id/friends_login_btn"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/atemingo_liquid_play"
+                android:text="Giriş Yap"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.kdt.mcgui.MineButton
+                android:id="@+id/friends_register_btn"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/atemingo_liquid_play"
+                android:text="Hesap Oluştur"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/friends_forgot_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="6dp"
+                android:text="Şifreni mi unuttun? E-posta ile sıfırla"
+                android:textColor="#7DD3FC"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ANA SOHBET PANELİ (Solda Arkadaşlar + İstekler, Sağda Sohbet) -->
+    <LinearLayout
+        android:id="@+id/friends_main_panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:padding="@dimen/_8sdp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/friends_topbar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Sol Liste -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.4"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/friends_add_input"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_card"
+                    android:hint="Arkadaş ekle..."
+                    android:inputType="textNoSuggestions"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#64748B"
+                    android:textSize="@dimen/_10ssp" />
+
+                <Button
+                    android:id="@+id/friends_add_btn"
+                    android:layout_width="@dimen/_34sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/mine_button_background"
+                    android:text="+"
+                    android:textColor="#06101B"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="@dimen/_6sdp">
+
+                <LinearLayout
+                    android:id="@+id/friends_list_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- Sağ Sohbet -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.6"
+            android:background="@drawable/atemingo_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp">
+
+            <TextView
+                android:id="@+id/friends_chat_peer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/_6sdp"
+                android:text="Soldan bir arkadaş seç"
+                android:textColor="#7DD3FC"
+                android:textStyle="bold"
+                android:textSize="@dimen/_11ssp" />
+
+            <ScrollView
+                android:id="@+id/friends_messages_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/friends_messages_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/friends_msg_input"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_34sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_card"
+                    android:hint="Mesaj yaz..."
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#64748B"
+                    android:textSize="@dimen/_10ssp" />
+
+                <Button
+                    android:id="@+id/friends_send_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_34sdp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/mine_button_background"
+                    android:paddingHorizontal="@dimen/_12sdp"
+                    android:text="Gönder"
+                    android:textAllCaps="false"
+                    android:textColor="#06101B"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_10ssp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 230" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4eff7"/>
+      <stop offset="0.45" stop-color="#c6d9e7"/>
+      <stop offset="1" stop-color="#aac2d4"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#f1f7fb"/>
+      <stop offset="1" stop-color="#d4e4ef"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb0c7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#8fb0c7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Arka kar yığını -->
+  <path d="M0 72C120 42 260 48 380 66C520 88 640 54 780 52C920 50 1040 82 1180 74C1300 66 1380 46 1440 52V230H0Z" fill="url(#back)"/>
+  <path d="M0 72C120 42 260 48 380 66C520 88 640 54 780 52C920 50 1040 82 1180 74C1300 66 1380 46 1440 52" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <!-- Ön yığının arkaya düşen gölgesi -->
+  <path d="M0 112C160 84 300 92 460 108C640 126 760 90 940 88C1120 86 1260 116 1440 100V140H0Z" fill="url(#shade)"/>
+  <!-- Ön kar yığını -->
+  <path d="M0 122C160 94 300 102 460 118C640 136 760 100 940 98C1120 96 1260 126 1440 110V230H0Z" fill="url(#front)"/>
+  <path d="M0 122C160 94 300 102 460 118C640 136 760 100 940 98C1120 96 1260 126 1440 110" fill="none" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <!-- Rüzgârın bıraktığı ince izler -->
+  <g fill="none" stroke="#b7cddd" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke">
+    <path d="M90 168C150 160 210 162 260 170" vector-effect="non-scaling-stroke"/>
+    <path d="M520 176C590 166 660 168 720 178" vector-effect="non-scaling-stroke"/>
+    <path d="M1010 162C1080 154 1150 158 1210 166" vector-effect="non-scaling-stroke"/>
+    <path d="M300 204C360 196 430 198 480 206" vector-effect="non-scaling-stroke"/>
+    <path d="M1180 206C1240 198 1310 200 1370 208" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

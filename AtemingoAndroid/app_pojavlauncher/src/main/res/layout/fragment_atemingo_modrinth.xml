@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Üst Başlık & Profil Seçici -->
+    <LinearLayout
+        android:id="@+id/modrinth_topbar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:background="@drawable/atemingo_liquid_topbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_10sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/modrinth_back_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_26sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:text="← Geri"
+            android:textAllCaps="false"
+            android:textColor="#E2E8F0"
+            android:textSize="@dimen/_9ssp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:text="KEŞFET · MODRINTH"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:textSize="@dimen/_10ssp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Spinner
+            android:id="@+id/modrinth_sort_spinner"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:paddingHorizontal="@dimen/_6sdp" />
+
+        <Spinner
+            android:id="@+id/modrinth_profile_spinner"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_28sdp"
+            android:minWidth="@dimen/_110sdp"
+            android:background="@drawable/atemingo_glass_card"
+            android:paddingHorizontal="@dimen/_6sdp" />
+    </LinearLayout>
+
+    <!-- Kategori Sekmeleri (Modlar | Kaynak Paketleri | Shaderlar | Modpacklar) -->
+    <HorizontalScrollView
+        android:id="@+id/modrinth_tabs_scroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingTop="@dimen/_6sdp"
+        app:layout_constraintTop_toBottomOf="@id/modrinth_topbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tab_cat_mod"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_26sdp"
+                android:background="@drawable/mine_button_background"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:text="Modlar"
+                android:textColor="#06101B"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9ssp" />
+
+            <TextView
+                android:id="@+id/tab_cat_resourcepack"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/atemingo_glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:text="Kaynak Paketleri"
+                android:textColor="#E2E8F0"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9ssp" />
+
+            <TextView
+                android:id="@+id/tab_cat_shader"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/atemingo_glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:text="Shaderlar"
+                android:textColor="#E2E8F0"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9ssp" />
+
+            <TextView
+                android:id="@+id/tab_cat_modpack"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/atemingo_glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:text="Modpacklar"
+                android:textColor="#E2E8F0"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9ssp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Arama Çubuğu -->
+    <LinearLayout
+        android:id="@+id/modrinth_search_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_4sdp"
+        app:layout_constraintTop_toBottomOf="@id/modrinth_tabs_scroll"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <EditText
+            android:id="@+id/modrinth_search_input"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_weight="1"
+            android:background="@drawable/atemingo_glass_card"
+            android:hint="Modrinth'te ara (Sodium, Faithful, BSL, Fabulously Optimized...)"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#64748B"
+            android:textSize="@dimen/_10ssp" />
+
+        <Button
+            android:id="@+id/modrinth_search_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/mine_button_background"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:text="Ara"
+            android:textAllCaps="false"
+            android:textColor="#06101B"
+            android:textStyle="bold"
+            android:textSize="@dimen/_10ssp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/modrinth_status_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/_12sdp"
+        android:paddingBottom="@dimen/_4sdp"
+        android:text="Yükleniyor..."
+        android:textColor="#7DD3FC"
+        android:textSize="@dimen/_8ssp"
+        app:layout_constraintTop_toBottomOf="@id/modrinth_search_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Sonuç Listesi -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_12sdp"
+        app:layout_constraintTop_toBottomOf="@id/modrinth_status_text"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/modrinth_results_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,9 @@
+ATEMINGO oyun modu - derleme (Windows)
+
+1) JDK 21 kurulu olmali (https://adoptium.net).
+2) Bu klasordeki DERLE.bat dosyasina cift tiklayin.
+3) Derleme bitince jar otomatik olarak ..\src-tauri\mods\atemingo-brand.jar konumuna kopyalanir.
+4) Launcher'i DERLE.bat (AtemingoTauri klasorunun) ile derleyin.
+
+Mod, oyun menüsüne AtemingoLauncher düğmesi ekler; FPS ve tuş göstergelerini bu menüden açıp kapatabilirsiniz.
+Paylaşılan skin/pelerinlerin oyunda görünmesi için launcher Ayarları'nda arkadaş sunucusu adresi ayarlanmış olmalı.

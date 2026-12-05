@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:layout_alignParentRight="true"
+    android:background="#030917"
+    android:id="@+id/customctrl_drawerlayout">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_height="match_parent"
+        android:layout_width="match_parent">
+
+        <!-- Mavimsi Liquid Glass Aurora Arka Plan (Eski gri ekran gitti!) -->
+        <net.kdt.pojavlaunch.views.AtemingoLiquidGlassView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <net.kdt.pojavlaunch.customcontrols.handleview.DrawerPullButton
+            android:id="@+id/drawer_button"
+            android:layout_width="96dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="6dp"
+            android:elevation="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Şık Türkçe Liquid Glass İpucu Hapı -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="42dp"
+            android:background="@drawable/atemingo_dock_bg"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:text="≡ FPS düğmesine dokun: Menü (sürükleyip yerini değiştir) · Tuşa dokun: Düzenle"
+            android:textColor="#E0F2FE"
+            android:textSize="11.5sp"
+            android:textStyle="bold"
+            android:elevation="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <net.kdt.pojavlaunch.customcontrols.ControlLayout
+            android:id="@+id/customctrl_controllayout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ListView
+        android:id="@+id/customctrl_navigation_view"
+        android:layout_width="230dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="right"
+        android:background="#F0081833"
+        android:divider="#337DD3FC"
+        android:dividerHeight="1dp"
+        android:padding="8dp"
+        android:fitsSystemWindows="false" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

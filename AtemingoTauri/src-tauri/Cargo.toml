@@ -1,0 +1,51 @@
+[package]
+name = "atemingo-launcher"
+version = "2.4.2"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+discord-rich-presence = "0.2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-updater = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+sha1 = "0.10"
+sha2 = "0.10"
+md5 = "0.7"
+zip = "2"
+futures = "0.3"
+tokio = { version = "1", features = ["time"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-dpapi = "0.2"
+# WebView2 ayarları: sağ tık menüsü ve tarayıcı kısayolları kapatılır.
+webview2-com = "0.39"
+windows-core = "0.62"
+
+# Windows dışında DPAPI yok: kasa anahtarı 0600 izinli dosyada tutulur, AES-256-GCM
+# ile şifrelenir. Tüm Unix hedefleri (Linux, macOS, *) aynı korumayı alır.
+[target.'cfg(unix)'.dependencies]
+aes-gcm = "0.10"
+rand = "0.8"
+
+# Derleme hızı: bağımlılıklar hata ayıklama bilgisi olmadan derlenir (bir kez yapılır, önbelleğe alınır).
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+opt-level = 2
+codegen-units = 32
+lto = false
+incremental = true
+strip = true

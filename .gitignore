@@ -1,0 +1,46 @@
+# Backend & Server (NEVER COMMIT TO PUBLIC REPO)
+friends-server/
+**/friends-server/
+server.cjs
+
+# Dependencies & Build Outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+target/
+**/target/
+build/
+**/build/
+.gradle/
+**/.gradle/
+.cxx/
+**/.cxx/
+builds/
+
+# Secrets, Signing Keys & Local Config (NEVER COMMIT)
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.key
+local.properties
+google-services.json
+
+# Binaries & Packages
+*.exe
+*.msi
+*.apk
+*.aab
+*.AppImage
+*.deb
+*.log
+*.idsig
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.qa/
