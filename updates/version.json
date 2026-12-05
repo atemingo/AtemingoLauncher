@@ -18,8 +18,8 @@
     "linux_deb_sha1":  "195b110d7e847d3a91bf69a6077fe85c37d68e17",
     "android_version":  "2.4.2",
     "android_url":  "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.4.2-android/AtemingoLauncher-2.4.2-android.apk",
-    "android_sha256":  "816eacfd8e78800bd4055048d3a8f1915c68ef43035fe79a6a654e13184369f6",
-    "android_sha1":  "64174e5489451dd8623ae3e984a4ccb0afdf63e2",
+    "android_sha256":  "b94754a9c425f293ab18ce8e18ac0cd312108fbfdc9d8d34851dc00d7053448b",
+    "android_sha1":  "2c92a10eb9b127b3bf5aa4217d43ae46a9f98022",
     "android_notes":  "• Sıfırdan yatay mavimsi Liquid Glass arayüz ve 4K hareketli video/fotoğraf arka plan (ses aç/kapat + kaldır).\\n• Sürüklenebilir oval oyun içi Canlı FPS + menü düğmesi (gerçek Minecraft render FPS).\\n• Oval cam kontrol tuşları, 2 sekmeli sohbet girişi ve PC özel texture pack desteği.",
     "android_notes_en":  "• Brand-new landscape Liquid Glass UI with 4K animated video/image wallpaper (sound toggle \u0026 remove).\\n• Draggable oval in-game Live FPS + menu pill reading real Minecraft render FPS.\\n• Oval glass controls, 2-tab social login/register, and bundled PC resource pack."
 }

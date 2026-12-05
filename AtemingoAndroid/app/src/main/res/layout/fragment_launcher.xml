@@ -7,30 +7,31 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent"
     android:orientation="horizontal"
-    android:padding="10dp"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp"
     android:baselineAligned="false">
 
-    <!-- 1. SOL DİKEY MAVİMSİ LIQUID GLASS KENAR ÇUBUĞU (Telefonlara tam uyumlu, kaydırılabilir) -->
+    <!-- 1. İNCE, FERAH SOL DİKEY LIQUID GLASS KENAR ÇUBUĞU -->
     <LinearLayout
         android:id="@+id/atemingo_bottom_dock_scroll"
-        android:layout_width="80dp"
+        android:layout_width="60dp"
         android:layout_height="match_parent"
         android:background="@drawable/atemingo_zl_rail"
-        android:elevation="10dp"
+        android:elevation="8dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingVertical="8dp"
-        android:paddingHorizontal="6dp">
+        android:paddingHorizontal="4dp">
 
         <ImageView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/atemingo_logo"
             android:scaleType="fitCenter"
             android:importantForAccessibility="no" />
 
         <View
-            android:layout_width="34dp"
+            android:layout_width="26dp"
             android:layout_height="1dp"
             android:layout_marginVertical="5dp"
             android:background="#447DD3FC" />
@@ -52,93 +53,78 @@
                 <TextView
                     android:id="@+id/dock_home"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:minHeight="38dp"
+                    android:layout_height="36dp"
                     android:background="@drawable/atemingo_zl_rail_active"
                     android:gravity="center"
-                    android:paddingVertical="2dp"
-                    android:text="🏠\nAna Sayfa"
+                    android:text="🏠\nAna"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:lineSpacingExtra="0dp"
-                    android:textSize="10.5sp" />
+                    android:textSize="9sp" />
 
                 <TextView
                     android:id="@+id/dock_discover"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:minHeight="38dp"
-                    android:layout_marginTop="3dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="4dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:paddingVertical="2dp"
                     android:text="🧩\nKeşfet"
                     android:textColor="#E0F2FE"
                     android:textStyle="bold"
                     android:lineSpacingExtra="0dp"
-                    android:textSize="10.5sp" />
+                    android:textSize="9sp" />
 
                 <TextView
                     android:id="@+id/dock_servers"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:minHeight="38dp"
-                    android:layout_marginTop="3dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="4dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:paddingVertical="2dp"
                     android:text="🌐\nSunucu"
                     android:textColor="#E0F2FE"
                     android:textStyle="bold"
                     android:lineSpacingExtra="0dp"
-                    android:textSize="10.5sp" />
+                    android:textSize="9sp" />
 
                 <TextView
                     android:id="@+id/dock_friends"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:minHeight="38dp"
-                    android:layout_marginTop="3dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="4dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:paddingVertical="2dp"
                     android:text="💬\nSohbet"
                     android:textColor="#E0F2FE"
                     android:textStyle="bold"
                     android:lineSpacingExtra="0dp"
-                    android:textSize="10.5sp" />
+                    android:textSize="9sp" />
 
                 <TextView
                     android:id="@+id/dock_controls"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:minHeight="38dp"
-                    android:layout_marginTop="3dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="4dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:paddingVertical="2dp"
                     android:text="🎮\nKontrol"
                     android:textColor="#BAE6FD"
                     android:textStyle="bold"
                     android:lineSpacingExtra="0dp"
-                    android:textSize="10.5sp" />
+                    android:textSize="9sp" />
             </LinearLayout>
         </ScrollView>
 
         <TextView
             android:id="@+id/dock_settings"
             android:layout_width="match_parent"
-            android:layout_height="38dp"
-            android:layout_marginTop="5dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="4dp"
             android:background="@drawable/atemingo_glass_card"
             android:clickable="true"
             android:focusable="true"
@@ -146,7 +132,7 @@
             android:text="⚙️ Ayar"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
-            android:textSize="11sp" />
+            android:textSize="9.5sp" />
     </LinearLayout>
 
     <!-- 2. SAĞ ANA İÇERİK ALANI -->
@@ -154,14 +140,14 @@
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
         android:orientation="vertical">
 
-        <!-- ÜST İNCE CAM DURUM ŞERİDİ -->
+        <!-- ÜST İNCE, ZARİF DURUM ŞERİDİ -->
         <LinearLayout
             android:id="@+id/atemingo_topbar"
             android:layout_width="match_parent"
-            android:layout_height="38dp"
+            android:layout_height="30dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -171,7 +157,7 @@
                 android:background="@drawable/atemingo_dock_bg"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="11dp">
+                android:paddingHorizontal="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -181,39 +167,39 @@
                     android:textStyle="bold"
                     android:letterSpacing="0.1"
                     android:maxLines="1"
-                    android:textSize="12sp" />
+                    android:textSize="10sp" />
 
                 <TextView
                     android:id="@+id/atemingo_version_badge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="7dp"
+                    android:layout_marginStart="6dp"
                     android:background="@drawable/atemingo_zl_rail_active"
-                    android:paddingHorizontal="7dp"
-                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="1dp"
                     android:text="v2.4.2"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:maxLines="1"
-                    android:textSize="10sp" />
+                    android:textSize="8.5sp" />
             </LinearLayout>
 
             <!-- Canlı Duyuru Hapı -->
             <TextView
                 android:id="@+id/atemingo_announcement_banner"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="28dp"
                 android:layout_weight="1"
-                android:layout_marginHorizontal="7dp"
+                android:layout_marginHorizontal="8dp"
                 android:background="@drawable/atemingo_dock_bg"
                 android:clickable="true"
                 android:ellipsize="end"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:maxLines="1"
-                android:paddingHorizontal="11dp"
+                android:paddingHorizontal="10dp"
                 android:textColor="#E0F2FE"
-                android:textSize="11sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
 
@@ -221,12 +207,12 @@
             <LinearLayout
                 android:id="@+id/daily_streak_card"
                 android:layout_width="wrap_content"
-                android:layout_height="34dp"
+                android:layout_height="28dp"
                 android:background="@drawable/atemingo_dock_bg"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="10dp">
+                android:paddingHorizontal="9dp">
 
                 <TextView
                     android:id="@+id/daily_streak_count"
@@ -236,7 +222,7 @@
                     android:text="🔥 0 Gün"
                     android:textColor="#FDE68A"
                     android:textStyle="bold"
-                    android:textSize="11sp" />
+                    android:textSize="9.5sp" />
 
                 <TextView
                     android:id="@+id/daily_streak_button"
@@ -249,34 +235,34 @@
             <LinearLayout
                 android:id="@+id/atemingo_account_pill"
                 android:layout_width="wrap_content"
-                android:layout_height="34dp"
+                android:layout_height="28dp"
                 android:layout_marginStart="6dp"
                 android:background="@drawable/atemingo_zl_rail_active"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="11dp">
+                android:paddingHorizontal="10dp">
 
                 <TextView
                     android:id="@+id/atemingo_account_pill_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:maxWidth="120dp"
+                    android:maxWidth="110dp"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="+ Hesap Seç"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
-                    android:textSize="11.5sp" />
+                    android:textSize="9.5sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="4dp"
                     android:text="▾"
                     android:textColor="#E0F2FE"
-                    android:textSize="11.5sp" />
+                    android:textSize="9.5sp" />
             </LinearLayout>
 
             <ImageButton
@@ -286,49 +272,50 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <!-- ANA 2-SÜTUNLU SAHNE -->
+        <!-- FERAH 2-SÜTUNLU ANA SAHNE (%68 Geniş Orta Alan + %32 Zarif Sağ Panel) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:orientation="horizontal"
             android:baselineAligned="false">
 
-            <!-- ORTA-SOL: Üstü Tamamen Açık 4K Arka Plan Vitrini, Altta 2 Geniş ve Tam Okunaklı Kart -->
+            <!-- ORTA-SOL: Geniş Açık 4K Arka Plan Vitrini + Altta 2 İnce, Ferah Kart -->
             <LinearLayout
                 android:id="@+id/atemingo_tools_grid"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1.3"
+                android:layout_weight="1.55"
                 android:gravity="bottom"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingEnd="4dp">
 
-                <!-- KART 1: 4K HAREKETLİ ARKA PLAN & SES (Tam Genişlik) -->
+                <!-- KART 1: 4K HAREKETLİ ARKA PLAN & SES -->
                 <LinearLayout
                     android:id="@+id/wallpaper_card_button"
                     android:layout_width="match_parent"
-                    android:layout_height="62dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/atemingo_hero_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp">
+                    android:paddingHorizontal="12dp">
 
                     <TextView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:background="@drawable/atemingo_zl_rail_active"
                         android:gravity="center"
                         android:text="🎬"
-                        android:textSize="17sp" />
+                        android:textSize="13sp" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="10dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -339,55 +326,55 @@
                             android:textStyle="bold"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:textSize="14sp" />
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="1dp"
                             android:text="Video · Fotoğraf · Ses Aç/Kapat · Kaldır"
-                            android:textColor="#E0F2FE"
+                            android:textColor="#CBD5E1"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:textSize="11sp" />
+                            android:textSize="9sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="6dp"
                         android:text="›"
                         android:textColor="#38BDF8"
                         android:textStyle="bold"
-                        android:textSize="20sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
 
-                <!-- KART 2: ARAÇLAR & DOSYALAR (Tam Genişlik) -->
+                <!-- KART 2: ARAÇLAR & DOSYALAR -->
                 <LinearLayout
                     android:id="@+id/tools_drawer_button"
                     android:layout_width="match_parent"
-                    android:layout_height="62dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="7dp"
                     android:background="@drawable/atemingo_glass_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp">
+                    android:paddingHorizontal="12dp">
 
                     <TextView
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:background="@drawable/atemingo_zl_rail_active"
                         android:gravity="center"
                         android:text="🛠️"
-                        android:textSize="17sp" />
+                        android:textSize="13sp" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="10dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -398,35 +385,35 @@
                             android:textStyle="bold"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:textSize="14sp" />
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="1dp"
                             android:text=".JAR Çalıştır · Oyun Klasörü · Log · Discord"
                             android:textColor="#BAE6FD"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:textSize="11sp" />
+                            android:textSize="9sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="6dp"
                         android:text="›"
                         android:textColor="#7DD3FC"
                         android:textStyle="bold"
-                        android:textSize="20sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- SAĞ SÜTUN: Karakter Vitrini + Profil Seçici + OYNA -->
+            <!-- SAĞ SÜTUN (%32): Zarif Oyuncu Kartı + Sürüm Seçici + OYNA -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1.0"
+                android:layout_weight="0.78"
                 android:layout_marginStart="10dp"
                 android:orientation="vertical">
 
@@ -443,10 +430,10 @@
 
                     <ImageView
                         android:id="@+id/atemingo_player_body"
-                        android:layout_width="76dp"
+                        android:layout_width="52dp"
                         android:layout_height="0dp"
                         android:layout_weight="1"
-                        android:maxHeight="92dp"
+                        android:maxHeight="64dp"
                         android:adjustViewBounds="true"
                         android:src="@drawable/atemingo_logo"
                         android:scaleType="fitCenter"
@@ -462,21 +449,21 @@
                         android:text="Giriş Yapılmadı"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold"
-                        android:textSize="17sp" />
+                        android:textSize="13.5sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="3dp"
                         android:background="@drawable/atemingo_dock_bg"
-                        android:paddingHorizontal="10dp"
+                        android:paddingHorizontal="8dp"
                         android:paddingVertical="2dp"
                         android:maxLines="1"
-                        android:text="● HAZIR · LIQUID GLASS"
+                        android:text="● HAZIR"
                         android:textColor="#7DD3FC"
                         android:textStyle="bold"
-                        android:letterSpacing="0.06"
-                        android:textSize="9.5sp" />
+                        android:letterSpacing="0.08"
+                        android:textSize="8.5sp" />
                 </LinearLayout>
 
                 <!-- Sağ Alt: Sürüm Seçici + Parlak Mavi OYNA -->
@@ -486,12 +473,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:background="@drawable/atemingo_glass_card"
-                    android:padding="9dp">
+                    android:padding="8dp">
 
                     <View
                         android:id="@+id/_background_display_view"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
+                        android:layout_height="32dp"
                         android:background="@drawable/atemingo_dock_bg"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -501,13 +488,14 @@
                         android:id="@+id/mc_version_spinner"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="4dp"
                         android:background="@android:color/transparent"
                         android:drawableEnd="@drawable/spinner_arrow"
-                        app:drawableEndPadding="4dp"
-                        app:drawableEndSize="11dp"
+                        android:textSize="11sp"
+                        app:drawableEndPadding="3dp"
+                        app:drawableEndSize="9dp"
                         app:drawableStartIntegerScaling="true"
-                        app:drawableStartSize="20dp"
+                        app:drawableStartSize="16dp"
                         app:layout_constraintTop_toTopOf="@id/_background_display_view"
                         app:layout_constraintBottom_toBottomOf="@id/_background_display_view"
                         app:layout_constraintStart_toStartOf="@id/_background_display_view"
@@ -515,12 +503,13 @@
 
                     <ImageButton
                         android:id="@+id/edit_profile_button"
-                        android:layout_width="34dp"
+                        android:layout_width="28dp"
                         android:layout_height="0dp"
-                        android:layout_marginEnd="4dp"
+                        android:layout_marginEnd="3dp"
+                        android:padding="6dp"
                         android:background="?android:attr/selectableItemBackgroundBorderless"
                         android:src="@drawable/ic_edit_profile"
-                        android:scaleType="centerInside"
+                        android:scaleType="fitCenter"
                         app:layout_constraintTop_toTopOf="@id/_background_display_view"
                         app:layout_constraintBottom_toBottomOf="@id/_background_display_view"
                         app:layout_constraintEnd_toEndOf="@id/_background_display_view" />
@@ -528,15 +517,15 @@
                     <com.kdt.mcgui.MineButton
                         android:id="@+id/play_button"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="7dp"
                         android:background="@drawable/atemingo_liquid_play"
                         android:text="▶  OYNA"
                         android:textAllCaps="true"
                         android:textColor="#FFFFFF"
-                        android:textSize="14.5sp"
+                        android:textSize="12sp"
                         android:textStyle="bold"
-                        android:letterSpacing="0.14"
+                        android:letterSpacing="0.12"
                         app:layout_constraintTop_toBottomOf="@id/_background_display_view"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
