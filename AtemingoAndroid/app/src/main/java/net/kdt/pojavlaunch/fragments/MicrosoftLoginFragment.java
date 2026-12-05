@@ -1,6 +1,7 @@
 package net.kdt.pojavlaunch.fragments;
 
 import android.annotation.SuppressLint;
+import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
@@ -46,6 +47,8 @@ public class MicrosoftLoginFragment extends Fragment {
         WebSettings settings = mWebview.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
         settings.setSaveFormData(false);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             mWebview.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
@@ -81,9 +84,20 @@ public class MicrosoftLoginFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
+        if (getActivity() != null) {
+            getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
         // If we have switched to a blank client and haven't fully gone though the lifecycle callbacks to restore it,
         // restore it here.
         if(mBlankClient) mWebview.setWebViewClient(new WebViewTrackClient());
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (getActivity() != null) {
+            getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        }
+        super.onDestroyView();
     }
 
     @Override
