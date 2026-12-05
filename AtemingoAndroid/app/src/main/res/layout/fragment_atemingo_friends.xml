@@ -36,6 +36,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/_10sdp"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="ATEMINGO ARKADAŞLAR &amp; SOHBET"
             android:textColor="#FFFFFF"
             android:textStyle="bold"

@@ -31,19 +31,18 @@
             android:textSize="@dimen/_9ssp" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="KEŞFET · MODRINTH"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:letterSpacing="0.06"
             android:textSize="@dimen/_10ssp" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
 
         <Spinner
             android:id="@+id/modrinth_sort_spinner"
@@ -57,7 +56,7 @@
             android:id="@+id/modrinth_profile_spinner"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_28sdp"
-            android:minWidth="@dimen/_110sdp"
+            android:minWidth="96dp"
             android:background="@drawable/atemingo_glass_card"
             android:paddingHorizontal="@dimen/_6sdp" />
     </LinearLayout>
