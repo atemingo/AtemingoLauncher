@@ -2959,19 +2959,25 @@
         });
 
         try {
-          const response = await fetch(releasesUrl, {
-            headers: { Accept: "application/vnd.github+json" }
-          });
-          if (!response.ok) {
+          const [relRes, verRes] = await Promise.allSettled([
+            fetch(releasesUrl, { headers: { Accept: "application/vnd.github+json" } }),
+            fetch(`updates/version.json?t=${Date.now()}`, { cache: "no-store" })
+          ]);
+
+          let releases = [];
+          if (relRes.status === "fulfilled" && relRes.value.ok) {
+            const parsed = await relRes.value.json();
+            if (Array.isArray(parsed)) releases = parsed;
+          }
+          let manifest = null;
+          if (verRes.status === "fulfilled" && verRes.value.ok) {
+            try { manifest = await verRes.value.json(); } catch (_) {}
+          }
+
+          if (!releases.length && !manifest) {
             const err = new Error("fetch");
             err.i18nKey = "rel_err_fetch";
-            err.i18nParam = response.status;
-            throw err;
-          }
-          const releases = await response.json();
-          if (!Array.isArray(releases)) {
-            const err = new Error("format");
-            err.i18nKey = "rel_err_format";
+            err.i18nParam = relRes.status === "fulfilled" ? relRes.value.status : "network";
             throw err;
           }
 
@@ -2979,26 +2985,53 @@
             .filter((item) => !item.draft && !item.prerelease)
             .map(normalizeReleaseItem);
 
-          const windows = findRelease(releases, "windows", /setup\.exe$/i);
-          const linux = findRelease(releases, "linux", /\.deb$/i);
-          setPlatformDownload("windows", windows);
-          setPlatformDownload("linux", linux);
+          let windows = null;
           try {
-            const android = findRelease(releases, "android", /\.apk$/i);
+            windows = findRelease(releases, "windows", /setup\.exe$/i);
+          } catch (_) {
+            if (manifest?.url && manifest?.version) {
+              windows = { version: manifest.version, url: manifest.url };
+            }
+          }
+          if (windows) {
+            setPlatformDownload("windows", windows);
+            releaseState.windowsVer = windows.version;
+          }
+
+          let android = null;
+          try {
+            android = findRelease(releases, "android", /\.apk$/i);
+          } catch (_) {
+            if (manifest?.android_url && manifest?.android_version) {
+              android = { version: manifest.android_version, url: manifest.android_url };
+            }
+          }
+          if (android) {
             setPlatformDownload("android", android);
             releaseState.androidVer = android.version;
+          }
+
+          let linux = null;
+          try {
+            linux = findRelease(releases, "linux", /\.deb$/i);
           } catch (_) {
-            setPlatformDownload("android", {
-              version: "2.3.4",
-              url: "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.4-android/AtemingoLauncher-2.3.4-android.apk"
-            });
-            releaseState.androidVer = "2.3.4";
+            try {
+              linux = findRelease(releases, "linux", /\.AppImage$/i);
+            } catch (_) {
+              if (manifest?.linux_deb && manifest?.linux_version) {
+                linux = { version: manifest.linux_version, url: manifest.linux_deb };
+              }
+            }
+          }
+          if (linux) {
+            setPlatformDownload("linux", linux);
+            releaseState.linuxVer = linux.version;
+          } else {
+            releaseState.linuxVer = windows?.version || manifest?.version || "2.4.1";
           }
 
           releaseState.status = "ready";
-          releaseState.windowsVer = windows.version;
-          releaseState.linuxVer = linux.version;
-          releaseState.linuxIsOlder = isOlderVersion(linux.version, windows.version);
+          releaseState.linuxIsOlder = Boolean(linux && windows && isOlderVersion(linux.version, windows.version));
           renderReleaseTexts();
         } catch (error) {
           releaseState.status = "error";
