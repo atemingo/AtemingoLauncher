@@ -1,8 +1,8 @@
 {
   "version": "2.4.1",
   "url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.4.1-windows/AtemingoLauncher-setup.exe",
-  "sha256": "c1373912230b79c8ac89a03d23ecf194c29d3e15067fbb93b5909519440b5217",
-  "sha1": "c91a45fe347704f16db0290ab1574ebaabe0d7e3",
+  "sha256": "ef6e9895b6125b1ed7a12abef76757d6f1d47dab7965da9c5615efe8c50932e5",
+  "sha1": "b54cc617d3def8a1db6e95f703d870d6a1ecd875",
   "msi_url": "https://github.com/atemingo/AtemingoLauncher/releases/download/v2.3.0-windows/AtemingoLauncher_2.3.0_x64_en-US.msi",
   "msi_sha256": "c4e005d8cbc81a192eed0255c5b7572b710fc0e9de49a3bd398ebfb8479c96af",
   "msi_sha1": "12cbba6426f76402a8337d703f0cc8e330872cc1",
