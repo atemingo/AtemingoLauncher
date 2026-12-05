@@ -27,6 +27,6 @@ Bu bilgisayardan `dl.google.com` bağlantısı sıfırlandığı için Android S
 2. `AtemingoAndroid` klasöründe çalıştır:
    ```powershell
    .\gradlew.bat :jre_lwjgl3glfw:build
-   .\gradlew.bat :app_pojavlauncher:assembleDebug
+   .\gradlew.bat :app:assembleDebug
    ```
-3. Çıktı: `app_pojavlauncher\build\outputs\apk\debug\app_pojavlauncher-debug.apk`
+3. Çıktı: `app\build\outputs\apk\debug\app-debug.apk`

@@ -24,14 +24,14 @@ jobs:
       - name: Get LTW
         run: |
           apt update && apt install wget
-          cd app_pojavlauncher/libs
+          cd app/libs
           wget https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
 
       - name: Get JRE 8
         uses: dawidd6/action-download-artifact@v9
         with:
           workflow: build.yml
-          path: app_pojavlauncher/src/main/assets/components/jre
+          path: app/src/main/assets/components/jre
           workflow_conclusion: success
           repo: PojavLauncherTeam/android-openjdk-build-multiarch
           branch: buildjre8
@@ -41,7 +41,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v9
         with:
           workflow: build.yml
-          path: app_pojavlauncher/src/main/assets/components/jre-new
+          path: app/src/main/assets/components/jre-new
           workflow_conclusion: success
           repo: PojavLauncherTeam/android-openjdk-build-multiarch
           branch: buildjre17-21
@@ -51,7 +51,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v9
         with:
           workflow: build.yml
-          path: app_pojavlauncher/src/main/assets/components/jre-21
+          path: app/src/main/assets/components/jre-21
           workflow_conclusion: success
           repo: PojavLauncherTeam/android-openjdk-build-multiarch
           branch: buildjre17-21
@@ -77,8 +77,8 @@ jobs:
 
       - name: Build Atemingo Launcher APK
         run: |
-          gradle :app_pojavlauncher:assembleDebug
-          mv app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/AtemingoLauncher-0.1.0-android.apk
+          gradle :app:assembleDebug
+          mv app/build/outputs/apk/debug/app-debug.apk out/AtemingoLauncher-0.1.0-android.apk
 
       - name: Gen sha256
         run: |
