@@ -10,6 +10,7 @@
       content="Minecraft profillerini, Modrinth modlarını ve arkadaşlarını Atemingo Launcher ile tek yerden yönet. Windows, Linux ve Android için ücretsiz indir."
     />
     <title>Atemingo Launcher — Oyununa göre yaşa</title>
+    <link rel="preload" as="image" href="./launcher.webp" type="image/webp" fetchpriority="high" />
     <style>
       /* ================= TEMA DEĞİŞKENLERİ ================= */
       :root,
@@ -1876,7 +1877,10 @@
         <a class="brand" href="#top" aria-label="Atemingo">
           <span class="brand-logo-wrap">
             <img
-              src="./logo.png"
+              src="./logo.webp"
+              width="40"
+              height="40"
+              decoding="async"
               alt=""
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
             />
@@ -2062,7 +2066,11 @@
             <div class="launcher-screen">
               <img
                 class="launcher-preview-image"
-                src="https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/launcher.png"
+                src="./launcher.webp"
+                width="1200"
+                height="640"
+                fetchpriority="high"
+                decoding="async"
                 alt="Atemingo Launcher"
                 data-i18n-alt="preview_alt"
               />
@@ -3051,8 +3059,15 @@
       }
 
       applyLanguage(currentLang);
-      loadReleases();
-      loadDiscordPresence();
+      const runDeferredLoads = () => {
+        loadReleases();
+        loadDiscordPresence();
+      };
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(runDeferredLoads, { timeout: 250 });
+      } else {
+        setTimeout(runDeferredLoads, 0);
+      }
       setInterval(updateCountdownBadge, 60000);
       setInterval(loadDiscordPresence, 120000);
 
@@ -3078,11 +3093,18 @@
       });
 
       document.querySelectorAll(".spotlight-card").forEach((card) => {
+        let cardRect = null;
+        card.addEventListener("pointerenter", () => {
+          cardRect = card.getBoundingClientRect();
+        }, { passive: true });
         card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-        });
+          if (!cardRect) cardRect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - cardRect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - cardRect.top}px`);
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => {
+          cardRect = null;
+        }, { passive: true });
       });
 
       // 5. LAUNCHER ÖNİZLEMESİ 3B TILT EFEKTİ
@@ -3093,21 +3115,34 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (canHover && !reducedMotion && showcaseArea && tiltFrame) {
+        let showcaseRect = null;
+        let tiltRaf = 0;
+        showcaseArea.addEventListener("pointerenter", () => {
+          showcaseRect = showcaseArea.getBoundingClientRect();
+        }, { passive: true });
         showcaseArea.addEventListener("pointermove", (e) => {
-          const rect = showcaseArea.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width;
-          const py = (e.clientY - rect.top) / rect.height;
-          const rotY = (px - 0.5) * 10;
-          const rotX = (0.5 - py) * 8 + 2;
-          tiltFrame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-          if (tiltGlare) {
-            tiltGlare.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
-            tiltGlare.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
-          }
-        });
+          if (!showcaseRect) showcaseRect = showcaseArea.getBoundingClientRect();
+          const cx = e.clientX;
+          const cy = e.clientY;
+          if (tiltRaf) return;
+          tiltRaf = requestAnimationFrame(() => {
+            tiltRaf = 0;
+            if (!showcaseRect) return;
+            const px = (cx - showcaseRect.left) / showcaseRect.width;
+            const py = (cy - showcaseRect.top) / showcaseRect.height;
+            const rotY = (px - 0.5) * 10;
+            const rotX = (0.5 - py) * 8 + 2;
+            tiltFrame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            if (tiltGlare) {
+              tiltGlare.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+              tiltGlare.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+            }
+          });
+        }, { passive: true });
         showcaseArea.addEventListener("pointerleave", () => {
+          showcaseRect = null;
           tiltFrame.style.transform = "rotateX(3deg) rotateY(0deg)";
-        });
+        }, { passive: true });
       }
 
       // 6. VOKSEL + KAR FİZİK MOTORU (FARE ETKİLEŞİMLİ)
@@ -3230,8 +3265,10 @@
           }
         });
 
-        createParticles();
-        setFestive(festiveActive);
+        requestAnimationFrame(() => {
+          createParticles();
+          setFestive(festiveActive);
+        });
       })();
     </script>
   </body>
